@@ -22,7 +22,10 @@ case "$(uname)" in
     open "$app"
     sleep 20
     screencapture -x dist/screenshot.png || true
-    if ! pgrep -f "MacOS/Flutter Build Studio"; then
+    # By exact command: "pkill -f" also stopped this script.
+    pid=$(ps -axo pid=,command= | awk '{ id = $1; sub(/^ *[0-9]+ /, "") } /^\/.*\/MacOS\/Flutter Build Studio/ { print id; exit }')
+    echo "Running as: ${pid:-nothing}"
+    if [ -z "$pid" ]; then
       echo "It is not running. Started directly, it says:"
       "$app/Contents/MacOS/Flutter Build Studio" & pid=$!
       sleep 8
@@ -30,7 +33,7 @@ case "$(uname)" in
       for f in ~/Library/Logs/DiagnosticReports/*lutter*; do echo "$f"; head -c 2500 "$f"; done
       exit 1
     fi
-    pkill -f "MacOS/Flutter Build Studio"
+    kill "$pid"
     ;;
   *)
     powershell -NoProfile -Command '

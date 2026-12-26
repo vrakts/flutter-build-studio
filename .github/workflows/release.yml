@@ -78,9 +78,11 @@ jobs:
       - name: Build a project with it
         run: REAL_BUILD=1 bash tool/ci_step.sh flutter test test/real_build_test.dart
 
+      # The Intel Mac only checks: the other one makes the same package.
       - uses: actions/upload-artifact@v7
+        if: ${{ !matrix.extra }}
         with:
-          name: package-${{ matrix.os }}${{ matrix.extra }}
+          name: package-${{ matrix.os }}
           path: dist/release/
           if-no-files-found: error
           retention-days: 7
