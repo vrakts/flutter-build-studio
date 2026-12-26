@@ -42,6 +42,19 @@ class SystemShell {
     }
   }
 
+  /// Runs a command that asks questions, in a terminal the user can answer.
+  static Future<void> runInTerminal(String exe, List<String> args) async {
+    if (Platform.isWindows) {
+      // cmd /k keeps the window open. `start` takes a quoted title first.
+      await Process.start('cmd', ['/c', 'start', '', 'cmd', '/k', exe, ...args]);
+    } else if (Platform.isMacOS) {
+      final command = [exe, ...args].map((a) => "'$a'").join(' ');
+      await Process.start('osascript', ['-e', 'tell application "Terminal" to do script "$command"']);
+    } else {
+      await Process.start('x-terminal-emulator', ['-e', exe, ...args]);
+    }
+  }
+
   /// Opens a terminal in a folder.
   static Future<void> terminal(String dir) async {
     if (Platform.isWindows) {

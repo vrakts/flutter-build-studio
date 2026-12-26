@@ -721,5 +721,276 @@
   },
   "exitTitle": "Κλείσιμο ενώ τρέχει εργασία;",
   "exitMessage": "Η εργασία θα διακοπεί, μαζί με όλες τις διεργασίες της.",
-  "exitOk": "Διακοπή και κλείσιμο"
+  "exitOk": "Διακοπή και κλείσιμο",
+  "presets": "Τι θέλεις να φτιάξεις;",
+  "presetsSub": "Διάλεξε ένα έτοιμο προφίλ και πάτα Build.",
+  "presetQuickApk": "Γρήγορο APK",
+  "presetQuickApkSub": "Για εγκατάσταση σε κινητό",
+  "presetPlayStore": "Play Store",
+  "presetPlayStoreSub": "AAB για ανέβασμα",
+  "presetWindowsZip": "Windows zip",
+  "presetWindowsZipSub": "Έτοιμο για διανομή",
+  "presetWeb": "Web",
+  "presetWebSub": "Στατικός ιστότοπος",
+  "presetAll": "Όλα",
+  "presetAllSub": "Ό,τι χτίζεται εδώ",
+  "presetUnavailable": "Δεν γίνεται για αυτό το project σε αυτόν τον υπολογιστή.",
+  "moreOptions": "Περισσότερες επιλογές",
+  "fewerOptions": "Λιγότερες επιλογές",
+  "versionTitle": "Έκδοση",
+  "versionSub": "Ένα κλικ γράφει τη νέα έκδοση στο pubspec.yaml.",
+  "versionNone": "Το pubspec.yaml δεν έχει έκδοση της μορφής 1.2.3+4.",
+  "versionSet": "Νέα έκδοση: {version}",
+  "@versionSet": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "versionFailed": "Δεν άλλαξε η έκδοση: {error}",
+  "@versionFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "versionOverride": "Τα builds παίρνουν σταθερά {version} αντί για την έκδοση του pubspec.yaml.",
+  "@versionOverride": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "useProjectVersion": "Χρήση του pubspec.yaml",
+  "modeAndOverride": "Λειτουργία & προσωρινή έκδοση",
+  "willBuild": "{what} · {mode}",
+  "@willBuild": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "dropHere": "Άφησε εδώ τον φάκελο του project",
+  "cpuUse": "CPU {n}%",
+  "@cpuUse": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cpuTip": "Χρήση CPU σε όλο τον υπολογιστή\nΕφαρμογή: {app}%\nΔιεργασίες build: {builds}%",
+  "@cpuTip": {
+    "placeholders": {
+      "app": {
+        "type": "int"
+      },
+      "builds": {
+        "type": "int"
+      }
+    }
+  },
+  "cpuLimit": "Όριο {n}%",
+  "@cpuLimit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cpuNoLimit": "Χωρίς όριο",
+  "cpuLimitTip": "Μέγιστη CPU για τις διεργασίες build. Αλλάζει αμέσως, και ενώ τρέχουν. Χαμηλό όριο = πιο αργό build.",
+  "flutterUpdate": "Νέο Flutter {version}",
+  "@flutterUpdate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "flutterUpdateSub": "Έχεις {current}. Διαθέσιμη έκδοση: {version}.",
+  "@flutterUpdateSub": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "flutterUpToDate": "Έχεις την τελευταία έκδοση του καναλιού {channel}.",
+  "@flutterUpToDate": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "flutterCheckFailed": "Δεν έγινε έλεγχος για νέα έκδοση: {error}",
+  "@flutterCheckFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "flutterCheckChannel": "Το κανάλι {channel} δεν έχει λίστα εκδόσεων. Χρησιμοποίησε το flutter upgrade.",
+  "@flutterCheckChannel": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      }
+    }
+  },
+  "checkUpdate": "Έλεγχος για ενημέρωση",
+  "updateNow": "Ενημέρωση τώρα",
+  "checkUpdatesSetting": "Έλεγχος για νέο Flutter στην εκκίνηση",
+  "checkUpdatesSettingSub": "Κατεβάζει τη δημόσια λίστα εκδόσεων του Flutter.",
+  "notifySetting": "Ειδοποίηση στο τέλος",
+  "notifySettingSub": "Εμφανίζει ειδοποίηση του συστήματος όταν τελειώνει ένα build.",
+  "toolsTitle": "Εργαλεία και βιβλιοθήκες",
+  "toolsSub": "Τι είναι εγκατεστημένο και τι χρησιμοποιεί το project.",
+  "toolsComputer": "Στον υπολογιστή",
+  "toolsProject": "Στο project",
+  "toolsPackages": "Πακέτα ({n})",
+  "@toolsPackages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "toolMissing": "Δεν βρέθηκε",
+  "toolNeeded": "Λείπει και χρειάζεται για αυτό το project",
+  "installOnPhone": "Εγκατάσταση σε κινητό",
+  "runApp": "Εκτέλεση",
+  "noExe": "Δεν βρέθηκε το .exe του build.",
+  "apkGone": "Το APK δεν υπάρχει πια. Κάνε ξανά build.",
+  "noAndroidSdkTitle": "Δεν βρέθηκε το Android SDK",
+  "noAndroidSdkMsg": "Χρειάζεται για την επικοινωνία με το κινητό. Εγκατάστησέ το από το Android Studio.",
+  "noDeviceTitle": "Δεν βρέθηκε κινητό",
+  "noDeviceMsg": "Σύνδεσε το κινητό με USB, άνοιξε τον «Εντοπισμό σφαλμάτων USB» στις επιλογές προγραμματιστή και δοκίμασε ξανά.",
+  "deviceUnauthorized": "Το κινητό {model} περιμένει έγκριση. Ξεκλείδωσέ το και αποδέξου το μήνυμα για τον εντοπισμό σφαλμάτων USB.",
+  "@deviceUnauthorized": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "retry": "Ξανά",
+  "chooseDevice": "Σε ποια συσκευή;",
+  "noApkForDevice": "Κανένα από τα APK δεν ταιριάζει στην αρχιτεκτονική της συσκευής ({abi}).",
+  "@noApkForDevice": {
+    "placeholders": {
+      "abi": {
+        "type": "String"
+      }
+    }
+  },
+  "debugKeyTitle": "Προσοχή: debug κλειδί",
+  "debugKeyMsg": "Το APK είναι υπογεγραμμένο με debug κλειδί και η εφαρμογή υπάρχει ήδη στη συσκευή {device}.\n\nΑν η εγκατεστημένη έχει άλλο κλειδί, πρέπει πρώτα να διαγραφεί. Η διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.",
+  "@debugKeyMsg": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAndInstall": "Διαγραφή & εγκατάσταση",
+  "tryKeepData": "Δοκιμή χωρίς διαγραφή",
+  "mustUninstallTitle": "Πρέπει να διαγραφεί η παλιά εφαρμογή",
+  "mustUninstallKey": "Η εφαρμογή στη συσκευή {device} έχει υπογραφεί με άλλο κλειδί, οπότε δεν γίνεται ενημέρωση.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.",
+  "@mustUninstallKey": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "mustUninstallDowngrade": "Η εφαρμογή στη συσκευή {device} είναι νεότερης έκδοσης.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.",
+  "@mustUninstallDowngrade": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "installing": "Εγκατάσταση στη συσκευή {device}…",
+  "@installing": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "installedAndRunning": "Η εφαρμογή εγκαταστάθηκε και άνοιξε στη συσκευή {device}.",
+  "@installedAndRunning": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "installedNotRunning": "Η εφαρμογή εγκαταστάθηκε στη συσκευή {device}. Άνοιξέ την από εκεί.",
+  "@installedNotRunning": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "installFailed": "Η εγκατάσταση απέτυχε",
+  "uninstallFailed": "Η παλιά εφαρμογή δεν διαγράφηκε. Διάγραψέ την από το κινητό και δοκίμασε ξανά.",
+  "instWrongAbi": "Το APK δεν είναι για την αρχιτεκτονική αυτής της συσκευής.",
+  "instStorage": "Η συσκευή δεν έχει αρκετό ελεύθερο χώρο.",
+  "instRefused": "Η συσκευή αρνήθηκε την εγκατάσταση. Σε κάποια κινητά (π.χ. Xiaomi) χρειάζεται και η επιλογή «Εγκατάσταση μέσω USB».",
+  "instUnsigned": "Το APK δεν είναι υπογεγραμμένο.",
+  "debugKeyPill": "debug κλειδί",
+  "debugKeyPillTip": "Υπογεγραμμένο με debug κλειδί: δεν γίνεται δεκτό στο Play Store και δεν ενημερώνει εφαρμογή με άλλο κλειδί.",
+  "warnDebugKeyAab": "Το AAB φαίνεται ότι θα υπογραφεί με debug κλειδί (android/app/build.gradle). Το Play Store θα το απορρίψει.",
+  "warnDebugKeyApk": "Το APK φαίνεται ότι θα υπογραφεί με debug κλειδί. Για να μπει πάνω από εφαρμογή με άλλο κλειδί, η παλιά πρέπει πρώτα να διαγραφεί.",
+  "errorTitle": "Τι πήγε στραβά: {step}",
+  "@errorTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "showLog": "Δες το βήμα",
+  "cleanRetry": "Καθαρισμός & ξανά",
+  "openDevSettings": "Άνοιγμα ρυθμίσεων",
+  "acceptLicenses": "Αποδοχή αδειών",
+  "openDiagnostics": "Διαγνωστικό",
+  "ekFileLocked": "Ένα αρχείο χρησιμοποιείται από άλλο πρόγραμμα. Κλείσε την εφαρμογή σου αν τρέχει και δοκίμασε ξανά.",
+  "ekDeveloperMode": "Τα Windows χρειάζονται τη «Λειτουργία προγραμματιστή» για αυτό το build.",
+  "ekAndroidLicenses": "Δεν έχεις αποδεχτεί τις άδειες του Android SDK.",
+  "ekNoAndroidSdk": "Δεν βρέθηκε το Android SDK. Εγκατάστησέ το από το Android Studio.",
+  "ekNoVisualStudio": "Λείπει το Visual Studio με το «Desktop development with C++».",
+  "ekJavaVersion": "Η έκδοση της Java δεν ταιριάζει με το Gradle του project.",
+  "ekKeystore": "Πρόβλημα με το κλειδί υπογραφής. Έλεγξε το android/key.properties και τους κωδικούς.",
+  "ekMinSdk": "Ένα πακέτο χρειάζεται μεγαλύτερο minSdk στο android/app/build.gradle.",
+  "ekCompileSdk": "Ένα πακέτο χρειάζεται νεότερο compileSdk στο android/app/build.gradle.",
+  "ekOutOfMemory": "Δεν έφτασε η μνήμη. Κλείσε άλλα προγράμματα και δοκίμασε ξανά.",
+  "ekDiskFull": "Γέμισε ο δίσκος. Ελευθέρωσε χώρο και δοκίμασε ξανά.",
+  "ekMovedProject": "Ο φάκελος του project μετακινήθηκε και το παλιό build δεν ταιριάζει. Χρειάζεται καθαρισμός.",
+  "ekLocalChanges": "Το Flutter SDK έχει δικές σου αλλαγές, οπότε δεν ενημερώνεται αυτόματα.",
+  "ekDartCode": "Υπάρχει λάθος στον κώδικα Dart.",
+  "ekPackages": "Κάποια πακέτα στο pubspec.yaml δεν ταιριάζουν μεταξύ τους ή δεν υπάρχουν.",
+  "ekNetwork": "Πρόβλημα σύνδεσης στο διαδίκτυο.",
+  "ekTests": "Κάποια tests απέτυχαν.",
+  "ekAnalyzer": "Το analyze βρήκε προβλήματα στον κώδικα.",
+  "ekUnknown": "Το βήμα απέτυχε. Αυτά λέει η έξοδος:",
+  "notifyOk": "Το build ολοκληρώθηκε",
+  "notifyFailed": "Το build απέτυχε",
+  "notifyCancelled": "Το build διακόπηκε"
 }

@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 
-import '../../logic/command_builder.dart';
 import '../../logic/doctor_parser.dart';
 import '../../services/system_shell.dart';
 import '../../state/app_controller.dart';
 import '../widgets/common.dart';
+import '../widgets/tools_card.dart';
 import '../l10n_ext.dart';
 
 /// Flutter SDK details and a readable `flutter doctor`.
@@ -26,6 +26,8 @@ class DoctorPage extends StatelessWidget {
               children: [
                 _SdkCard(c: c),
                 const SizedBox(height: 12),
+                ToolsCard(c: c),
+                const SizedBox(height: 12),
                 _DoctorCard(c: c),
               ],
             ),
@@ -39,6 +41,17 @@ class DoctorPage extends StatelessWidget {
 class _SdkCard extends StatelessWidget {
   const _SdkCard({required this.c});
   final AppController c;
+
+  Future<void> _upgrade(BuildContext context) async {
+    final ok = await confirm(
+      context,
+      title: context.l.upgradeTitle,
+      icon: Icons.upgrade,
+      message: context.l.upgradeMsg,
+      ok: context.l.upgrade,
+    );
+    if (ok) await c.upgradeFlutter();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,11 +95,38 @@ class _SdkCard extends StatelessWidget {
               decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(8)),
               child: Text(sdkErrorText(context.l, sdk!), style: TextStyle(color: scheme.onErrorContainer)),
             ),
+          if (c.updateMessage != null && sdk?.ok == true)
+            Container(
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: c.newFlutter != null ? scheme.primaryContainer : scheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                children: [
+                  Icon(c.newFlutter != null ? Icons.new_releases_outlined : Icons.info_outline, size: 18),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(c.updateMessage!)),
+                  if (c.newFlutter != null)
+                    FilledButton.icon(
+                      onPressed: c.isBusy || c.profile == null ? null : () => _upgrade(context),
+                      icon: const Icon(Icons.upgrade, size: 18),
+                      label: Text(context.l.updateNow),
+                    ),
+                ],
+              ),
+            ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
+              OutlinedButton.icon(
+                onPressed: c.isBusy || c.checkingUpdate || sdk?.ok != true ? null : c.checkFlutterUpdate,
+                icon: const Icon(Icons.update, size: 18),
+                label: Text(context.l.checkUpdate),
+              ),
               FilledButton.tonalIcon(
                 onPressed: c.isBusy ? null : () => c.refreshSdk(detect: true),
                 icon: const Icon(Icons.search, size: 18),
@@ -114,21 +154,7 @@ class _SdkCard extends StatelessWidget {
                   label: Text(context.l.sdkFolder),
                 ),
               OutlinedButton.icon(
-                onPressed: c.isBusy || c.profile == null || sdk?.ok != true
-                    ? null
-                    : () async {
-                        final ok = await confirm(
-                          context,
-                          title: context.l.upgradeTitle,
-                          icon: Icons.upgrade,
-                          message: context.l.upgradeMsg,
-                          ok: context.l.upgrade,
-                        );
-                        if (!ok) return;
-                        c.page.value = 0;
-                        await c.runTool('flutter upgrade', [...globalFlags, 'upgrade']);
-                        await c.refreshSdk();
-                      },
+                onPressed: c.isBusy || c.profile == null || sdk?.ok != true ? null : () => _upgrade(context),
                 icon: const Icon(Icons.upgrade, size: 18),
                 label: const Text('flutter upgrade'),
               ),

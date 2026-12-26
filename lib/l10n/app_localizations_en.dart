@@ -962,4 +962,380 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exitOk => 'Stop and close';
+
+  @override
+  String get presets => 'What do you want to build?';
+
+  @override
+  String get presetsSub => 'Pick a ready-made profile and press Build.';
+
+  @override
+  String get presetQuickApk => 'Quick APK';
+
+  @override
+  String get presetQuickApkSub => 'To install on a phone';
+
+  @override
+  String get presetPlayStore => 'Play Store';
+
+  @override
+  String get presetPlayStoreSub => 'AAB to upload';
+
+  @override
+  String get presetWindowsZip => 'Windows zip';
+
+  @override
+  String get presetWindowsZipSub => 'Ready to hand out';
+
+  @override
+  String get presetWeb => 'Web';
+
+  @override
+  String get presetWebSub => 'Static website';
+
+  @override
+  String get presetAll => 'Everything';
+
+  @override
+  String get presetAllSub => 'All that builds here';
+
+  @override
+  String get presetUnavailable => 'Not possible for this project on this computer.';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get fewerOptions => 'Fewer options';
+
+  @override
+  String get versionTitle => 'Version';
+
+  @override
+  String get versionSub => 'One click writes the new version to pubspec.yaml.';
+
+  @override
+  String get versionNone => 'pubspec.yaml has no version like 1.2.3+4.';
+
+  @override
+  String versionSet(String version) {
+    return 'New version: $version';
+  }
+
+  @override
+  String versionFailed(String error) {
+    return 'The version was not changed: $error';
+  }
+
+  @override
+  String versionOverride(String version) {
+    return 'Builds always get $version instead of the version in pubspec.yaml.';
+  }
+
+  @override
+  String get useProjectVersion => 'Use pubspec.yaml';
+
+  @override
+  String get modeAndOverride => 'Mode & temporary version';
+
+  @override
+  String willBuild(String what, String mode) {
+    return '$what · $mode';
+  }
+
+  @override
+  String get dropHere => 'Drop the project folder here';
+
+  @override
+  String cpuUse(int n) {
+    return 'CPU $n%';
+  }
+
+  @override
+  String cpuTip(int app, int builds) {
+    return 'CPU use, of the whole computer\nApp: $app%\nBuild processes: $builds%';
+  }
+
+  @override
+  String cpuLimit(int n) {
+    return 'Limit $n%';
+  }
+
+  @override
+  String get cpuNoLimit => 'No limit';
+
+  @override
+  String get cpuLimitTip =>
+      'Most CPU for the build processes. Applies at once, also while they run. A low limit makes builds slower.';
+
+  @override
+  String flutterUpdate(String version) {
+    return 'Flutter $version available';
+  }
+
+  @override
+  String flutterUpdateSub(String current, String version) {
+    return 'You have $current. Available: $version.';
+  }
+
+  @override
+  String flutterUpToDate(String channel) {
+    return 'You have the latest version of the $channel channel.';
+  }
+
+  @override
+  String flutterCheckFailed(String error) {
+    return 'Could not check for a new version: $error';
+  }
+
+  @override
+  String flutterCheckChannel(String channel) {
+    return 'The $channel channel has no release list. Use flutter upgrade.';
+  }
+
+  @override
+  String get checkUpdate => 'Check for update';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get checkUpdatesSetting => 'Look for a newer Flutter at startup';
+
+  @override
+  String get checkUpdatesSettingSub => 'Downloads Flutter\'s public release list.';
+
+  @override
+  String get notifySetting => 'Notification when done';
+
+  @override
+  String get notifySettingSub => 'Shows a system notification when a build ends.';
+
+  @override
+  String get toolsTitle => 'Tools and libraries';
+
+  @override
+  String get toolsSub => 'What is installed and what the project uses.';
+
+  @override
+  String get toolsComputer => 'On this computer';
+
+  @override
+  String get toolsProject => 'In the project';
+
+  @override
+  String toolsPackages(int n) {
+    return 'Packages ($n)';
+  }
+
+  @override
+  String get toolMissing => 'Not found';
+
+  @override
+  String get toolNeeded => 'Missing, and this project needs it';
+
+  @override
+  String get installOnPhone => 'Install on phone';
+
+  @override
+  String get runApp => 'Run';
+
+  @override
+  String get noExe => 'The build\'s .exe was not found.';
+
+  @override
+  String get apkGone => 'The APK no longer exists. Build again.';
+
+  @override
+  String get noAndroidSdkTitle => 'Android SDK not found';
+
+  @override
+  String get noAndroidSdkMsg => 'It is needed to talk to the phone. Install it from Android Studio.';
+
+  @override
+  String get noDeviceTitle => 'No phone found';
+
+  @override
+  String get noDeviceMsg =>
+      'Connect the phone by USB, turn on \"USB debugging\" in the developer options and try again.';
+
+  @override
+  String deviceUnauthorized(String model) {
+    return '$model is waiting for approval. Unlock it and accept the USB debugging message.';
+  }
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get chooseDevice => 'Which device?';
+
+  @override
+  String noApkForDevice(String abi) {
+    return 'None of the APKs fits the device\'s architecture ($abi).';
+  }
+
+  @override
+  String get debugKeyTitle => 'Careful: debug key';
+
+  @override
+  String debugKeyMsg(String device) {
+    return 'The APK is signed with a debug key and the app is already on $device.\n\nIf the installed one has another key, it must be removed first. Removing it also deletes all its data on the device.';
+  }
+
+  @override
+  String get deleteAndInstall => 'Remove & install';
+
+  @override
+  String get tryKeepData => 'Try without removing';
+
+  @override
+  String get mustUninstallTitle => 'The old app must be removed';
+
+  @override
+  String mustUninstallKey(String device) {
+    return 'The app on $device was signed with another key, so it cannot be updated.\n\nRemoving it also deletes all its data on the device.';
+  }
+
+  @override
+  String mustUninstallDowngrade(String device) {
+    return 'The app on $device is a newer version.\n\nRemoving it also deletes all its data on the device.';
+  }
+
+  @override
+  String installing(String device) {
+    return 'Installing on $device…';
+  }
+
+  @override
+  String installedAndRunning(String device) {
+    return 'The app was installed and opened on $device.';
+  }
+
+  @override
+  String installedNotRunning(String device) {
+    return 'The app was installed on $device. Open it from there.';
+  }
+
+  @override
+  String get installFailed => 'Installation failed';
+
+  @override
+  String get uninstallFailed => 'The old app was not removed. Remove it on the phone and try again.';
+
+  @override
+  String get instWrongAbi => 'The APK is not for this device\'s architecture.';
+
+  @override
+  String get instStorage => 'The device does not have enough free space.';
+
+  @override
+  String get instRefused =>
+      'The device refused. Some phones (e.g. Xiaomi) also need the \"Install via USB\" option.';
+
+  @override
+  String get instUnsigned => 'The APK is not signed.';
+
+  @override
+  String get debugKeyPill => 'debug key';
+
+  @override
+  String get debugKeyPillTip =>
+      'Signed with a debug key: the Play Store refuses it and it cannot update an app that has another key.';
+
+  @override
+  String get warnDebugKeyAab =>
+      'The AAB seems set to be signed with the debug key (android/app/build.gradle). The Play Store will refuse it.';
+
+  @override
+  String get warnDebugKeyApk =>
+      'The APK seems set to be signed with the debug key. To install it over an app with another key, the old one must be removed first.';
+
+  @override
+  String errorTitle(String step) {
+    return 'What went wrong: $step';
+  }
+
+  @override
+  String get showLog => 'Show the step';
+
+  @override
+  String get cleanRetry => 'Clean & try again';
+
+  @override
+  String get openDevSettings => 'Open settings';
+
+  @override
+  String get acceptLicenses => 'Accept licenses';
+
+  @override
+  String get openDiagnostics => 'Diagnostics';
+
+  @override
+  String get ekFileLocked =>
+      'A file is in use by another program. Close your app if it is running and try again.';
+
+  @override
+  String get ekDeveloperMode => 'Windows needs \"Developer Mode\" for this build.';
+
+  @override
+  String get ekAndroidLicenses => 'The Android SDK licenses have not been accepted.';
+
+  @override
+  String get ekNoAndroidSdk => 'The Android SDK was not found. Install it from Android Studio.';
+
+  @override
+  String get ekNoVisualStudio => 'Visual Studio with \"Desktop development with C++\" is missing.';
+
+  @override
+  String get ekJavaVersion => 'The Java version does not match the project\'s Gradle.';
+
+  @override
+  String get ekKeystore => 'A problem with the signing key. Check android/key.properties and its passwords.';
+
+  @override
+  String get ekMinSdk => 'A package needs a higher minSdk in android/app/build.gradle.';
+
+  @override
+  String get ekCompileSdk => 'A package needs a newer compileSdk in android/app/build.gradle.';
+
+  @override
+  String get ekOutOfMemory => 'Not enough memory. Close other programs and try again.';
+
+  @override
+  String get ekDiskFull => 'The disk is full. Free some space and try again.';
+
+  @override
+  String get ekMovedProject =>
+      'The project folder was moved and the old build no longer matches. It needs a clean.';
+
+  @override
+  String get ekLocalChanges => 'The Flutter SDK has local changes, so it does not update by itself.';
+
+  @override
+  String get ekDartCode => 'There is a mistake in the Dart code.';
+
+  @override
+  String get ekPackages => 'Some packages in pubspec.yaml do not fit together or do not exist.';
+
+  @override
+  String get ekNetwork => 'A problem with the internet connection.';
+
+  @override
+  String get ekTests => 'Some tests failed.';
+
+  @override
+  String get ekAnalyzer => 'The analyzer found problems in the code.';
+
+  @override
+  String get ekUnknown => 'The step failed. The output says:';
+
+  @override
+  String get notifyOk => 'Build finished';
+
+  @override
+  String get notifyFailed => 'Build failed';
+
+  @override
+  String get notifyCancelled => 'Build stopped';
 }

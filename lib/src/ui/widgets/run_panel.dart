@@ -1,16 +1,20 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
 import '../../logic/artifacts.dart';
+import '../../logic/signing.dart';
 import '../../models/build_target.dart';
 import '../../services/exporter.dart';
 import '../../services/system_shell.dart';
 import '../../state/app_controller.dart';
 import 'common.dart';
+import '../install_flow.dart';
 import 'console.dart';
+import 'error_card.dart';
 import 'platform_grid.dart';
 import '../l10n_ext.dart';
 
@@ -46,20 +50,41 @@ class _RunPanelState extends State<RunPanel> {
   Widget build(BuildContext context) {
     final c = widget.c;
     if (stepFilter != null && stepFilter! >= c.steps.length) stepFilter = null;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Header(
-          c: c,
-          selected: stepFilter,
-          onStep: (i) => setState(() => stepFilter = stepFilter == i ? null : i),
-        ),
-        if (c.artifacts.isNotEmpty && !c.isRunning) ...[const SizedBox(height: 12), _Results(c: c)],
-        const SizedBox(height: 12),
-        Expanded(
-          child: Console(c: c, stepFilter: stepFilter, onClearStep: () => setState(() => stepFilter = null)),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // In a low window the results scroll, so the console keeps its room.
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: (box.maxHeight - 170).clamp(100, double.infinity)),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Header(
+                    c: c,
+                    selected: stepFilter,
+                    onStep: (i) => setState(() => stepFilter = stepFilter == i ? null : i),
+                  ),
+                  if (c.error != null && c.errorStep < c.steps.length && c.runState == RunState.failed) ...[
+                    const SizedBox(height: 12),
+                    ErrorCard(c: c, onShowStep: (i) => setState(() => stepFilter = i)),
+                  ],
+                  if (c.artifacts.isNotEmpty && !c.isRunning) ...[const SizedBox(height: 12), _Results(c: c)],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: Console(
+              c: c,
+              stepFilter: stepFilter,
+              onClearStep: () => setState(() => stepFilter = null),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -249,6 +274,28 @@ class _Results extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (c.artifacts.any((a) => !a.symbols && (a.targetId == 'apk' || a.targetId == 'windows')))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  if (c.artifacts.any((a) => a.targetId == 'apk' && !a.symbols))
+                    FilledButton.icon(
+                      onPressed: c.isLocked ? null : () => installFlow(context, c),
+                      icon: const Icon(Icons.install_mobile, size: 18),
+                      label: Text(l.installOnPhone),
+                    ),
+                  if (Platform.isWindows && c.artifacts.any((a) => a.targetId == 'windows' && !a.symbols))
+                    FilledButton.icon(
+                      onPressed: c.isLocked ? null : () => runWindowsBuild(context, c),
+                      icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                      label: Text(l.runApp),
+                    ),
+                ],
+              ),
+            ),
           // Where the copies are.
           Container(
             padding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
@@ -348,6 +395,13 @@ class _ArtifactRow extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                     Pill(formatBytes(size)),
+                    if (c.signing[artifact.path] == SigningKey.debug)
+                      Pill(
+                        l.debugKeyPill,
+                        icon: Icons.key_off_outlined,
+                        color: Colors.orange.shade700,
+                        tooltip: l.debugKeyPillTip,
+                      ),
                     if (copy == null) Pill(l.inBuildFolder, color: Colors.orange.shade700),
                   ],
                 ),

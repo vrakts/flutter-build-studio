@@ -11,6 +11,7 @@ class ProjectInfo {
     this.isFlutter = false,
     this.platformDirs = const {},
     this.pubspecError,
+    this.releaseDebugKey = false,
   });
 
   final String path;
@@ -28,6 +29,9 @@ class ProjectInfo {
   /// Technical detail when pubspec.yaml cannot be read.
   final String? pubspecError;
 
+  /// Android release builds are set to be signed with the debug key.
+  final bool releaseDebugKey;
+
   bool get isValid => hasPubspec && pubspecError == null && isFlutter;
 
   /// `1.2.3` part of the version.
@@ -40,7 +44,12 @@ class ProjectInfo {
 }
 
 /// Parses pubspec.yaml text. Pure, so it can be unit-tested.
-ProjectInfo parsePubspec(String path, String yamlText, Set<String> platformDirs) {
+ProjectInfo parsePubspec(
+  String path,
+  String yamlText,
+  Set<String> platformDirs, {
+  bool releaseDebugKey = false,
+}) {
   try {
     final doc = loadYaml(yamlText);
     if (doc is! YamlMap) {
@@ -61,6 +70,7 @@ ProjectInfo parsePubspec(String path, String yamlText, Set<String> platformDirs)
       version: doc['version']?.toString() ?? '',
       description: doc['description']?.toString() ?? '',
       isFlutter: isFlutter,
+      releaseDebugKey: releaseDebugKey,
       platformDirs: platformDirs,
     );
   } on YamlException catch (e) {

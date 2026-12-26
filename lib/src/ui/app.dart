@@ -10,6 +10,8 @@ import 'pages/doctor_page.dart';
 import 'pages/history_page.dart';
 import 'pages/settings_page.dart';
 import 'widgets/common.dart';
+import 'widgets/cpu_bar.dart';
+import 'widgets/drop_zone.dart';
 import 'l10n_ext.dart';
 
 ThemeData _theme(Color seed, Brightness b) {
@@ -172,74 +174,77 @@ class _ShellState extends State<Shell> {
   Widget build(BuildContext context) {
     return Material(
       child: Scaffold(
-        body: ValueListenableBuilder<int>(
-          valueListenable: c.page,
-          builder: (context, page, _) => Column(
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    LayoutBuilder(
-                      builder: (context, box) {
-                        final extended = MediaQuery.sizeOf(context).width >= 1500;
-                        return SingleChildScrollView(
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(minHeight: box.maxHeight),
-                            child: IntrinsicHeight(
-                              child: NavigationRail(
-                                extended: extended,
-                                minExtendedWidth: 200,
-                                labelType: extended
-                                    ? NavigationRailLabelType.none
-                                    : NavigationRailLabelType.all,
-                                selectedIndex: page,
-                                onDestinationSelected: go,
-                                leading: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                  child: _Logo(extended: extended),
+        body: DropZone(
+          c: c,
+          child: ValueListenableBuilder<int>(
+            valueListenable: c.page,
+            builder: (context, page, _) => Column(
+              children: [
+                Expanded(
+                  child: Row(
+                    children: [
+                      LayoutBuilder(
+                        builder: (context, box) {
+                          final extended = MediaQuery.sizeOf(context).width >= 1500;
+                          return SingleChildScrollView(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(minHeight: box.maxHeight),
+                              child: IntrinsicHeight(
+                                child: NavigationRail(
+                                  extended: extended,
+                                  minExtendedWidth: 200,
+                                  labelType: extended
+                                      ? NavigationRailLabelType.none
+                                      : NavigationRailLabelType.all,
+                                  selectedIndex: page,
+                                  onDestinationSelected: go,
+                                  leading: Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    child: _Logo(extended: extended),
+                                  ),
+                                  destinations: [
+                                    for (final p in _pages)
+                                      NavigationRailDestination(
+                                        icon: Icon(p.icon),
+                                        selectedIcon: Icon(p.selectedIcon),
+                                        label: Text(switch (p.label) {
+                                          'doctor' => context.l.navDoctor,
+                                          'history' => context.l.navHistory,
+                                          'settings' => context.l.navSettings,
+                                          _ => context.l.navBuild,
+                                        }),
+                                      ),
+                                  ],
                                 ),
-                                destinations: [
-                                  for (final p in _pages)
-                                    NavigationRailDestination(
-                                      icon: Icon(p.icon),
-                                      selectedIcon: Icon(p.selectedIcon),
-                                      label: Text(switch (p.label) {
-                                        'doctor' => context.l.navDoctor,
-                                        'history' => context.l.navHistory,
-                                        'settings' => context.l.navSettings,
-                                        _ => context.l.navBuild,
-                                      }),
-                                    ),
-                                ],
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    Expanded(
-                      child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 180),
-                        child: KeyedSubtree(
-                          key: ValueKey(page),
-                          child: ListenableBuilder(
-                            listenable: c,
-                            builder: (context, _) => switch (page) {
-                              _ when !c.ready => const Center(child: CircularProgressIndicator()),
-                              0 => BuildPage(c: c),
-                              1 => DoctorPage(c: c),
-                              2 => HistoryPage(c: c),
-                              _ => SettingsPage(c: c),
-                            },
+                          );
+                        },
+                      ),
+                      Expanded(
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 180),
+                          child: KeyedSubtree(
+                            key: ValueKey(page),
+                            child: ListenableBuilder(
+                              listenable: c,
+                              builder: (context, _) => switch (page) {
+                                _ when !c.ready => const Center(child: CircularProgressIndicator()),
+                                0 => BuildPage(c: c),
+                                1 => DoctorPage(c: c),
+                                2 => HistoryPage(c: c),
+                                _ => SettingsPage(c: c),
+                              },
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              _StatusBar(c: c),
-            ],
+                _StatusBar(c: c),
+              ],
+            ),
           ),
         ),
       ),
@@ -297,9 +302,10 @@ class _StatusBar extends StatelessWidget {
       builder: (context, _) {
         final sdk = c.sdk;
         final saved = c.lastSaved;
+        final wide = MediaQuery.sizeOf(context).width >= 1200;
         final style = TextStyle(fontSize: 12, color: scheme.onSurfaceVariant);
         return Container(
-          height: 28,
+          height: 34,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
@@ -307,42 +313,71 @@ class _StatusBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              InkWell(
-                onTap: () => c.page.value = 1,
-                child: Row(
-                  children: [
-                    Icon(
-                      c.sdkProbing
-                          ? Icons.hourglass_top
-                          : sdk?.ok == true
-                          ? Icons.check_circle
-                          : Icons.error,
-                      size: 14,
-                      color: sdk?.ok == true ? Colors.green.shade600 : scheme.error,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      c.sdkProbing
-                          ? context.l.checkingFlutter
-                          : sdk?.ok == true
-                          ? 'Flutter ${sdk!.version} · ${sdk.channel} · Dart ${sdk.dartVersion}'
-                          : context.l.noSdk,
-                      style: style,
-                    ),
-                  ],
+              Flexible(
+                child: InkWell(
+                  onTap: () => c.page.value = 1,
+                  child: Row(
+                    children: [
+                      Icon(
+                        c.sdkProbing
+                            ? Icons.hourglass_top
+                            : sdk?.ok == true
+                            ? Icons.check_circle
+                            : Icons.error,
+                        size: 14,
+                        color: sdk?.ok == true ? Colors.green.shade600 : scheme.error,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          c.sdkProbing
+                              ? context.l.checkingFlutter
+                              : sdk?.ok == true
+                              ? 'Flutter ${sdk!.version} · ${sdk.channel} · Dart ${sdk.dartVersion}'
+                              : context.l.noSdk,
+                          style: style,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
+              if (c.newFlutter != null)
+                wide
+                    ? TextButton.icon(
+                        onPressed: () => c.page.value = 1,
+                        icon: const Icon(Icons.new_releases_outlined, size: 14),
+                        label: Text(
+                          context.l.flutterUpdate(c.newFlutter!),
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      )
+                    : IconButton(
+                        tooltip: context.l.flutterUpdate(c.newFlutter!),
+                        onPressed: () => c.page.value = 1,
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                        icon: Icon(Icons.new_releases_outlined, size: 16, color: scheme.primary),
+                      ),
               const SizedBox(width: 16),
               if (c.isRunning) ...[
                 const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.6)),
                 const SizedBox(width: 6),
-                Text(
-                  context.l.runningStep(c.currentStep >= 0 ? c.steps[c.currentStep].title : '…'),
-                  style: style,
+                Flexible(
+                  child: Text(
+                    context.l.runningStep(c.currentStep >= 0 ? c.steps[c.currentStep].title : '…'),
+                    style: style,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               ],
               const Spacer(),
-              if (saved != null)
+              CpuBar(c: c),
+              const SizedBox(width: 12),
+              if (saved != null && wide)
                 Tooltip(
                   message: context.l.autosaveTip,
                   child: Row(

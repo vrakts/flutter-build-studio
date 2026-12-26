@@ -113,6 +113,16 @@ List<Issue> validate({
     }
   }
 
+  // Signing.
+  if (project.releaseDebugKey && o.mode == BuildMode.release && project.platformDirs.contains('android')) {
+    if (profile.targets.contains('appbundle')) {
+      issues.add(Issue(Severity.warning, l.warnDebugKeyAab));
+    }
+    if (profile.targets.contains('apk')) {
+      issues.add(Issue(Severity.info, l.warnDebugKeyApk));
+    }
+  }
+
   // Build name / number.
   final name = o.buildName.trim();
   final number = o.buildNumber.trim();

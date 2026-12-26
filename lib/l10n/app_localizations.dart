@@ -1696,6 +1696,654 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Διακοπή και κλείσιμο'**
   String get exitOk;
+
+  /// No description provided for @presets.
+  ///
+  /// In el, this message translates to:
+  /// **'Τι θέλεις να φτιάξεις;'**
+  String get presets;
+
+  /// No description provided for @presetsSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Διάλεξε ένα έτοιμο προφίλ και πάτα Build.'**
+  String get presetsSub;
+
+  /// No description provided for @presetQuickApk.
+  ///
+  /// In el, this message translates to:
+  /// **'Γρήγορο APK'**
+  String get presetQuickApk;
+
+  /// No description provided for @presetQuickApkSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Για εγκατάσταση σε κινητό'**
+  String get presetQuickApkSub;
+
+  /// No description provided for @presetPlayStore.
+  ///
+  /// In el, this message translates to:
+  /// **'Play Store'**
+  String get presetPlayStore;
+
+  /// No description provided for @presetPlayStoreSub.
+  ///
+  /// In el, this message translates to:
+  /// **'AAB για ανέβασμα'**
+  String get presetPlayStoreSub;
+
+  /// No description provided for @presetWindowsZip.
+  ///
+  /// In el, this message translates to:
+  /// **'Windows zip'**
+  String get presetWindowsZip;
+
+  /// No description provided for @presetWindowsZipSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Έτοιμο για διανομή'**
+  String get presetWindowsZipSub;
+
+  /// No description provided for @presetWeb.
+  ///
+  /// In el, this message translates to:
+  /// **'Web'**
+  String get presetWeb;
+
+  /// No description provided for @presetWebSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Στατικός ιστότοπος'**
+  String get presetWebSub;
+
+  /// No description provided for @presetAll.
+  ///
+  /// In el, this message translates to:
+  /// **'Όλα'**
+  String get presetAll;
+
+  /// No description provided for @presetAllSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Ό,τι χτίζεται εδώ'**
+  String get presetAllSub;
+
+  /// No description provided for @presetUnavailable.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν γίνεται για αυτό το project σε αυτόν τον υπολογιστή.'**
+  String get presetUnavailable;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In el, this message translates to:
+  /// **'Περισσότερες επιλογές'**
+  String get moreOptions;
+
+  /// No description provided for @fewerOptions.
+  ///
+  /// In el, this message translates to:
+  /// **'Λιγότερες επιλογές'**
+  String get fewerOptions;
+
+  /// No description provided for @versionTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Έκδοση'**
+  String get versionTitle;
+
+  /// No description provided for @versionSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα κλικ γράφει τη νέα έκδοση στο pubspec.yaml.'**
+  String get versionSub;
+
+  /// No description provided for @versionNone.
+  ///
+  /// In el, this message translates to:
+  /// **'Το pubspec.yaml δεν έχει έκδοση της μορφής 1.2.3+4.'**
+  String get versionNone;
+
+  /// No description provided for @versionSet.
+  ///
+  /// In el, this message translates to:
+  /// **'Νέα έκδοση: {version}'**
+  String versionSet(String version);
+
+  /// No description provided for @versionFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν άλλαξε η έκδοση: {error}'**
+  String versionFailed(String error);
+
+  /// No description provided for @versionOverride.
+  ///
+  /// In el, this message translates to:
+  /// **'Τα builds παίρνουν σταθερά {version} αντί για την έκδοση του pubspec.yaml.'**
+  String versionOverride(String version);
+
+  /// No description provided for @useProjectVersion.
+  ///
+  /// In el, this message translates to:
+  /// **'Χρήση του pubspec.yaml'**
+  String get useProjectVersion;
+
+  /// No description provided for @modeAndOverride.
+  ///
+  /// In el, this message translates to:
+  /// **'Λειτουργία & προσωρινή έκδοση'**
+  String get modeAndOverride;
+
+  /// No description provided for @willBuild.
+  ///
+  /// In el, this message translates to:
+  /// **'{what} · {mode}'**
+  String willBuild(String what, String mode);
+
+  /// No description provided for @dropHere.
+  ///
+  /// In el, this message translates to:
+  /// **'Άφησε εδώ τον φάκελο του project'**
+  String get dropHere;
+
+  /// No description provided for @cpuUse.
+  ///
+  /// In el, this message translates to:
+  /// **'CPU {n}%'**
+  String cpuUse(int n);
+
+  /// No description provided for @cpuTip.
+  ///
+  /// In el, this message translates to:
+  /// **'Χρήση CPU σε όλο τον υπολογιστή\nΕφαρμογή: {app}%\nΔιεργασίες build: {builds}%'**
+  String cpuTip(int app, int builds);
+
+  /// No description provided for @cpuLimit.
+  ///
+  /// In el, this message translates to:
+  /// **'Όριο {n}%'**
+  String cpuLimit(int n);
+
+  /// No description provided for @cpuNoLimit.
+  ///
+  /// In el, this message translates to:
+  /// **'Χωρίς όριο'**
+  String get cpuNoLimit;
+
+  /// No description provided for @cpuLimitTip.
+  ///
+  /// In el, this message translates to:
+  /// **'Μέγιστη CPU για τις διεργασίες build. Αλλάζει αμέσως, και ενώ τρέχουν. Χαμηλό όριο = πιο αργό build.'**
+  String get cpuLimitTip;
+
+  /// No description provided for @flutterUpdate.
+  ///
+  /// In el, this message translates to:
+  /// **'Νέο Flutter {version}'**
+  String flutterUpdate(String version);
+
+  /// No description provided for @flutterUpdateSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Έχεις {current}. Διαθέσιμη έκδοση: {version}.'**
+  String flutterUpdateSub(String current, String version);
+
+  /// No description provided for @flutterUpToDate.
+  ///
+  /// In el, this message translates to:
+  /// **'Έχεις την τελευταία έκδοση του καναλιού {channel}.'**
+  String flutterUpToDate(String channel);
+
+  /// No description provided for @flutterCheckFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν έγινε έλεγχος για νέα έκδοση: {error}'**
+  String flutterCheckFailed(String error);
+
+  /// No description provided for @flutterCheckChannel.
+  ///
+  /// In el, this message translates to:
+  /// **'Το κανάλι {channel} δεν έχει λίστα εκδόσεων. Χρησιμοποίησε το flutter upgrade.'**
+  String flutterCheckChannel(String channel);
+
+  /// No description provided for @checkUpdate.
+  ///
+  /// In el, this message translates to:
+  /// **'Έλεγχος για ενημέρωση'**
+  String get checkUpdate;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In el, this message translates to:
+  /// **'Ενημέρωση τώρα'**
+  String get updateNow;
+
+  /// No description provided for @checkUpdatesSetting.
+  ///
+  /// In el, this message translates to:
+  /// **'Έλεγχος για νέο Flutter στην εκκίνηση'**
+  String get checkUpdatesSetting;
+
+  /// No description provided for @checkUpdatesSettingSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Κατεβάζει τη δημόσια λίστα εκδόσεων του Flutter.'**
+  String get checkUpdatesSettingSub;
+
+  /// No description provided for @notifySetting.
+  ///
+  /// In el, this message translates to:
+  /// **'Ειδοποίηση στο τέλος'**
+  String get notifySetting;
+
+  /// No description provided for @notifySettingSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Εμφανίζει ειδοποίηση του συστήματος όταν τελειώνει ένα build.'**
+  String get notifySettingSub;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Εργαλεία και βιβλιοθήκες'**
+  String get toolsTitle;
+
+  /// No description provided for @toolsSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Τι είναι εγκατεστημένο και τι χρησιμοποιεί το project.'**
+  String get toolsSub;
+
+  /// No description provided for @toolsComputer.
+  ///
+  /// In el, this message translates to:
+  /// **'Στον υπολογιστή'**
+  String get toolsComputer;
+
+  /// No description provided for @toolsProject.
+  ///
+  /// In el, this message translates to:
+  /// **'Στο project'**
+  String get toolsProject;
+
+  /// No description provided for @toolsPackages.
+  ///
+  /// In el, this message translates to:
+  /// **'Πακέτα ({n})'**
+  String toolsPackages(int n);
+
+  /// No description provided for @toolMissing.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε'**
+  String get toolMissing;
+
+  /// No description provided for @toolNeeded.
+  ///
+  /// In el, this message translates to:
+  /// **'Λείπει και χρειάζεται για αυτό το project'**
+  String get toolNeeded;
+
+  /// No description provided for @installOnPhone.
+  ///
+  /// In el, this message translates to:
+  /// **'Εγκατάσταση σε κινητό'**
+  String get installOnPhone;
+
+  /// No description provided for @runApp.
+  ///
+  /// In el, this message translates to:
+  /// **'Εκτέλεση'**
+  String get runApp;
+
+  /// No description provided for @noExe.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε το .exe του build.'**
+  String get noExe;
+
+  /// No description provided for @apkGone.
+  ///
+  /// In el, this message translates to:
+  /// **'Το APK δεν υπάρχει πια. Κάνε ξανά build.'**
+  String get apkGone;
+
+  /// No description provided for @noAndroidSdkTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε το Android SDK'**
+  String get noAndroidSdkTitle;
+
+  /// No description provided for @noAndroidSdkMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Χρειάζεται για την επικοινωνία με το κινητό. Εγκατάστησέ το από το Android Studio.'**
+  String get noAndroidSdkMsg;
+
+  /// No description provided for @noDeviceTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε κινητό'**
+  String get noDeviceTitle;
+
+  /// No description provided for @noDeviceMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Σύνδεσε το κινητό με USB, άνοιξε τον «Εντοπισμό σφαλμάτων USB» στις επιλογές προγραμματιστή και δοκίμασε ξανά.'**
+  String get noDeviceMsg;
+
+  /// No description provided for @deviceUnauthorized.
+  ///
+  /// In el, this message translates to:
+  /// **'Το κινητό {model} περιμένει έγκριση. Ξεκλείδωσέ το και αποδέξου το μήνυμα για τον εντοπισμό σφαλμάτων USB.'**
+  String deviceUnauthorized(String model);
+
+  /// No description provided for @retry.
+  ///
+  /// In el, this message translates to:
+  /// **'Ξανά'**
+  String get retry;
+
+  /// No description provided for @chooseDevice.
+  ///
+  /// In el, this message translates to:
+  /// **'Σε ποια συσκευή;'**
+  String get chooseDevice;
+
+  /// No description provided for @noApkForDevice.
+  ///
+  /// In el, this message translates to:
+  /// **'Κανένα από τα APK δεν ταιριάζει στην αρχιτεκτονική της συσκευής ({abi}).'**
+  String noApkForDevice(String abi);
+
+  /// No description provided for @debugKeyTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Προσοχή: debug κλειδί'**
+  String get debugKeyTitle;
+
+  /// No description provided for @debugKeyMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Το APK είναι υπογεγραμμένο με debug κλειδί και η εφαρμογή υπάρχει ήδη στη συσκευή {device}.\n\nΑν η εγκατεστημένη έχει άλλο κλειδί, πρέπει πρώτα να διαγραφεί. Η διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.'**
+  String debugKeyMsg(String device);
+
+  /// No description provided for @deleteAndInstall.
+  ///
+  /// In el, this message translates to:
+  /// **'Διαγραφή & εγκατάσταση'**
+  String get deleteAndInstall;
+
+  /// No description provided for @tryKeepData.
+  ///
+  /// In el, this message translates to:
+  /// **'Δοκιμή χωρίς διαγραφή'**
+  String get tryKeepData;
+
+  /// No description provided for @mustUninstallTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Πρέπει να διαγραφεί η παλιά εφαρμογή'**
+  String get mustUninstallTitle;
+
+  /// No description provided for @mustUninstallKey.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εφαρμογή στη συσκευή {device} έχει υπογραφεί με άλλο κλειδί, οπότε δεν γίνεται ενημέρωση.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.'**
+  String mustUninstallKey(String device);
+
+  /// No description provided for @mustUninstallDowngrade.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εφαρμογή στη συσκευή {device} είναι νεότερης έκδοσης.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.'**
+  String mustUninstallDowngrade(String device);
+
+  /// No description provided for @installing.
+  ///
+  /// In el, this message translates to:
+  /// **'Εγκατάσταση στη συσκευή {device}…'**
+  String installing(String device);
+
+  /// No description provided for @installedAndRunning.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εφαρμογή εγκαταστάθηκε και άνοιξε στη συσκευή {device}.'**
+  String installedAndRunning(String device);
+
+  /// No description provided for @installedNotRunning.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εφαρμογή εγκαταστάθηκε στη συσκευή {device}. Άνοιξέ την από εκεί.'**
+  String installedNotRunning(String device);
+
+  /// No description provided for @installFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εγκατάσταση απέτυχε'**
+  String get installFailed;
+
+  /// No description provided for @uninstallFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Η παλιά εφαρμογή δεν διαγράφηκε. Διάγραψέ την από το κινητό και δοκίμασε ξανά.'**
+  String get uninstallFailed;
+
+  /// No description provided for @instWrongAbi.
+  ///
+  /// In el, this message translates to:
+  /// **'Το APK δεν είναι για την αρχιτεκτονική αυτής της συσκευής.'**
+  String get instWrongAbi;
+
+  /// No description provided for @instStorage.
+  ///
+  /// In el, this message translates to:
+  /// **'Η συσκευή δεν έχει αρκετό ελεύθερο χώρο.'**
+  String get instStorage;
+
+  /// No description provided for @instRefused.
+  ///
+  /// In el, this message translates to:
+  /// **'Η συσκευή αρνήθηκε την εγκατάσταση. Σε κάποια κινητά (π.χ. Xiaomi) χρειάζεται και η επιλογή «Εγκατάσταση μέσω USB».'**
+  String get instRefused;
+
+  /// No description provided for @instUnsigned.
+  ///
+  /// In el, this message translates to:
+  /// **'Το APK δεν είναι υπογεγραμμένο.'**
+  String get instUnsigned;
+
+  /// No description provided for @debugKeyPill.
+  ///
+  /// In el, this message translates to:
+  /// **'debug κλειδί'**
+  String get debugKeyPill;
+
+  /// No description provided for @debugKeyPillTip.
+  ///
+  /// In el, this message translates to:
+  /// **'Υπογεγραμμένο με debug κλειδί: δεν γίνεται δεκτό στο Play Store και δεν ενημερώνει εφαρμογή με άλλο κλειδί.'**
+  String get debugKeyPillTip;
+
+  /// No description provided for @warnDebugKeyAab.
+  ///
+  /// In el, this message translates to:
+  /// **'Το AAB φαίνεται ότι θα υπογραφεί με debug κλειδί (android/app/build.gradle). Το Play Store θα το απορρίψει.'**
+  String get warnDebugKeyAab;
+
+  /// No description provided for @warnDebugKeyApk.
+  ///
+  /// In el, this message translates to:
+  /// **'Το APK φαίνεται ότι θα υπογραφεί με debug κλειδί. Για να μπει πάνω από εφαρμογή με άλλο κλειδί, η παλιά πρέπει πρώτα να διαγραφεί.'**
+  String get warnDebugKeyApk;
+
+  /// No description provided for @errorTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Τι πήγε στραβά: {step}'**
+  String errorTitle(String step);
+
+  /// No description provided for @showLog.
+  ///
+  /// In el, this message translates to:
+  /// **'Δες το βήμα'**
+  String get showLog;
+
+  /// No description provided for @cleanRetry.
+  ///
+  /// In el, this message translates to:
+  /// **'Καθαρισμός & ξανά'**
+  String get cleanRetry;
+
+  /// No description provided for @openDevSettings.
+  ///
+  /// In el, this message translates to:
+  /// **'Άνοιγμα ρυθμίσεων'**
+  String get openDevSettings;
+
+  /// No description provided for @acceptLicenses.
+  ///
+  /// In el, this message translates to:
+  /// **'Αποδοχή αδειών'**
+  String get acceptLicenses;
+
+  /// No description provided for @openDiagnostics.
+  ///
+  /// In el, this message translates to:
+  /// **'Διαγνωστικό'**
+  String get openDiagnostics;
+
+  /// No description provided for @ekFileLocked.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα αρχείο χρησιμοποιείται από άλλο πρόγραμμα. Κλείσε την εφαρμογή σου αν τρέχει και δοκίμασε ξανά.'**
+  String get ekFileLocked;
+
+  /// No description provided for @ekDeveloperMode.
+  ///
+  /// In el, this message translates to:
+  /// **'Τα Windows χρειάζονται τη «Λειτουργία προγραμματιστή» για αυτό το build.'**
+  String get ekDeveloperMode;
+
+  /// No description provided for @ekAndroidLicenses.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν έχεις αποδεχτεί τις άδειες του Android SDK.'**
+  String get ekAndroidLicenses;
+
+  /// No description provided for @ekNoAndroidSdk.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε το Android SDK. Εγκατάστησέ το από το Android Studio.'**
+  String get ekNoAndroidSdk;
+
+  /// No description provided for @ekNoVisualStudio.
+  ///
+  /// In el, this message translates to:
+  /// **'Λείπει το Visual Studio με το «Desktop development with C++».'**
+  String get ekNoVisualStudio;
+
+  /// No description provided for @ekJavaVersion.
+  ///
+  /// In el, this message translates to:
+  /// **'Η έκδοση της Java δεν ταιριάζει με το Gradle του project.'**
+  String get ekJavaVersion;
+
+  /// No description provided for @ekKeystore.
+  ///
+  /// In el, this message translates to:
+  /// **'Πρόβλημα με το κλειδί υπογραφής. Έλεγξε το android/key.properties και τους κωδικούς.'**
+  String get ekKeystore;
+
+  /// No description provided for @ekMinSdk.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα πακέτο χρειάζεται μεγαλύτερο minSdk στο android/app/build.gradle.'**
+  String get ekMinSdk;
+
+  /// No description provided for @ekCompileSdk.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα πακέτο χρειάζεται νεότερο compileSdk στο android/app/build.gradle.'**
+  String get ekCompileSdk;
+
+  /// No description provided for @ekOutOfMemory.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν έφτασε η μνήμη. Κλείσε άλλα προγράμματα και δοκίμασε ξανά.'**
+  String get ekOutOfMemory;
+
+  /// No description provided for @ekDiskFull.
+  ///
+  /// In el, this message translates to:
+  /// **'Γέμισε ο δίσκος. Ελευθέρωσε χώρο και δοκίμασε ξανά.'**
+  String get ekDiskFull;
+
+  /// No description provided for @ekMovedProject.
+  ///
+  /// In el, this message translates to:
+  /// **'Ο φάκελος του project μετακινήθηκε και το παλιό build δεν ταιριάζει. Χρειάζεται καθαρισμός.'**
+  String get ekMovedProject;
+
+  /// No description provided for @ekLocalChanges.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter SDK έχει δικές σου αλλαγές, οπότε δεν ενημερώνεται αυτόματα.'**
+  String get ekLocalChanges;
+
+  /// No description provided for @ekDartCode.
+  ///
+  /// In el, this message translates to:
+  /// **'Υπάρχει λάθος στον κώδικα Dart.'**
+  String get ekDartCode;
+
+  /// No description provided for @ekPackages.
+  ///
+  /// In el, this message translates to:
+  /// **'Κάποια πακέτα στο pubspec.yaml δεν ταιριάζουν μεταξύ τους ή δεν υπάρχουν.'**
+  String get ekPackages;
+
+  /// No description provided for @ekNetwork.
+  ///
+  /// In el, this message translates to:
+  /// **'Πρόβλημα σύνδεσης στο διαδίκτυο.'**
+  String get ekNetwork;
+
+  /// No description provided for @ekTests.
+  ///
+  /// In el, this message translates to:
+  /// **'Κάποια tests απέτυχαν.'**
+  String get ekTests;
+
+  /// No description provided for @ekAnalyzer.
+  ///
+  /// In el, this message translates to:
+  /// **'Το analyze βρήκε προβλήματα στον κώδικα.'**
+  String get ekAnalyzer;
+
+  /// No description provided for @ekUnknown.
+  ///
+  /// In el, this message translates to:
+  /// **'Το βήμα απέτυχε. Αυτά λέει η έξοδος:'**
+  String get ekUnknown;
+
+  /// No description provided for @notifyOk.
+  ///
+  /// In el, this message translates to:
+  /// **'Το build ολοκληρώθηκε'**
+  String get notifyOk;
+
+  /// No description provided for @notifyFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Το build απέτυχε'**
+  String get notifyFailed;
+
+  /// No description provided for @notifyCancelled.
+  ///
+  /// In el, this message translates to:
+  /// **'Το build διακόπηκε'**
+  String get notifyCancelled;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

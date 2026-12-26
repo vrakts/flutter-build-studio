@@ -36,6 +36,7 @@ class LogStore extends ChangeNotifier {
     lines.add(LogLine(text, level ?? classifyLine(text), step, _run));
     if (lines.length > maxLines) lines.removeRange(0, lines.length - maxLines);
     _revision++;
+    if (_disposed) return;
     _pending ??= Timer(const Duration(milliseconds: 80), () {
       _pending = null;
       notifyListeners();
@@ -51,8 +52,11 @@ class LogStore extends ChangeNotifier {
   String asText({bool Function(LogLine)? where}) =>
       lines.where(where ?? (_) => true).map((l) => l.text).join('\n');
 
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     _pending?.cancel();
     super.dispose();
   }

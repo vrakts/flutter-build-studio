@@ -9,7 +9,7 @@ import 'widgets/common.dart';
 import 'l10n_ext.dart';
 
 /// Checks the configuration, explains any problem, then starts the run.
-Future<void> requestBuild(BuildContext context, AppController c) async {
+Future<void> requestBuild(BuildContext context, AppController c, {bool cleanFirst = false}) async {
   if (c.isBusy) {
     toast(context, context.l.busyAlready);
     return;
@@ -45,7 +45,7 @@ Future<void> requestBuild(BuildContext context, AppController c) async {
     );
     if (!go) return;
   }
-  await c.startBuild(skipTargets: t.badTargets);
+  await c.startBuild(skipTargets: t.badTargets, cleanFirst: cleanFirst);
 }
 
 /// Shows the exact commands that a run would execute.

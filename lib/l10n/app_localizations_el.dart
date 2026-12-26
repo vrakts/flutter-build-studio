@@ -973,4 +973,383 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get exitOk => 'Διακοπή και κλείσιμο';
+
+  @override
+  String get presets => 'Τι θέλεις να φτιάξεις;';
+
+  @override
+  String get presetsSub => 'Διάλεξε ένα έτοιμο προφίλ και πάτα Build.';
+
+  @override
+  String get presetQuickApk => 'Γρήγορο APK';
+
+  @override
+  String get presetQuickApkSub => 'Για εγκατάσταση σε κινητό';
+
+  @override
+  String get presetPlayStore => 'Play Store';
+
+  @override
+  String get presetPlayStoreSub => 'AAB για ανέβασμα';
+
+  @override
+  String get presetWindowsZip => 'Windows zip';
+
+  @override
+  String get presetWindowsZipSub => 'Έτοιμο για διανομή';
+
+  @override
+  String get presetWeb => 'Web';
+
+  @override
+  String get presetWebSub => 'Στατικός ιστότοπος';
+
+  @override
+  String get presetAll => 'Όλα';
+
+  @override
+  String get presetAllSub => 'Ό,τι χτίζεται εδώ';
+
+  @override
+  String get presetUnavailable => 'Δεν γίνεται για αυτό το project σε αυτόν τον υπολογιστή.';
+
+  @override
+  String get moreOptions => 'Περισσότερες επιλογές';
+
+  @override
+  String get fewerOptions => 'Λιγότερες επιλογές';
+
+  @override
+  String get versionTitle => 'Έκδοση';
+
+  @override
+  String get versionSub => 'Ένα κλικ γράφει τη νέα έκδοση στο pubspec.yaml.';
+
+  @override
+  String get versionNone => 'Το pubspec.yaml δεν έχει έκδοση της μορφής 1.2.3+4.';
+
+  @override
+  String versionSet(String version) {
+    return 'Νέα έκδοση: $version';
+  }
+
+  @override
+  String versionFailed(String error) {
+    return 'Δεν άλλαξε η έκδοση: $error';
+  }
+
+  @override
+  String versionOverride(String version) {
+    return 'Τα builds παίρνουν σταθερά $version αντί για την έκδοση του pubspec.yaml.';
+  }
+
+  @override
+  String get useProjectVersion => 'Χρήση του pubspec.yaml';
+
+  @override
+  String get modeAndOverride => 'Λειτουργία & προσωρινή έκδοση';
+
+  @override
+  String willBuild(String what, String mode) {
+    return '$what · $mode';
+  }
+
+  @override
+  String get dropHere => 'Άφησε εδώ τον φάκελο του project';
+
+  @override
+  String cpuUse(int n) {
+    return 'CPU $n%';
+  }
+
+  @override
+  String cpuTip(int app, int builds) {
+    return 'Χρήση CPU σε όλο τον υπολογιστή\nΕφαρμογή: $app%\nΔιεργασίες build: $builds%';
+  }
+
+  @override
+  String cpuLimit(int n) {
+    return 'Όριο $n%';
+  }
+
+  @override
+  String get cpuNoLimit => 'Χωρίς όριο';
+
+  @override
+  String get cpuLimitTip =>
+      'Μέγιστη CPU για τις διεργασίες build. Αλλάζει αμέσως, και ενώ τρέχουν. Χαμηλό όριο = πιο αργό build.';
+
+  @override
+  String flutterUpdate(String version) {
+    return 'Νέο Flutter $version';
+  }
+
+  @override
+  String flutterUpdateSub(String current, String version) {
+    return 'Έχεις $current. Διαθέσιμη έκδοση: $version.';
+  }
+
+  @override
+  String flutterUpToDate(String channel) {
+    return 'Έχεις την τελευταία έκδοση του καναλιού $channel.';
+  }
+
+  @override
+  String flutterCheckFailed(String error) {
+    return 'Δεν έγινε έλεγχος για νέα έκδοση: $error';
+  }
+
+  @override
+  String flutterCheckChannel(String channel) {
+    return 'Το κανάλι $channel δεν έχει λίστα εκδόσεων. Χρησιμοποίησε το flutter upgrade.';
+  }
+
+  @override
+  String get checkUpdate => 'Έλεγχος για ενημέρωση';
+
+  @override
+  String get updateNow => 'Ενημέρωση τώρα';
+
+  @override
+  String get checkUpdatesSetting => 'Έλεγχος για νέο Flutter στην εκκίνηση';
+
+  @override
+  String get checkUpdatesSettingSub => 'Κατεβάζει τη δημόσια λίστα εκδόσεων του Flutter.';
+
+  @override
+  String get notifySetting => 'Ειδοποίηση στο τέλος';
+
+  @override
+  String get notifySettingSub => 'Εμφανίζει ειδοποίηση του συστήματος όταν τελειώνει ένα build.';
+
+  @override
+  String get toolsTitle => 'Εργαλεία και βιβλιοθήκες';
+
+  @override
+  String get toolsSub => 'Τι είναι εγκατεστημένο και τι χρησιμοποιεί το project.';
+
+  @override
+  String get toolsComputer => 'Στον υπολογιστή';
+
+  @override
+  String get toolsProject => 'Στο project';
+
+  @override
+  String toolsPackages(int n) {
+    return 'Πακέτα ($n)';
+  }
+
+  @override
+  String get toolMissing => 'Δεν βρέθηκε';
+
+  @override
+  String get toolNeeded => 'Λείπει και χρειάζεται για αυτό το project';
+
+  @override
+  String get installOnPhone => 'Εγκατάσταση σε κινητό';
+
+  @override
+  String get runApp => 'Εκτέλεση';
+
+  @override
+  String get noExe => 'Δεν βρέθηκε το .exe του build.';
+
+  @override
+  String get apkGone => 'Το APK δεν υπάρχει πια. Κάνε ξανά build.';
+
+  @override
+  String get noAndroidSdkTitle => 'Δεν βρέθηκε το Android SDK';
+
+  @override
+  String get noAndroidSdkMsg =>
+      'Χρειάζεται για την επικοινωνία με το κινητό. Εγκατάστησέ το από το Android Studio.';
+
+  @override
+  String get noDeviceTitle => 'Δεν βρέθηκε κινητό';
+
+  @override
+  String get noDeviceMsg =>
+      'Σύνδεσε το κινητό με USB, άνοιξε τον «Εντοπισμό σφαλμάτων USB» στις επιλογές προγραμματιστή και δοκίμασε ξανά.';
+
+  @override
+  String deviceUnauthorized(String model) {
+    return 'Το κινητό $model περιμένει έγκριση. Ξεκλείδωσέ το και αποδέξου το μήνυμα για τον εντοπισμό σφαλμάτων USB.';
+  }
+
+  @override
+  String get retry => 'Ξανά';
+
+  @override
+  String get chooseDevice => 'Σε ποια συσκευή;';
+
+  @override
+  String noApkForDevice(String abi) {
+    return 'Κανένα από τα APK δεν ταιριάζει στην αρχιτεκτονική της συσκευής ($abi).';
+  }
+
+  @override
+  String get debugKeyTitle => 'Προσοχή: debug κλειδί';
+
+  @override
+  String debugKeyMsg(String device) {
+    return 'Το APK είναι υπογεγραμμένο με debug κλειδί και η εφαρμογή υπάρχει ήδη στη συσκευή $device.\n\nΑν η εγκατεστημένη έχει άλλο κλειδί, πρέπει πρώτα να διαγραφεί. Η διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.';
+  }
+
+  @override
+  String get deleteAndInstall => 'Διαγραφή & εγκατάσταση';
+
+  @override
+  String get tryKeepData => 'Δοκιμή χωρίς διαγραφή';
+
+  @override
+  String get mustUninstallTitle => 'Πρέπει να διαγραφεί η παλιά εφαρμογή';
+
+  @override
+  String mustUninstallKey(String device) {
+    return 'Η εφαρμογή στη συσκευή $device έχει υπογραφεί με άλλο κλειδί, οπότε δεν γίνεται ενημέρωση.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.';
+  }
+
+  @override
+  String mustUninstallDowngrade(String device) {
+    return 'Η εφαρμογή στη συσκευή $device είναι νεότερης έκδοσης.\n\nΗ διαγραφή σβήνει και όλα τα δεδομένα της στη συσκευή.';
+  }
+
+  @override
+  String installing(String device) {
+    return 'Εγκατάσταση στη συσκευή $device…';
+  }
+
+  @override
+  String installedAndRunning(String device) {
+    return 'Η εφαρμογή εγκαταστάθηκε και άνοιξε στη συσκευή $device.';
+  }
+
+  @override
+  String installedNotRunning(String device) {
+    return 'Η εφαρμογή εγκαταστάθηκε στη συσκευή $device. Άνοιξέ την από εκεί.';
+  }
+
+  @override
+  String get installFailed => 'Η εγκατάσταση απέτυχε';
+
+  @override
+  String get uninstallFailed =>
+      'Η παλιά εφαρμογή δεν διαγράφηκε. Διάγραψέ την από το κινητό και δοκίμασε ξανά.';
+
+  @override
+  String get instWrongAbi => 'Το APK δεν είναι για την αρχιτεκτονική αυτής της συσκευής.';
+
+  @override
+  String get instStorage => 'Η συσκευή δεν έχει αρκετό ελεύθερο χώρο.';
+
+  @override
+  String get instRefused =>
+      'Η συσκευή αρνήθηκε την εγκατάσταση. Σε κάποια κινητά (π.χ. Xiaomi) χρειάζεται και η επιλογή «Εγκατάσταση μέσω USB».';
+
+  @override
+  String get instUnsigned => 'Το APK δεν είναι υπογεγραμμένο.';
+
+  @override
+  String get debugKeyPill => 'debug κλειδί';
+
+  @override
+  String get debugKeyPillTip =>
+      'Υπογεγραμμένο με debug κλειδί: δεν γίνεται δεκτό στο Play Store και δεν ενημερώνει εφαρμογή με άλλο κλειδί.';
+
+  @override
+  String get warnDebugKeyAab =>
+      'Το AAB φαίνεται ότι θα υπογραφεί με debug κλειδί (android/app/build.gradle). Το Play Store θα το απορρίψει.';
+
+  @override
+  String get warnDebugKeyApk =>
+      'Το APK φαίνεται ότι θα υπογραφεί με debug κλειδί. Για να μπει πάνω από εφαρμογή με άλλο κλειδί, η παλιά πρέπει πρώτα να διαγραφεί.';
+
+  @override
+  String errorTitle(String step) {
+    return 'Τι πήγε στραβά: $step';
+  }
+
+  @override
+  String get showLog => 'Δες το βήμα';
+
+  @override
+  String get cleanRetry => 'Καθαρισμός & ξανά';
+
+  @override
+  String get openDevSettings => 'Άνοιγμα ρυθμίσεων';
+
+  @override
+  String get acceptLicenses => 'Αποδοχή αδειών';
+
+  @override
+  String get openDiagnostics => 'Διαγνωστικό';
+
+  @override
+  String get ekFileLocked =>
+      'Ένα αρχείο χρησιμοποιείται από άλλο πρόγραμμα. Κλείσε την εφαρμογή σου αν τρέχει και δοκίμασε ξανά.';
+
+  @override
+  String get ekDeveloperMode => 'Τα Windows χρειάζονται τη «Λειτουργία προγραμματιστή» για αυτό το build.';
+
+  @override
+  String get ekAndroidLicenses => 'Δεν έχεις αποδεχτεί τις άδειες του Android SDK.';
+
+  @override
+  String get ekNoAndroidSdk => 'Δεν βρέθηκε το Android SDK. Εγκατάστησέ το από το Android Studio.';
+
+  @override
+  String get ekNoVisualStudio => 'Λείπει το Visual Studio με το «Desktop development with C++».';
+
+  @override
+  String get ekJavaVersion => 'Η έκδοση της Java δεν ταιριάζει με το Gradle του project.';
+
+  @override
+  String get ekKeystore =>
+      'Πρόβλημα με το κλειδί υπογραφής. Έλεγξε το android/key.properties και τους κωδικούς.';
+
+  @override
+  String get ekMinSdk => 'Ένα πακέτο χρειάζεται μεγαλύτερο minSdk στο android/app/build.gradle.';
+
+  @override
+  String get ekCompileSdk => 'Ένα πακέτο χρειάζεται νεότερο compileSdk στο android/app/build.gradle.';
+
+  @override
+  String get ekOutOfMemory => 'Δεν έφτασε η μνήμη. Κλείσε άλλα προγράμματα και δοκίμασε ξανά.';
+
+  @override
+  String get ekDiskFull => 'Γέμισε ο δίσκος. Ελευθέρωσε χώρο και δοκίμασε ξανά.';
+
+  @override
+  String get ekMovedProject =>
+      'Ο φάκελος του project μετακινήθηκε και το παλιό build δεν ταιριάζει. Χρειάζεται καθαρισμός.';
+
+  @override
+  String get ekLocalChanges => 'Το Flutter SDK έχει δικές σου αλλαγές, οπότε δεν ενημερώνεται αυτόματα.';
+
+  @override
+  String get ekDartCode => 'Υπάρχει λάθος στον κώδικα Dart.';
+
+  @override
+  String get ekPackages => 'Κάποια πακέτα στο pubspec.yaml δεν ταιριάζουν μεταξύ τους ή δεν υπάρχουν.';
+
+  @override
+  String get ekNetwork => 'Πρόβλημα σύνδεσης στο διαδίκτυο.';
+
+  @override
+  String get ekTests => 'Κάποια tests απέτυχαν.';
+
+  @override
+  String get ekAnalyzer => 'Το analyze βρήκε προβλήματα στον κώδικα.';
+
+  @override
+  String get ekUnknown => 'Το βήμα απέτυχε. Αυτά λέει η έξοδος:';
+
+  @override
+  String get notifyOk => 'Το build ολοκληρώθηκε';
+
+  @override
+  String get notifyFailed => 'Το build απέτυχε';
+
+  @override
+  String get notifyCancelled => 'Το build διακόπηκε';
 }

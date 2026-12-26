@@ -131,6 +131,20 @@ class SettingsPage extends StatelessWidget {
                         value: s.soundOnFinish,
                         onChanged: (v) => c.updateSettings((s) => s.soundOnFinish = v),
                       ),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(context.l.notifySetting),
+                        subtitle: Text(context.l.notifySettingSub),
+                        value: s.notifyOnFinish,
+                        onChanged: (v) => c.updateSettings((s) => s.notifyOnFinish = v),
+                      ),
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(context.l.checkUpdatesSetting),
+                        subtitle: Text(context.l.checkUpdatesSettingSub),
+                        value: s.checkUpdates,
+                        onChanged: (v) => c.updateSettings((s) => s.checkUpdates = v),
+                      ),
                     ],
                   ),
                 ),
@@ -238,9 +252,7 @@ class SettingsPage extends StatelessWidget {
         ok: context.l.import,
       );
       if (!ok) return;
-      c.settings = imported;
-      await c.refreshSdk(detect: imported.flutterPath.isEmpty);
-      await c.refreshProject();
+      await c.replaceSettings(imported);
       if (context.mounted) toast(context, context.l.settingsLoaded);
     } catch (e) {
       if (context.mounted) await showError(context, context.l.invalidFile, '$e');
@@ -257,9 +269,7 @@ class SettingsPage extends StatelessWidget {
       icon: Icons.restart_alt,
     );
     if (!ok) return;
-    c.settings = AppSettings();
-    await c.refreshSdk(detect: true);
-    await c.refreshProject();
+    await c.replaceSettings(AppSettings());
   }
 }
 

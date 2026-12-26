@@ -11,15 +11,23 @@ import '../logic/artifacts.dart';
 import '../logic/command_builder.dart';
 import '../logic/doctor_parser.dart';
 import '../logic/log_classifier.dart';
+import '../logic/error_summary.dart';
+import '../logic/presets.dart';
 import '../logic/project_info.dart';
+import '../logic/signing.dart';
 import '../logic/validator.dart';
+import '../logic/version_bump.dart';
 import '../models/app_settings.dart';
 import '../models/build_target.dart';
 import '../models/project_profile.dart';
 import '../services/exporter.dart';
+import '../services/flutter_releases.dart';
 import '../services/flutter_sdk.dart';
+import '../services/notifier.dart';
 import '../services/process_runner.dart';
 import '../services/settings_store.dart';
+import '../services/toolchain.dart';
+import 'cpu_monitor.dart';
 import 'log_store.dart';
 
 enum StepKind { prep, build, tool }
@@ -70,6 +78,8 @@ class AppController extends ChangeNotifier {
   final SettingsStore store;
   final ProcessRunner _runner = ProcessRunner();
 
+  late final CpuMonitor cpu = CpuMonitor(_runner);
+
   /// The latest run; its artifacts are in [artifacts].
   RunInfo? run;
   bool _active = false;
@@ -98,11 +108,27 @@ class AppController extends ChangeNotifier {
   List<Artifact> artifacts = [];
   List<ExportedItem> exported = [];
 
+  /// Who signed each .apk/.aab of the run, by artifact path.
+  Map<String, SigningKey> signing = {};
+
+  /// Why the run failed, and in which step (index).
+  BuildError? error;
+  int errorStep = -1;
+
   /// Folder the last export went to.
   String? exportDest;
   String? exportMessage;
   bool exporting = false;
   bool _cancelRequested = false;
+
+  // Updates and tools
+  String? newFlutter;
+  bool checkingUpdate = false;
+
+  /// Result of the last update check, for the diagnostics page.
+  String? updateMessage;
+  ToolReport? tools;
+  bool toolsRunning = false;
 
   // Doctor
   DoctorReport? doctor;
@@ -146,6 +172,8 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     settings = await store.load();
     ready = true;
+    if (settings.cpuLimit < 100) _runner.job?.setCpuLimit(settings.cpuLimit);
+    cpu.start();
     if (store.damagedCopy != null) {
       log.add(l.logSettingsDamaged(store.damagedCopy!), level: LogLevel.warning);
       if (store.fromBackup) log.add(l.logSettingsFromBackup, level: LogLevel.warning);
@@ -154,6 +182,8 @@ class AppController extends ChangeNotifier {
     await refreshProject();
     final saved = settings.flutterPath;
     await refreshSdk(detect: saved.isEmpty || !await File(saved).exists());
+    unawaited(refreshTools());
+    if (settings.checkUpdates) unawaited(checkFlutterUpdate(quiet: true));
   }
 
   void _changed({bool save = true}) {
@@ -185,6 +215,68 @@ class AppController extends ChangeNotifier {
     if (p == null) return;
     fn(p);
     _changed();
+  }
+
+  /// Takes effect at once, also on processes that are running.
+  void setCpuLimit(int percent) {
+    if (percent == settings.cpuLimit) return;
+    _runner.job?.setCpuLimit(percent);
+    updateSettings((s) => s.cpuLimit = percent);
+  }
+
+  /// Applies everything in [s] (import, reset).
+  Future<void> replaceSettings(AppSettings s) async {
+    settings = s;
+    _runner.job?.setCpuLimit(s.cpuLimit);
+    await refreshSdk(detect: s.flutterPath.isEmpty);
+    await refreshProject();
+  }
+
+  // ------------------------------------------------------- Updates, tools
+
+  /// Looks for a newer Flutter. When [quiet], being offline is no news.
+  Future<void> checkFlutterUpdate({bool quiet = false}) async {
+    final current = sdk;
+    if (current == null || !current.ok || checkingUpdate) return;
+    checkingUpdate = true;
+    notifyListeners();
+    try {
+      if (!const {'stable', 'beta'}.contains(current.channel)) {
+        newFlutter = null;
+        updateMessage = quiet ? null : l.flutterCheckChannel(current.channel);
+      } else {
+        newFlutter = newerRelease(await fetchReleases(host), current.channel, current.version);
+        updateMessage = newFlutter == null
+            ? l.flutterUpToDate(current.channel)
+            : l.flutterUpdateSub(current.version, newFlutter!);
+      }
+    } catch (e) {
+      if (!quiet) updateMessage = l.flutterCheckFailed('$e');
+    }
+    checkingUpdate = false;
+    notifyListeners();
+  }
+
+  Future<void> upgradeFlutter() async {
+    page.value = 0;
+    await runTool('flutter upgrade', [...globalFlags, 'upgrade']);
+    await refreshSdk();
+    if (newFlutter != null) await checkFlutterUpdate(quiet: true);
+  }
+
+  Future<void> refreshTools() async {
+    if (toolsRunning) return;
+    toolsRunning = true;
+    notifyListeners();
+    while (true) {
+      final path = profile?.path;
+      final report = await detectTools(host, path, project?.platformDirs ?? const {});
+      if (path != profile?.path) continue; // another project was selected
+      tools = report;
+      break;
+    }
+    toolsRunning = false;
+    notifyListeners();
   }
 
   // ------------------------------------------------------------------ SDK
@@ -247,6 +339,7 @@ class AppController extends ChangeNotifier {
     settings.selectedPath = path;
     profile?.lastUsed = DateTime.now();
     await refreshProject();
+    unawaited(refreshTools());
   }
 
   Future<void> removeProject(String path) async {
@@ -256,6 +349,7 @@ class AppController extends ChangeNotifier {
       settings.selectedPath = settings.projects.isEmpty ? null : settings.projects.first.path;
     }
     await refreshProject();
+    unawaited(refreshTools());
   }
 
   Future<ProjectInfo> _readProject(String path) async {
@@ -268,7 +362,12 @@ class AppController extends ChangeNotifier {
       return ProjectInfo(path: path, hasPubspec: false, platformDirs: dirs);
     }
     try {
-      return parsePubspec(path, await pubspec.readAsString(), dirs);
+      var debugKey = false;
+      for (final name in ['build.gradle.kts', 'build.gradle']) {
+        final gradle = File(p.join(path, 'android', 'app', name));
+        if (await gradle.exists()) debugKey |= releaseUsesDebugKey(await gradle.readAsString());
+      }
+      return parsePubspec(path, await pubspec.readAsString(), dirs, releaseDebugKey: debugKey);
     } on FileSystemException catch (e) {
       // Locked by another program, or not UTF-8.
       return ProjectInfo(path: path, hasPubspec: true, platformDirs: dirs, pubspecError: e.message);
@@ -284,6 +383,32 @@ class AppController extends ChangeNotifier {
     if (prof != profile) return; // another project was selected meanwhile
     project = info;
     _changed(save: save);
+  }
+
+  void applyPreset(Preset preset) => updateProfile((prof) {
+    preset.apply(prof, host, project?.platformDirs ?? const {});
+  });
+
+  /// Writes the next version to pubspec.yaml. Returns the error, if any.
+  Future<String?> bump(Bump kind) async {
+    final prof = profile;
+    if (prof == null || isLocked) return l.busyAlready;
+    try {
+      final file = File(p.join(prof.path, 'pubspec.yaml'));
+      final text = await file.readAsString();
+      final next = bumpVersion(parsePubspec(prof.path, text, const {}).version, kind);
+      final changed = next == null ? null : setPubspecVersion(text, next);
+      if (changed == null) return l.versionNone;
+      await file.writeAsString(changed, flush: true);
+    } catch (e) {
+      return l.versionFailed('$e');
+    }
+    // A fixed version would hide the new one.
+    prof.options
+      ..buildName = ''
+      ..buildNumber = '';
+    await refreshProject();
+    return null;
   }
 
   void _revalidate() {
@@ -329,21 +454,26 @@ class AppController extends ChangeNotifier {
   // ------------------------------------------------------------------ Run
 
   /// Builds the step list. [skipTargets] are left out (e.g. unsupported).
-  List<PipelineStep> planSteps(ProjectProfile prof, {Set<String> skipTargets = const {}}) => [
+  List<PipelineStep> planSteps(
+    ProjectProfile prof, {
+    Set<String> skipTargets = const {},
+    bool cleanFirst = false,
+  }) => [
     for (final s in PrepStep.values)
-      if (prof.prep.contains(s)) PipelineStep(s.label, prepArgs(s), StepKind.prep),
+      if (prof.prep.contains(s) || (cleanFirst && s == PrepStep.clean))
+        PipelineStep(s.label, prepArgs(s), StepKind.prep),
     for (final t in BuildTarget.all)
       if (prof.targets.contains(t.id) && !skipTargets.contains(t.id))
         PipelineStep('Build ${t.label}', buildArgs(t, prof.options), StepKind.build, targetId: t.id),
   ];
 
-  Future<void> startBuild({Set<String> skipTargets = const {}}) async {
+  Future<void> startBuild({Set<String> skipTargets = const {}, bool cleanFirst = false}) async {
     final prof = profile;
     if (prof == null || isBusy) return;
     await refreshProject();
     if (prof != profile || isBusy) return;
     await _runPipeline(
-      planSteps(prof, skipTargets: skipTargets),
+      planSteps(prof, skipTargets: skipTargets, cleanFirst: cleanFirst),
       title: project?.displayName ?? p.basename(prof.path),
       recordHistory: true,
     );
@@ -387,6 +517,9 @@ class AppController extends ChangeNotifier {
     runMode = info.options.mode;
     artifacts = [];
     exported = [];
+    signing = {};
+    error = null;
+    errorStep = -1;
     exportDest = null;
     exportMessage = null;
     _cancelRequested = false;
@@ -404,6 +537,19 @@ class AppController extends ChangeNotifier {
       _active = false;
     }
     await refreshProject();
+    if (settings.notifyOnFinish) {
+      final title = switch (runState) {
+        RunState.succeeded => l.notifyOk,
+        RunState.cancelled => l.notifyCancelled,
+        _ => l.notifyFailed,
+      };
+      unawaited(
+        Notifier.show(
+          title,
+          '${info.app} ${info.version} · ${formatDuration(runDuration ?? Duration.zero, l)}',
+        ),
+      );
+    }
     if (settings.soundOnFinish) {
       unawaited(SystemSound.play(SystemSoundType.alert));
     }
@@ -454,6 +600,14 @@ class AppController extends ChangeNotifier {
       } else {
         step.status = StepStatus.failed;
         failed = true;
+        if (error == null) {
+          errorStep = i;
+          error = summarizeError([
+            for (final x in log.lines)
+              if (x.run == log.run && x.step == i && x.level != LogLevel.command && x.level != LogLevel.dim)
+                x.text,
+          ]);
+        }
         log.add(
           '✖ ${l.logStepFailed(step.title, code, formatDuration(step.duration!, l))}',
           level: LogLevel.error,
@@ -492,6 +646,12 @@ class AppController extends ChangeNotifier {
           if (symbols != null) artifacts.add(symbols);
         }
       }
+    }
+    for (final a in artifacts) {
+      if (a.symbols || !const {'.apk', '.aab'}.contains(p.extension(a.path))) continue;
+      try {
+        signing[a.path] = await signingKeyOf(a.path);
+      } catch (_) {} // unknown is fine: it is only used for a warning
     }
     if (artifacts.isNotEmpty) {
       log.add('');
@@ -729,9 +889,19 @@ class AppController extends ChangeNotifier {
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:'
       '${t.second.toString().padLeft(2, '0')}';
 
+  bool _disposed = false;
+
+  /// Background work (updates, tools) may end after the app has closed.
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
   @override
   void dispose() {
+    _disposed = true;
     _saveTimer?.cancel();
+    cpu.dispose();
     log.dispose();
     page.dispose();
     super.dispose();

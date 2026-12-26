@@ -12,6 +12,7 @@ import '../../state/app_controller.dart';
 import '../build_actions.dart';
 import 'common.dart';
 import 'platform_grid.dart';
+import 'simple_sections.dart';
 import '../l10n_ext.dart';
 
 /// Left column of the build page: every option plus the Build button.
@@ -29,26 +30,40 @@ class ConfigPanel extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.only(bottom: 12, right: 4),
             children: [
-              _PrepSection(c: c, prof: prof),
+              PresetSection(c: c, prof: prof),
               const SizedBox(height: 12),
-              SectionCard(
-                title: context.l.platforms,
-                subtitle: context.l.platformsSub(c.host.label),
-                icon: Icons.devices,
-                trailing: _PlatformMenu(c: c),
-                child: PlatformGrid(
-                  selected: prof.targets,
-                  host: c.host,
-                  project: c.project,
-                  onToggle: (id, v) => c.updateProfile((p) => v ? p.targets.add(id) : p.targets.remove(id)),
+              VersionSection(c: c, prof: prof),
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton.icon(
+                  onPressed: () => c.updateSettings((s) => s.simpleView = !s.simpleView),
+                  icon: Icon(c.settings.simpleView ? Icons.expand_more : Icons.expand_less),
+                  label: Text(c.settings.simpleView ? context.l.moreOptions : context.l.fewerOptions),
                 ),
               ),
-              const SizedBox(height: 12),
-              _ExportSection(c: c, prof: prof),
-              const SizedBox(height: 12),
-              _ModeSection(c: c, prof: prof),
-              const SizedBox(height: 12),
-              _AdvancedSection(c: c, prof: prof),
+              if (!c.settings.simpleView) ...[
+                const SizedBox(height: 4),
+                _PrepSection(c: c, prof: prof),
+                const SizedBox(height: 12),
+                SectionCard(
+                  title: context.l.platforms,
+                  subtitle: context.l.platformsSub(c.host.label),
+                  icon: Icons.devices,
+                  trailing: _PlatformMenu(c: c),
+                  child: PlatformGrid(
+                    selected: prof.targets,
+                    host: c.host,
+                    project: c.project,
+                    onToggle: (id, v) => c.updateProfile((p) => v ? p.targets.add(id) : p.targets.remove(id)),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _ExportSection(c: c, prof: prof),
+                const SizedBox(height: 12),
+                _ModeSection(c: c, prof: prof),
+                const SizedBox(height: 12),
+                _AdvancedSection(c: c, prof: prof),
+              ],
             ],
           ),
         ),
@@ -151,7 +166,7 @@ class _ModeSection extends StatelessWidget {
         ? context.l.onlyInteger
         : null;
     return SectionCard(
-      title: context.l.modeAndVersion,
+      title: context.l.modeAndOverride,
       icon: Icons.tune,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -196,17 +211,6 @@ class _ModeSection extends StatelessWidget {
                   hint: info?.buildNumber.isNotEmpty == true ? info!.buildNumber : '1',
                   errorText: numberError,
                   keyboardType: TextInputType.number,
-                  suffix: IconButton(
-                    tooltip: context.l.increment,
-                    icon: const Icon(Icons.exposure_plus_1, size: 18),
-                    onPressed: () => c.updateProfile((p) {
-                      final current =
-                          int.tryParse(p.options.buildNumber.trim()) ??
-                          int.tryParse(info?.buildNumber ?? '') ??
-                          0;
-                      p.options.buildNumber = '${current + 1}';
-                    }),
-                  ),
                   onChanged: (v) => c.updateProfile((p) => p.options.buildNumber = v),
                 ),
               ),
@@ -486,6 +490,24 @@ class _ActionBar extends StatelessWidget {
             )
           else
             _IssuesBox(c: c, issues: shown),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              context.l.willBuild(
+                [
+                  for (final t in BuildTarget.all)
+                    if (prof.targets.contains(t.id)) t.label,
+                  if (prof.targets.isEmpty)
+                    for (final s in PrepStep.values)
+                      if (prof.prep.contains(s)) s.label,
+                ].join(', '),
+                prof.options.mode.label,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+            ),
+          ),
           Row(
             children: [
               Expanded(
