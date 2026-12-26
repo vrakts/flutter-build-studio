@@ -9,6 +9,7 @@ import '../services/android_device.dart';
 import '../state/app_controller.dart';
 import 'l10n_ext.dart';
 import 'widgets/common.dart';
+import 'widgets/spinner.dart';
 
 /// The APKs of the last run that still exist. A copy in the output folder
 /// stands in for one that `flutter clean` deleted.
@@ -186,7 +187,7 @@ Future<T> _busy<T>(BuildContext context, String text, Future<T> work) async {
         content: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(),
+            const Spinner(size: 32),
             const SizedBox(width: 20),
             Flexible(child: Text(text)),
           ],

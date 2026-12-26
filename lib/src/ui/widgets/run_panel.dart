@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -17,6 +19,7 @@ import 'console.dart';
 import 'error_card.dart';
 import 'platform_grid.dart';
 import '../l10n_ext.dart';
+import 'spinner.dart';
 
 /// Right column of the build page: progress, steps, results and console.
 class RunPanel extends StatefulWidget {
@@ -118,14 +121,7 @@ class _Header extends StatelessWidget {
           children: [
             Row(
               children: [
-                if (c.isRunning)
-                  SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2.4, color: color),
-                  )
-                else
-                  Icon(icon, color: color, size: 22),
+                if (c.isRunning) Spinner(size: 20, color: color) else Icon(icon, color: color, size: 22),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -159,7 +155,7 @@ class _Header extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(
-                  value: c.isRunning ? (c.progress == 0 ? null : c.progress) : 1,
+                  value: c.isRunning ? math.max(0.02, c.progress) : 1,
                   minHeight: 6,
                   color: color,
                   backgroundColor: scheme.surfaceContainerHighest,
@@ -224,11 +220,7 @@ class _StepChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (step.status == StepStatus.running)
-                  SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: color),
-                  )
+                  Spinner(size: 14, color: color)
                 else
                   Icon(step.targetId != null ? targetIcon(step.targetId!) : icon, size: 15, color: color),
                 const SizedBox(width: 6),
@@ -266,9 +258,7 @@ class _Results extends StatelessWidget {
       icon: Icons.inventory_2_outlined,
       trailing: FilledButton.tonalIcon(
         onPressed: c.isLocked ? null : c.exportNow,
-        icon: c.exporting
-            ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-            : const Icon(Icons.drive_file_move_outline, size: 18),
+        icon: c.exporting ? const Spinner(size: 16) : const Icon(Icons.drive_file_move_outline, size: 18),
         label: Text(c.exported.isEmpty ? l.collectNow : l.collectAgain),
       ),
       child: Column(

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
@@ -254,13 +255,15 @@ Future<void> showError(BuildContext context, String title, String message) => sh
 
 void toast(BuildContext context, String message, {bool error = false}) {
   final scheme = Theme.of(context).colorScheme;
+  final side = math.max(16.0, (MediaQuery.sizeOf(context).width - 520) / 2);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
         content: Text(message),
         behavior: SnackBarBehavior.floating,
-        width: 520,
+        // Above the status bar: the CPU load must always show.
+        margin: EdgeInsets.fromLTRB(side, 0, side, 44),
         backgroundColor: error ? scheme.error : null,
       ),
     );

@@ -37,7 +37,7 @@ class LogStore extends ChangeNotifier {
     if (lines.length > maxLines) lines.removeRange(0, lines.length - maxLines);
     _revision++;
     if (_disposed) return;
-    _pending ??= Timer(const Duration(milliseconds: 80), () {
+    _pending ??= Timer(const Duration(milliseconds: 200), () {
       _pending = null;
       notifyListeners();
     });

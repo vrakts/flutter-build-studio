@@ -490,24 +490,25 @@ class _ActionBar extends StatelessWidget {
             )
           else
             _IssuesBox(c: c, issues: shown),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              context.l.willBuild(
-                [
-                  for (final t in BuildTarget.all)
-                    if (prof.targets.contains(t.id)) t.label,
-                  if (prof.targets.isEmpty)
-                    for (final s in PrepStep.values)
-                      if (prof.prep.contains(s)) s.label,
-                ].join(', '),
-                prof.options.mode.label,
+          if (prof.targets.isNotEmpty || prof.prep.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                context.l.willBuild(
+                  [
+                    for (final t in BuildTarget.all)
+                      if (prof.targets.contains(t.id)) t.label,
+                    if (prof.targets.isEmpty)
+                      for (final s in PrepStep.values)
+                        if (prof.prep.contains(s)) s.label,
+                  ].join(', '),
+                  prof.options.mode.label,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
             ),
-          ),
           Row(
             children: [
               Expanded(

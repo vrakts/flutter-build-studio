@@ -7,6 +7,7 @@ import '../../state/app_controller.dart';
 import '../widgets/common.dart';
 import '../widgets/tools_card.dart';
 import '../l10n_ext.dart';
+import '../widgets/spinner.dart';
 
 /// Flutter SDK details and a readable `flutter doctor`.
 class DoctorPage extends StatelessWidget {
@@ -74,7 +75,7 @@ class _SdkCard extends StatelessWidget {
       title: 'Flutter SDK',
       icon: Icons.flutter_dash,
       trailing: c.sdkProbing
-          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+          ? const Spinner(size: 18)
           : sdk?.ok == true
           ? Pill(context.l.sdkOk, icon: Icons.check_circle, color: Colors.green.shade600)
           : Pill(context.l.sdkMissing, icon: Icons.error_outline, color: scheme.error),
@@ -217,7 +218,7 @@ class _DoctorCardState extends State<_DoctorCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (c.doctorRunning) ...[
-            const LinearProgressIndicator(),
+            const Align(alignment: Alignment.centerLeft, child: Spinner(size: 24)),
             const SizedBox(height: 8),
             Text(context.l.doctorWait, style: TextStyle(color: scheme.onSurfaceVariant)),
           ] else if (report == null)

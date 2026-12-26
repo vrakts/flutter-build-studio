@@ -9,6 +9,7 @@ import '../widgets/config_panel.dart';
 import '../widgets/platform_grid.dart';
 import '../widgets/run_panel.dart';
 import '../l10n_ext.dart';
+import '../widgets/spinner.dart';
 
 /// Main page: project header, options and the run.
 class BuildPage extends StatelessWidget {
@@ -91,9 +92,7 @@ class _NarrowLayoutState extends State<_NarrowLayout> with SingleTickerProviderS
             Tab(icon: const Icon(Icons.tune, size: 18), text: context.l.tabSettings, height: 52),
             Tab(
               height: 52,
-              icon: c.isRunning
-                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.terminal, size: 18),
+              icon: c.isRunning ? const Spinner(size: 16) : const Icon(Icons.terminal, size: 18),
               text: context.l.tabRun,
             ),
           ],

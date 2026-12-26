@@ -11,7 +11,9 @@ import 'package:build_studio/src/services/android_device.dart';
 import 'package:build_studio/src/services/toolchain.dart';
 import 'package:build_studio/src/state/app_controller.dart';
 import 'package:build_studio/src/ui/app.dart';
+import 'package:build_studio/src/ui/widgets/cpu_bar.dart';
 import 'package:build_studio/src/ui/install_flow.dart';
+import 'package:build_studio/src/ui/widgets/spinner.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -118,6 +120,12 @@ void main() {
     final c = await open(tester);
     expect(find.text('Γρήγορο APK'), findsOneWidget);
     expect(find.text('Προετοιμασία'), findsNothing);
+    c.updateProfile((p) {
+      p.targets.clear();
+      p.prep.clear();
+    });
+    await tester.pump();
+    expect(find.textContaining('· Release'), findsNothing);
     await tester.tap(find.text('Γρήγορο APK'));
     await tester.pump();
     expect(c.profile!.targets, {'apk'});
@@ -125,11 +133,32 @@ void main() {
     await tester.tap(find.text('+ patch'));
     await waitFor(tester, () => c.project!.version != '1.0.0+1');
     expect(c.project!.version, '1.0.1+2');
+    // The message must not cover the CPU load.
+    await tester.pump(const Duration(milliseconds: 400));
+    final bar = tester.getRect(find.byType(CpuBar));
+    final message = tester.getRect(
+      find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first,
+    );
+    expect(message.overlaps(bar), isFalse);
     await tester.tap(find.text('Περισσότερες επιλογές'));
     await tester.pumpAndSettle();
     expect(c.settings.simpleView, isFalse);
     expect(find.text('Προετοιμασία'), findsOneWidget);
     await finish(tester);
+  });
+
+  testWidgets('waiting does not keep the computer busy', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Center(child: Spinner())));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    await tester.pumpWidget(const SizedBox());
+    // Material's own spinners draw 60 times a second for the whole build.
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      if (!f.path.endsWith('.dart')) continue;
+      final code = f.readAsStringSync();
+      expect(code.contains('CircularProgressIndicator('), isFalse, reason: f.path);
+      expect(RegExp(r'LinearProgressIndicator\((?!\s*value:)').hasMatch(code), isFalse, reason: f.path);
+    }
   });
 
   testWidgets('CPU limit in the status bar', (tester) async {

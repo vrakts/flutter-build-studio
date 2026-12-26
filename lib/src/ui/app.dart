@@ -13,6 +13,7 @@ import 'widgets/common.dart';
 import 'widgets/cpu_bar.dart';
 import 'widgets/drop_zone.dart';
 import 'l10n_ext.dart';
+import 'widgets/spinner.dart';
 
 ThemeData _theme(Color seed, Brightness b) {
   final scheme = ColorScheme.fromSeed(seedColor: seed, brightness: b);
@@ -229,7 +230,7 @@ class _ShellState extends State<Shell> {
                             child: ListenableBuilder(
                               listenable: c,
                               builder: (context, _) => switch (page) {
-                                _ when !c.ready => const Center(child: CircularProgressIndicator()),
+                                _ when !c.ready => const Center(child: Spinner(size: 32)),
                                 0 => BuildPage(c: c),
                                 1 => DoctorPage(c: c),
                                 2 => HistoryPage(c: c),
@@ -363,7 +364,7 @@ class _StatusBar extends StatelessWidget {
                       ),
               const SizedBox(width: 16),
               if (c.isRunning) ...[
-                const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.6)),
+                const Spinner(size: 12),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(

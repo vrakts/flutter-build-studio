@@ -4,6 +4,7 @@ import '../../services/toolchain.dart';
 import '../../state/app_controller.dart';
 import '../l10n_ext.dart';
 import 'common.dart';
+import 'spinner.dart';
 
 /// Installed tools and what the project uses, with versions.
 class ToolsCard extends StatelessWidget {
@@ -19,7 +20,7 @@ class ToolsCard extends StatelessWidget {
       subtitle: l.toolsSub,
       icon: Icons.handyman_outlined,
       trailing: c.toolsRunning
-          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+          ? const Spinner(size: 18)
           : IconButton(
               tooltip: l.recheck,
               onPressed: c.refreshTools,
