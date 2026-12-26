@@ -23,6 +23,7 @@ class PresetSection extends StatelessWidget {
       Preset.windowsZip => (Icons.window, l.presetWindowsZip, l.presetWindowsZipSub),
       Preset.web => (Icons.language, l.presetWeb, l.presetWebSub),
       Preset.everything => (Icons.all_inclusive, l.presetAll, l.presetAllSub),
+      Preset.everythingNoAab => (Icons.layers_outlined, l.presetNoAab, l.presetNoAabSub),
     };
     return SectionCard(
       title: l.presets,
@@ -38,14 +39,15 @@ class PresetSection extends StatelessWidget {
             runSpacing: gap,
             children: [
               for (final p in Preset.values)
-                SizedBox(
-                  width: width,
-                  child: _PresetTile(
-                    look: look(p),
-                    active: p.isActive(prof, c.host, dirs),
-                    onTap: p.targetsFor(c.host, dirs).isEmpty ? null : () => c.applyPreset(p),
+                if (p.isOffered(c.host, dirs))
+                  SizedBox(
+                    width: width,
+                    child: _PresetTile(
+                      look: look(p),
+                      active: p.isActive(prof, c.host, dirs),
+                      onTap: p.targetsFor(c.host, dirs).isEmpty ? null : () => c.applyPreset(p),
+                    ),
                   ),
-                ),
             ],
           );
         },

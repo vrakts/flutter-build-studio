@@ -376,5 +376,7 @@
   "notifyOk": "Build finished",
   "notifyFailed": "Build failed",
   "notifyCancelled": "Build stopped",
-  "notifyBlocked": "Notifications are off in Windows. Turn them on in Settings > System > Notifications & actions."
+  "notifyBlocked": "Notifications are off in Windows. Turn them on in Settings > System > Notifications & actions.",
+  "presetNoAab": "Everything -AAB",
+  "presetNoAabSub": "Without the Play Store"
 }

@@ -2350,6 +2350,18 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.'**
   String get notifyBlocked;
+
+  /// No description provided for @presetNoAab.
+  ///
+  /// In el, this message translates to:
+  /// **'Όλα -AAB'**
+  String get presetNoAab;
+
+  /// No description provided for @presetNoAabSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Χωρίς Play Store'**
+  String get presetNoAabSub;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

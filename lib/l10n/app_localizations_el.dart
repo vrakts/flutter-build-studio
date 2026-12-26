@@ -1356,4 +1356,10 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get notifyBlocked =>
       'Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.';
+
+  @override
+  String get presetNoAab => 'Όλα -AAB';
+
+  @override
+  String get presetNoAabSub => 'Χωρίς Play Store';
 }

@@ -66,6 +66,9 @@ void main() {
 
     test('only what this computer and project can build', () {
       expect(Preset.everything.targetsFor(HostOs.windows, dirs), {'windows', 'apk', 'appbundle', 'web'});
+      expect(Preset.everythingNoAab.targetsFor(HostOs.windows, dirs), {'windows', 'apk', 'web'});
+      expect(Preset.everythingNoAab.isOffered(HostOs.windows, dirs), isTrue);
+      expect(Preset.everythingNoAab.isOffered(HostOs.windows, {'windows', 'web'}), isFalse);
       expect(Preset.windowsZip.targetsFor(HostOs.linux, dirs), isEmpty);
       expect(Preset.quickApk.targetsFor(HostOs.windows, {'web'}), isEmpty);
     });

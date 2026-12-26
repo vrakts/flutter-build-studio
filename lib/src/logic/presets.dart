@@ -8,7 +8,10 @@ enum Preset {
   playStore({'appbundle'}),
   windowsZip({'windows'}),
   web({'web'}),
-  everything({});
+  everything({}),
+
+  /// For apps that do not go to the Play Store.
+  everythingNoAab({});
 
   const Preset(this._targets);
   final Set<String> _targets;
@@ -17,10 +20,15 @@ enum Preset {
   Set<String> targetsFor(HostOs host, Set<String> platformDirs) => {
     for (final t in BuildTarget.all)
       if ((_targets.isEmpty || _targets.contains(t.id)) &&
+          !(this == everythingNoAab && t.id == 'appbundle') &&
           t.canBuildOn(host) &&
           platformDirs.contains(t.platformDir))
         t.id,
   };
+
+  /// Without Android there is no AAB to leave out: the same as [everything].
+  bool isOffered(HostOs host, Set<String> platformDirs) =>
+      this != everythingNoAab || everything.targetsFor(host, platformDirs).contains('appbundle');
 
   void apply(ProjectProfile prof, HostOs host, Set<String> platformDirs) {
     prof

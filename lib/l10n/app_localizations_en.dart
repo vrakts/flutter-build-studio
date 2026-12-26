@@ -1342,4 +1342,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifyBlocked =>
       'Notifications are off in Windows. Turn them on in Settings > System > Notifications & actions.';
+
+  @override
+  String get presetNoAab => 'Everything -AAB';
+
+  @override
+  String get presetNoAabSub => 'Without the Play Store';
 }

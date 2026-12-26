@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_controller.dart';
+import '../version.dart';
 import 'build_actions.dart';
 import 'pages/build_page.dart';
 import 'pages/doctor_page.dart';
@@ -390,7 +391,13 @@ class _StatusBar extends StatelessWidget {
                   ),
                 ),
               const SizedBox(width: 16),
-              Text(c.host.label, style: style.copyWith(fontFamily: monoFonts.first)),
+              Tooltip(
+                message: 'Flutter Build Studio $appVersion · ${c.host.label}',
+                child: Text(
+                  wide ? 'Build Studio $appVersion · ${c.host.label}' : 'v$appVersion',
+                  style: style.copyWith(fontWeight: FontWeight.w600),
+                ),
+              ),
             ],
           ),
         );

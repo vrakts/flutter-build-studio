@@ -993,5 +993,7 @@
   "notifyOk": "Το build ολοκληρώθηκε",
   "notifyFailed": "Το build απέτυχε",
   "notifyCancelled": "Το build διακόπηκε",
-  "notifyBlocked": "Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες."
+  "notifyBlocked": "Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.",
+  "presetNoAab": "Όλα -AAB",
+  "presetNoAabSub": "Χωρίς Play Store"
 }

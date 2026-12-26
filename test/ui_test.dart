@@ -14,6 +14,7 @@ import 'package:build_studio/src/ui/app.dart';
 import 'package:build_studio/src/ui/widgets/cpu_bar.dart';
 import 'package:build_studio/src/ui/install_flow.dart';
 import 'package:build_studio/src/ui/widgets/spinner.dart';
+import 'package:build_studio/src/version.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -147,6 +148,10 @@ void main() {
     await finish(tester);
   });
 
+  test('the version shown is the one of pubspec.yaml', () {
+    expect(File('pubspec.yaml').readAsStringSync(), contains('\nversion: $appVersion+'));
+  });
+
   testWidgets('waiting does not keep the computer busy', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: Center(child: Spinner())));
     await tester.pump(const Duration(seconds: 1));
@@ -208,9 +213,11 @@ void main() {
           await tester.pumpAndSettle();
         }
         expect(find.textContaining('line one'), findsOneWidget);
+        expect(find.textContaining(appVersion), findsOneWidget);
         for (final page in [1, 2, 3]) {
           c.page.value = page;
           await tester.pumpAndSettle();
+          expect(find.textContaining(appVersion), findsWidgets, reason: 'page $page');
         }
         await finish(tester);
       });
