@@ -24,7 +24,8 @@ jobs:
           - { os: windows, runner: windows-latest }
           - { os: linux, runner: ubuntu-24.04 }
           - { os: macos, runner: macos-latest }
-    name: ${{ matrix.os }}
+          - { os: macos, runner: macos-15-intel, extra: -intel }
+    name: ${{ matrix.os }}${{ matrix.extra }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     defaults:
@@ -79,7 +80,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: package-${{ matrix.os }}
+          name: package-${{ matrix.os }}${{ matrix.extra }}
           path: dist/release/
           if-no-files-found: error
           retention-days: 7
@@ -87,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screenshot-${{ matrix.os }}
+          name: screenshot-${{ matrix.os }}${{ matrix.extra }}
           path: dist/screenshot.png
           if-no-files-found: ignore
           retention-days: 7
