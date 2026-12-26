@@ -41,7 +41,7 @@ class _ConsoleState extends State<Console> {
     final q = query.toLowerCase();
     _cache = [
       for (final l in log.lines)
-        if ((widget.stepFilter == null || l.step == widget.stepFilter) &&
+        if ((widget.stepFilter == null || (l.step == widget.stepFilter && l.run == log.run)) &&
             switch (filter) {
               _Filter.all => true,
               _Filter.problems => l.level == LogLevel.error || l.level == LogLevel.warning,

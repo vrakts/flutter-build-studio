@@ -261,5 +261,11 @@
   "invalidFile": "Invalid file",
   "resetMsg": "All projects in the list, their settings and the history will be deleted. The projects themselves on disk are not touched.",
   "reset": "Reset",
-  "theme": "Theme"
+  "theme": "Theme",
+  "logSettingsDamaged": "The settings file was damaged. A copy was kept: {path}",
+  "logSettingsFromBackup": "The settings were loaded from the last good backup.",
+  "logUnexpected": "Unexpected error: {error}",
+  "exitTitle": "Close while work is running?",
+  "exitMessage": "The work will be stopped, along with all its processes.",
+  "exitOk": "Stop and close"
 }

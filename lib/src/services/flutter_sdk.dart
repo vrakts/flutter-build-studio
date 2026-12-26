@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -91,14 +92,35 @@ Future<String?> detectFlutter() async {
   return null;
 }
 
-/// Starts a flutter command. On Windows `flutter.bat` needs a shell.
-Future<Process> startFlutter(String exe, List<String> args, {String? cwd}) => Process.start(
-  exe,
-  args,
-  workingDirectory: cwd,
-  runInShell: Platform.isWindows,
-  environment: const {'NO_COLOR': '1'},
-);
+/// Characters that cmd.exe would interpret instead of passing on.
+final _cmdSpecial = RegExp(r'[\s&|<>^%!"()]');
+
+bool needsDirectLaunch(List<String> args) => args.any(_cmdSpecial.hasMatch);
+
+/// Starts a flutter command. On Windows `flutter.bat` runs through cmd.exe,
+/// which breaks arguments with special characters (`&`, `%`, spaces...).
+/// Those go straight to the program that flutter.bat itself starts:
+/// `dart flutter_tools.snapshot`. [root] is the SDK folder, for when [exe]
+/// is only a shortcut to it.
+Future<Process> startFlutter(String exe, List<String> args, {String? cwd, String root = ''}) async {
+  const env = {'NO_COLOR': '1'};
+  if (Platform.isWindows && needsDirectLaunch(args)) {
+    for (final sdk in [p.dirname(p.dirname(exe)), if (root.isNotEmpty) p.normalize(root)]) {
+      final dart = p.join(sdk, 'bin', 'cache', 'dart-sdk', 'bin', 'dart.exe');
+      final tool = p.join(sdk, 'bin', 'cache', 'flutter_tools.snapshot');
+      final packages = p.join(sdk, 'packages', 'flutter_tools', '.dart_tool', 'package_config.json');
+      if (!File(dart).existsSync() || !File(tool).existsSync()) continue;
+      return Process.start(
+        dart,
+        [if (File(packages).existsSync()) '--packages=$packages', tool, ...args],
+        workingDirectory: cwd,
+        environment: {...env, 'FLUTTER_ROOT': sdk},
+      );
+    }
+    throw ProcessException(exe, args, 'flutter_tools.snapshot not found; run "flutter --version" once');
+  }
+  return Process.start(exe, args, workingDirectory: cwd, runInShell: Platform.isWindows, environment: env);
+}
 
 /// Runs `flutter --version --machine` and reads the result.
 Future<SdkInfo> probeSdk(String exe) async {
@@ -110,9 +132,17 @@ Future<SdkInfo> probeSdk(String exe) async {
   }
   try {
     final proc = await startFlutter(exe, ['--no-version-check', '--version', '--machine']);
-    final out = proc.stdout.transform(utf8.decoder).join();
-    final err = proc.stderr.transform(utf8.decoder).join();
-    final code = await proc.exitCode.timeout(const Duration(minutes: 3));
+    // cmd.exe messages come in the system's code page, not UTF-8.
+    const decoder = Utf8Decoder(allowMalformed: true);
+    final out = proc.stdout.transform(decoder).join();
+    final err = proc.stderr.transform(decoder).join();
+    final code = await proc.exitCode.timeout(
+      const Duration(minutes: 3),
+      onTimeout: () {
+        proc.kill();
+        throw TimeoutException('flutter --version');
+      },
+    );
     final text = await out;
     final start = text.indexOf('{');
     final end = text.lastIndexOf('}');

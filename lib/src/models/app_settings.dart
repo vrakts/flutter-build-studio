@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
+import 'json_read.dart';
 import 'project_profile.dart';
 
 /// One finished run, kept for the history page.
@@ -18,6 +19,7 @@ class HistoryEntry {
     required this.failedSteps,
     required this.artifacts,
     this.exported = const [],
+    this.options,
   });
 
   final DateTime time;
@@ -36,20 +38,24 @@ class HistoryEntry {
   /// Copies made in the output folder.
   final List<String> exported;
 
+  /// Every build option of the run; null in entries older than 2.2.
+  final BuildOptions? options;
+
   factory HistoryEntry.fromJson(Map<String, dynamic> j) => HistoryEntry(
-    time: DateTime.tryParse(j['time'] as String? ?? '') ?? DateTime(2000),
-    projectPath: j['projectPath'] as String? ?? '',
-    projectName: j['projectName'] as String? ?? '',
-    version: j['version'] as String? ?? '',
-    mode: j['mode'] as String? ?? 'release',
-    targets: _strings(j['targets']),
-    prep: _strings(j['prep']),
-    success: j['success'] as bool? ?? false,
-    cancelled: j['cancelled'] as bool? ?? false,
-    duration: Duration(milliseconds: j['durationMs'] as int? ?? 0),
-    failedSteps: _strings(j['failedSteps']),
-    artifacts: _strings(j['artifacts']),
-    exported: _strings(j['exported']),
+    time: DateTime.tryParse(read(j, 'time', '')) ?? DateTime(2000),
+    projectPath: read(j, 'projectPath', ''),
+    projectName: read(j, 'projectName', ''),
+    version: read(j, 'version', ''),
+    mode: read(j, 'mode', 'release'),
+    targets: readStrings(j['targets']),
+    prep: readStrings(j['prep']),
+    success: read(j, 'success', false),
+    cancelled: read(j, 'cancelled', false),
+    duration: Duration(milliseconds: read(j, 'durationMs', 0)),
+    failedSteps: readStrings(j['failedSteps']),
+    artifacts: readStrings(j['artifacts']),
+    exported: readStrings(j['exported']),
+    options: j['options'] is Map ? BuildOptions.fromJson(readMap(j['options'])) : null,
   );
 
   Map<String, dynamic> toJson() => {
@@ -66,10 +72,9 @@ class HistoryEntry {
     'failedSteps': failedSteps,
     'artifacts': artifacts,
     'exported': exported,
+    if (options != null) 'options': options!.toJson(),
   };
 }
-
-List<String> _strings(Object? v) => [for (final x in (v as List? ?? const [])) x.toString()];
 
 /// Accent colours offered in the settings page.
 const accentColors = <int>[
@@ -90,6 +95,10 @@ class AppSettings {
     this.stopOnError = true,
     this.soundOnFinish = true,
     this.compactConsole = false,
+    this.simpleView = true,
+    this.notifyOnFinish = false,
+    this.checkUpdates = true,
+    this.cpuLimit = 100,
     List<ProjectProfile>? projects,
     this.selectedPath,
     List<HistoryEntry>? history,
@@ -97,6 +106,9 @@ class AppSettings {
        history = history ?? [];
 
   static const maxHistory = 200;
+
+  /// Below this a build hardly moves.
+  static const minCpuLimit = 10;
 
   String flutterPath;
 
@@ -107,27 +119,37 @@ class AppSettings {
   bool stopOnError;
   bool soundOnFinish;
   bool compactConsole;
+
+  /// Show only the profiles, the version and the Build button.
+  bool simpleView;
+
+  /// Desktop notification when a run ends.
+  bool notifyOnFinish;
+
+  /// Look for a newer Flutter when the app starts.
+  bool checkUpdates;
+
+  /// Most CPU the build processes may use, as a percentage of the computer.
+  int cpuLimit;
   List<ProjectProfile> projects;
   String? selectedPath;
   List<HistoryEntry> history;
 
   factory AppSettings.fromJson(Map<String, dynamic> j) => AppSettings(
-    flutterPath: j['flutterPath'] as String? ?? '',
-    language: j['language'] as String? ?? 'system',
+    flutterPath: read(j, 'flutterPath', ''),
+    language: read(j, 'language', 'system'),
     themeMode: ThemeMode.values.firstWhere((m) => m.name == j['themeMode'], orElse: () => ThemeMode.system),
-    accent: j['accent'] as int? ?? 0xFF0B74DE,
-    stopOnError: j['stopOnError'] as bool? ?? true,
-    soundOnFinish: j['soundOnFinish'] as bool? ?? true,
-    compactConsole: j['compactConsole'] as bool? ?? false,
-    projects: [
-      for (final p in (j['projects'] as List? ?? const []))
-        ProjectProfile.fromJson((p as Map).cast<String, dynamic>()),
-    ],
-    selectedPath: j['selectedPath'] as String?,
-    history: [
-      for (final h in (j['history'] as List? ?? const []))
-        HistoryEntry.fromJson((h as Map).cast<String, dynamic>()),
-    ],
+    accent: read(j, 'accent', 0xFF0B74DE),
+    stopOnError: read(j, 'stopOnError', true),
+    soundOnFinish: read(j, 'soundOnFinish', true),
+    compactConsole: read(j, 'compactConsole', false),
+    simpleView: read(j, 'simpleView', true),
+    notifyOnFinish: read(j, 'notifyOnFinish', false),
+    checkUpdates: read(j, 'checkUpdates', true),
+    cpuLimit: read(j, 'cpuLimit', 100).clamp(minCpuLimit, 100),
+    projects: readObjects(j['projects'], ProjectProfile.fromJson).where((p) => p.path.isNotEmpty).toList(),
+    selectedPath: read<String?>(j, 'selectedPath', null),
+    history: readObjects(j['history'], HistoryEntry.fromJson),
   );
 
   Map<String, dynamic> toJson() => {
@@ -139,6 +161,10 @@ class AppSettings {
     'stopOnError': stopOnError,
     'soundOnFinish': soundOnFinish,
     'compactConsole': compactConsole,
+    'simpleView': simpleView,
+    'notifyOnFinish': notifyOnFinish,
+    'checkUpdates': checkUpdates,
+    'cpuLimit': cpuLimit,
     'projects': [for (final p in projects) p.toJson()],
     'selectedPath': selectedPath,
     'history': [for (final h in history) h.toJson()],

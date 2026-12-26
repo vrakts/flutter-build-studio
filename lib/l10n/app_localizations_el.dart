@@ -951,4 +951,26 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get theme => 'Θέμα';
+
+  @override
+  String logSettingsDamaged(String path) {
+    return 'Το αρχείο ρυθμίσεων ήταν κατεστραμμένο. Κρατήθηκε αντίγραφο: $path';
+  }
+
+  @override
+  String get logSettingsFromBackup => 'Φορτώθηκαν οι ρυθμίσεις από το τελευταίο καλό αντίγραφο.';
+
+  @override
+  String logUnexpected(String error) {
+    return 'Απρόσμενο σφάλμα: $error';
+  }
+
+  @override
+  String get exitTitle => 'Κλείσιμο ενώ τρέχει εργασία;';
+
+  @override
+  String get exitMessage => 'Η εργασία θα διακοπεί, μαζί με όλες τις διεργασίες της.';
+
+  @override
+  String get exitOk => 'Διακοπή και κλείσιμο';
 }

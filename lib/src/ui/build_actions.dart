@@ -14,6 +14,8 @@ Future<void> requestBuild(BuildContext context, AppController c) async {
     toast(context, context.l.busyAlready);
     return;
   }
+  await c.refreshProject(); // the files may have changed since the last look
+  if (!context.mounted) return;
   final prof = c.profile;
   final t = triage(c.issues);
   if (t.blocking.isNotEmpty) {

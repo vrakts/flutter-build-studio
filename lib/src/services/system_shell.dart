@@ -1,9 +1,25 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
+/// What to show for [path]: itself, or the nearest folder above it that
+/// exists. Explorer opens an unrelated folder for a path that is missing or
+/// that mixes `/` and `\`.
+String existingPath(String path) {
+  var cur = p.normalize(path);
+  while (FileSystemEntity.typeSync(cur) == FileSystemEntityType.notFound) {
+    final up = p.dirname(cur);
+    if (up == cur) break;
+    cur = up;
+  }
+  return cur;
+}
+
 /// Opens folders and files with the desktop's file manager.
 class SystemShell {
   /// Opens a folder, or shows a file selected in its folder.
-  static Future<void> reveal(String path) async {
+  static Future<void> reveal(String wanted) async {
+    final path = existingPath(wanted);
     final isFile = await FileSystemEntity.isFile(path);
     if (Platform.isWindows) {
       await Process.start('explorer.exe', isFile ? ['/select,', path] : [path]);
@@ -14,10 +30,11 @@ class SystemShell {
     }
   }
 
-  /// Opens a file with its default program.
+  /// Opens a file or an address with its default program.
   static Future<void> open(String path) async {
     if (Platform.isWindows) {
-      await Process.start('cmd', ['/c', 'start', '', path]);
+      // Not `cmd /c start`: cmd would interpret & and % in the path.
+      await Process.start('rundll32.exe', ['url.dll,FileProtocolHandler', path]);
     } else if (Platform.isMacOS) {
       await Process.start('open', [path]);
     } else {

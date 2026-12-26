@@ -330,7 +330,7 @@ void main() {
       expect(outputFolder(t('web'), BuildMode.debug), 'build/web');
     });
 
-    test('finds fresh outputs only', () async {
+    test('finds only the outputs of the mode', () async {
       final dir = await Directory.systemTemp.createTemp('bs');
       addTearDown(() => dir.delete(recursive: true));
       final apkDir = Directory('${dir.path}/build/app/outputs/flutter-apk')..createSync(recursive: true);
@@ -340,13 +340,13 @@ void main() {
       final found = await findArtifacts(dir.path, t('apk'), BuildMode.release);
       expect(found.map((a) => a.name), ['app-release.apk']);
       expect(found.single.sizeBytes, 2048);
-      final none = await findArtifacts(
+      final unchanged = await findArtifacts(
         dir.path,
         t('apk'),
         BuildMode.release,
         since: DateTime.now().add(const Duration(hours: 1)),
       );
-      expect(none, isEmpty);
+      expect(unchanged.map((a) => a.name), ['app-release.apk']);
     });
 
     test('formatting', () {

@@ -148,7 +148,7 @@ class _ProjectHeader extends StatelessWidget {
                 children: [
                   PopupMenuButton<String>(
                     tooltip: context.l.changeProject,
-                    enabled: !c.isBusy,
+                    enabled: !c.isLocked,
                     position: PopupMenuPosition.under,
                     onSelected: (v) => v == '+' ? addProjectFlow(context, c) : c.selectProject(v),
                     itemBuilder: (_) => [
@@ -234,6 +234,7 @@ class _ProjectHeader extends StatelessWidget {
             ),
             PopupMenuButton<String>(
               tooltip: context.l.more,
+              enabled: !c.isLocked,
               onSelected: (v) async {
                 if (v == 'remove' &&
                     await confirm(

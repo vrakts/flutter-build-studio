@@ -38,6 +38,28 @@ class PipelineStep {
   int? exitCode;
 }
 
+/// What a run was started with. Edits to the project or its options while
+/// it runs, or another project being selected later, must not change where
+/// its files go and what they are called.
+class RunInfo {
+  RunInfo({
+    required this.projectPath,
+    required this.title,
+    required this.app,
+    required this.version,
+    required this.options,
+    required this.zip,
+    required this.dest,
+  });
+  final String projectPath;
+  final String title;
+  final String app;
+  final String version;
+  final BuildOptions options;
+  final bool zip;
+  final String dest;
+}
+
 enum RunState { idle, running, succeeded, failed, cancelled }
 
 const _platformFolders = ['android', 'ios', 'web', 'windows', 'linux', 'macos'];
@@ -47,6 +69,10 @@ class AppController extends ChangeNotifier {
 
   final SettingsStore store;
   final ProcessRunner _runner = ProcessRunner();
+
+  /// The latest run; its artifacts are in [artifacts].
+  RunInfo? run;
+  bool _active = false;
   final LogStore log = LogStore();
   final HostOs host = currentHost;
 
@@ -88,7 +114,10 @@ class AppController extends ChangeNotifier {
   final ValueNotifier<int> page = ValueNotifier(0);
 
   bool get isRunning => runState == RunState.running;
-  bool get isBusy => isRunning || doctorRunning || sdkProbing;
+
+  /// Work that must not be disturbed: no other project, no new run.
+  bool get isLocked => _active || exporting || doctorRunning;
+  bool get isBusy => isLocked || sdkProbing;
   ProjectProfile? get profile => settings.selected;
 
   /// The UI language: the saved choice, or the system's (Greek if the
@@ -117,9 +146,14 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     settings = await store.load();
     ready = true;
+    if (store.damagedCopy != null) {
+      log.add(l.logSettingsDamaged(store.damagedCopy!), level: LogLevel.warning);
+      if (store.fromBackup) log.add(l.logSettingsFromBackup, level: LogLevel.warning);
+    }
     notifyListeners();
     await refreshProject();
-    await refreshSdk(detect: settings.flutterPath.isEmpty);
+    final saved = settings.flutterPath;
+    await refreshSdk(detect: saved.isEmpty || !await File(saved).exists());
   }
 
   void _changed({bool save = true}) {
@@ -178,12 +212,18 @@ class AppController extends ChangeNotifier {
   // -------------------------------------------------------------- Projects
 
   Future<String?> addProject(String path) async {
-    final normalized = p.normalize(path);
+    if (isLocked) return l.busyAlready;
+    var normalized = p.normalize(path);
+    // A dropped pubspec.yaml means its folder.
+    if (p.basename(normalized) == 'pubspec.yaml') normalized = p.dirname(normalized);
     if (!await File(p.join(normalized, 'pubspec.yaml')).exists()) {
       return l.errAddProject(normalized);
     }
-    final existing = settings.projects.where((x) => x.path == normalized);
-    if (existing.isEmpty) {
+    // p.equals: on Windows C:\\App and c:\\app are the same folder.
+    final existing = settings.projects.where((x) => p.equals(x.path, normalized));
+    if (existing.isNotEmpty) {
+      normalized = existing.first.path;
+    } else {
       final profile = ProjectProfile(path: normalized);
       // Sensible default: the targets this computer can build and the
       // project has folders for.
@@ -203,12 +243,14 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> selectProject(String path) async {
+    if (isLocked) return;
     settings.selectedPath = path;
     profile?.lastUsed = DateTime.now();
     await refreshProject();
   }
 
   Future<void> removeProject(String path) async {
+    if (isLocked) return;
     settings.projects.removeWhere((x) => x.path == path);
     if (settings.selectedPath == path) {
       settings.selectedPath = settings.projects.isEmpty ? null : settings.projects.first.path;
@@ -225,13 +267,23 @@ class AppController extends ChangeNotifier {
     if (!await pubspec.exists()) {
       return ProjectInfo(path: path, hasPubspec: false, platformDirs: dirs);
     }
-    return parsePubspec(path, await pubspec.readAsString(), dirs);
+    try {
+      return parsePubspec(path, await pubspec.readAsString(), dirs);
+    } on FileSystemException catch (e) {
+      // Locked by another program, or not UTF-8.
+      return ProjectInfo(path: path, hasPubspec: true, platformDirs: dirs, pubspecError: e.message);
+    }
   }
 
-  Future<void> refreshProject() async {
+  /// Reads the project from disk again. pubspec.yaml is usually edited in
+  /// another program, so this also runs before each build and whenever the
+  /// window gets the focus.
+  Future<void> refreshProject({bool save = true}) async {
     final prof = profile;
-    project = prof == null ? null : await _readProject(prof.path);
-    _changed();
+    final info = prof == null ? null : await _readProject(prof.path);
+    if (prof != profile) return; // another project was selected meanwhile
+    project = info;
+    _changed(save: save);
   }
 
   void _revalidate() {
@@ -242,7 +294,7 @@ class AppController extends ChangeNotifier {
         project: null,
         profile: ProjectProfile(path: ''),
         host: host,
-        sdkFound: sdk?.ok ?? false,
+        sdkFound: sdkProbing || (sdk?.ok ?? false),
         fileExists: (_) => false,
       );
       return;
@@ -252,18 +304,22 @@ class AppController extends ChangeNotifier {
       project: project,
       profile: prof,
       host: host,
-      sdkFound: sdk?.ok ?? false,
+      // While still looking for the SDK there is nothing to complain about.
+      sdkFound: sdkProbing || (sdk?.ok ?? false),
       fileExists: (rel) => File(p.join(prof.path, rel)).existsSync(),
     );
   }
 
-  /// Duration of the last successful run with the same targets, if any.
+  /// Duration of the last successful run with the same targets and mode.
   Duration? get estimate {
     final prof = profile;
     if (prof == null) return null;
     final key = (prof.targets.toList()..sort()).join(',');
     for (final h in settings.history) {
-      if (h.projectPath == prof.path && h.success && (List.of(h.targets)..sort()).join(',') == key) {
+      if (h.projectPath == prof.path &&
+          h.success &&
+          h.mode == prof.options.mode.name &&
+          (List.of(h.targets)..sort()).join(',') == key) {
         return h.duration;
       }
     }
@@ -284,12 +340,24 @@ class AppController extends ChangeNotifier {
   Future<void> startBuild({Set<String> skipTargets = const {}}) async {
     final prof = profile;
     if (prof == null || isBusy) return;
+    await refreshProject();
+    if (prof != profile || isBusy) return;
     await _runPipeline(
       planSteps(prof, skipTargets: skipTargets),
       title: project?.displayName ?? p.basename(prof.path),
       recordHistory: true,
     );
   }
+
+  RunInfo _runInfo(ProjectProfile prof, String title) => RunInfo(
+    projectPath: prof.path,
+    title: title,
+    app: _appName(prof),
+    version: _version(prof),
+    options: prof.options.copy(),
+    zip: prof.zipExport,
+    dest: exportDestFor(prof),
+  );
 
   /// Runs a single helper command (e.g. `flutter create --platforms`).
   Future<void> runTool(String title, List<String> args) async {
@@ -305,6 +373,10 @@ class AppController extends ChangeNotifier {
   }) async {
     final prof = profile!;
     final exe = flutterExe;
+    final info = run = _runInfo(prof, title);
+    final secrets = {for (final s in plan) ...defineValues(s.args)};
+    _active = true;
+    log.beginRun();
     steps
       ..clear()
       ..addAll(plan);
@@ -312,16 +384,38 @@ class AppController extends ChangeNotifier {
     runTitle = title;
     runStarted = DateTime.now();
     runDuration = null;
-    runMode = prof.options.mode;
+    runMode = info.options.mode;
     artifacts = [];
     exported = [];
     exportDest = null;
     exportMessage = null;
     _cancelRequested = false;
     log.add('');
-    log.add('══ ${_clock(runStarted!)} · $title · ${prof.path}', level: LogLevel.command);
+    log.add('══ ${_clock(runStarted!)} · $title · ${info.projectPath}', level: LogLevel.command);
     notifyListeners();
+    try {
+      await _runSteps(info, exe, secrets, prof, recordHistory);
+    } catch (e) {
+      // A disk problem while collecting must not leave the app "busy".
+      log.add(l.logUnexpected('$e'), level: LogLevel.error);
+      if (isRunning) runState = RunState.failed;
+      runDuration ??= DateTime.now().difference(runStarted!);
+    } finally {
+      _active = false;
+    }
+    await refreshProject();
+    if (settings.soundOnFinish) {
+      unawaited(SystemSound.play(SystemSoundType.alert));
+    }
+  }
 
+  Future<void> _runSteps(
+    RunInfo info,
+    String exe,
+    Set<String> secrets,
+    ProjectProfile prof,
+    bool recordHistory,
+  ) async {
     var failed = false;
     for (var i = 0; i < steps.length; i++) {
       final step = steps[i];
@@ -335,14 +429,15 @@ class AppController extends ChangeNotifier {
       notifyListeners();
       log.add('');
       log.add('▶ ${step.title}', level: LogLevel.command, step: i);
-      log.add('  \$ ${displayCommand(exe, step.args)}', level: LogLevel.dim, step: i);
+      log.add('  \$ ${displayCommand(exe, step.args, hideDefines: true)}', level: LogLevel.dim, step: i);
       final code = await _runner.run(
         exe,
         step.args,
-        cwd: prof.path,
+        cwd: info.projectPath,
+        root: sdk?.root ?? '',
         startError: l.errCannotStart,
         onLine: (line, isErr) => log.add(
-          line,
+          hideValues(line, secrets),
           level: isErr && classifyLine(line) == LogLevel.normal ? LogLevel.warning : null,
           step: i,
         ),
@@ -380,7 +475,22 @@ class AppController extends ChangeNotifier {
     for (final s in steps) {
       if (s.kind == StepKind.build && s.status == StepStatus.success) {
         final t = BuildTarget.byId(s.targetId!)!;
-        artifacts.addAll(await findArtifacts(prof.path, t, runMode, since: since));
+        final o = info.options;
+        artifacts.addAll(
+          await findArtifacts(
+            info.projectPath,
+            t,
+            o.mode,
+            since: since,
+            flavor: t.supportsFlavor ? o.flavor.trim() : '',
+            splitPerAbi: o.splitPerAbi,
+          ),
+        );
+        // `flutter clean` deletes the symbols; keep them with the build.
+        if (o.obfuscate && t.supportsObfuscate && o.mode != BuildMode.debug) {
+          final symbols = await findSymbols(info.projectPath, t, symbolsDir(o));
+          if (symbols != null) artifacts.add(symbols);
+        }
       }
     }
     if (artifacts.isNotEmpty) {
@@ -399,14 +509,13 @@ class AppController extends ChangeNotifier {
       await exportNow(updateHistory: false);
     }
     if (recordHistory) {
-      await refreshProject();
-      final info = project;
       settings.addHistory(
         HistoryEntry(
           time: runStarted!,
-          projectPath: prof.path,
-          projectName: info?.displayName ?? p.basename(prof.path),
-          version: prof.options.buildName.isNotEmpty ? prof.options.buildName : info?.buildName ?? '',
+          projectPath: info.projectPath,
+          projectName: info.app,
+          version: info.version,
+          options: info.options,
           mode: runMode.name,
           targets: [
             for (final s in steps)
@@ -428,14 +537,19 @@ class AppController extends ChangeNotifier {
         ),
       );
     }
-    _changed();
-    if (settings.soundOnFinish) {
-      unawaited(SystemSound.play(SystemSoundType.alert));
+  }
+
+  /// Stops everything and saves, before the app closes.
+  Future<void> shutdown() async {
+    if (_runner.isRunning) await cancel();
+    for (var i = 0; i < 50 && isLocked; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
     }
+    await saveNow();
   }
 
   Future<void> cancel() async {
-    if (!isBusy) return;
+    if (!isRunning && !doctorRunning) return;
     _cancelRequested = true;
     log.add(l.logStopping, level: LogLevel.warning);
     notifyListeners();
@@ -443,7 +557,7 @@ class AppController extends ChangeNotifier {
   }
 
   String exportDirFor(ProjectProfile prof) =>
-      prof.exportDir.trim().isEmpty ? p.join(prof.path, 'dist') : prof.exportDir.trim();
+      p.normalize(p.join(prof.path, prof.exportDir.trim().isEmpty ? 'dist' : prof.exportDir.trim()));
 
   String _appName(ProjectProfile prof) =>
       project?.name.isNotEmpty == true ? project!.name : p.basename(prof.path);
@@ -488,19 +602,29 @@ class AppController extends ChangeNotifier {
 
   /// Copies (and zips) this run's artifacts to the output folder.
   Future<void> exportNow({bool updateHistory = true}) async {
-    final prof = profile;
-    if (prof == null || artifacts.isEmpty || exporting) return;
+    final info = run;
+    if (info == null || artifacts.isEmpty || exporting) return;
     exporting = true;
     notifyListeners();
-    final dest = exportDestFor(prof);
+    // The folder and zip options may have been changed since, on purpose;
+    // the name and version stay those of the build.
+    final prof = settings.projects.where((x) => x.path == info.projectPath).firstOrNull;
+    final dest = prof == null
+        ? info.dest
+        : exportFolder(
+            base: exportDirFor(prof),
+            app: info.app,
+            version: info.version,
+            versionFolder: prof.versionFolder,
+          );
     try {
       exported = await exportArtifacts(
         artifacts: artifacts,
         destDir: dest,
-        app: _appName(prof),
-        version: _version(prof),
+        app: info.app,
+        version: info.version,
         mode: runMode.name,
-        zip: prof.zipExport,
+        zip: prof?.zipExport ?? info.zip,
         onProgress: (name) {
           exportMessage = l.exportProgress(name);
           notifyListeners();
@@ -537,7 +661,8 @@ class AppController extends ChangeNotifier {
     final code = await _runner.run(
       flutterExe,
       prepArgs(PrepStep.doctor),
-      cwd: profile?.path ?? Directory.current.path,
+      cwd: profile != null && Directory(profile!.path).existsSync() ? profile!.path : Directory.current.path,
+      root: sdk?.root ?? '',
       startError: l.errCannotStart,
       onLine: (line, _) {
         buf.writeln(line);
@@ -556,7 +681,7 @@ class AppController extends ChangeNotifier {
 
   // --------------------------------------------------------------- History
 
-  /// Puts a past run's targets and mode back into its project.
+  /// Puts everything a past run was started with back into its project.
   Future<void> restoreFromHistory(HistoryEntry h) async {
     if (!settings.projects.any((x) => x.path == h.projectPath)) {
       final err = await addProject(h.projectPath);
@@ -565,7 +690,15 @@ class AppController extends ChangeNotifier {
     await selectProject(h.projectPath);
     updateProfile((prof) {
       prof.targets = {...h.targets};
-      prof.options.mode = BuildMode.parse(h.mode);
+      prof.prep = {
+        for (final s in PrepStep.values)
+          if (h.prep.contains(s.label)) s,
+      };
+      if (h.options != null) {
+        prof.options = h.options!.copy();
+      } else {
+        prof.options.mode = BuildMode.parse(h.mode);
+      }
     });
   }
 

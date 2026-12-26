@@ -232,7 +232,6 @@ class _Results extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l;
     final scheme = Theme.of(context).colorScheme;
-    final prof = c.profile;
     final byPath = {for (final e in c.exported) e.source.path: e};
     final total = c.artifacts.fold<int>(0, (s, a) => s + (byPath[a.path]?.sizeBytes ?? a.sizeBytes));
     final dest = c.exportDest;
@@ -241,7 +240,7 @@ class _Results extends StatelessWidget {
       subtitle: '${l.filesCount(c.artifacts.length)} · ${formatBytes(total)}',
       icon: Icons.inventory_2_outlined,
       trailing: FilledButton.tonalIcon(
-        onPressed: c.exporting || prof == null ? null : c.exportNow,
+        onPressed: c.isLocked ? null : c.exportNow,
         icon: c.exporting
             ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
             : const Icon(Icons.drive_file_move_outline, size: 18),

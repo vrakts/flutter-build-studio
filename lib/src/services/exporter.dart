@@ -39,6 +39,7 @@ String exportName({
   required bool zip,
 }) {
   final v = version.isEmpty ? '' : '-$version';
+  if (artifact.symbols) return '$app$v-$targetId-$mode-symbols.zip';
   if (!artifact.isDirectory) {
     final ext = p.extension(artifact.path);
     final base = p.basenameWithoutExtension(artifact.path);
@@ -90,15 +91,23 @@ Future<List<ExportedItem>> exportArtifacts({
     var isDir = false;
     if (!a.isDirectory) {
       await File(a.path).copy(dest);
-    } else if (zip) {
+    } else if (Platform.isMacOS && a.name.endsWith('.app') && zip) {
+      // ditto keeps the links and signature inside the bundle.
+      final f = File(dest);
+      if (await f.exists()) await f.delete();
+      final r = await Process.run('ditto', ['-c', '-k', '--keepParent', a.path, dest]);
+      if (r.exitCode != 0) throw FileSystemException('ditto: ${r.stderr}', dest);
+    } else if (zip || a.symbols) {
       final src = a.path;
+      // A .app is itself a folder: without it the zip has only its insides.
+      final keepName = a.name.endsWith('.app');
       // Zipping a big bundle takes a while: keep the UI responsive.
       await Isolate.run(() async {
         final f = File(dest);
         if (f.existsSync()) f.deleteSync();
         final encoder = ZipFileEncoder();
         encoder.create(dest);
-        await encoder.addDirectory(Directory(src), includeDirName: false);
+        await encoder.addDirectory(Directory(src), includeDirName: keepName);
         await encoder.close();
       });
     } else {

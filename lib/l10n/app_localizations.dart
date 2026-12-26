@@ -1660,6 +1660,42 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Θέμα'**
   String get theme;
+
+  /// No description provided for @logSettingsDamaged.
+  ///
+  /// In el, this message translates to:
+  /// **'Το αρχείο ρυθμίσεων ήταν κατεστραμμένο. Κρατήθηκε αντίγραφο: {path}'**
+  String logSettingsDamaged(String path);
+
+  /// No description provided for @logSettingsFromBackup.
+  ///
+  /// In el, this message translates to:
+  /// **'Φορτώθηκαν οι ρυθμίσεις από το τελευταίο καλό αντίγραφο.'**
+  String get logSettingsFromBackup;
+
+  /// No description provided for @logUnexpected.
+  ///
+  /// In el, this message translates to:
+  /// **'Απρόσμενο σφάλμα: {error}'**
+  String logUnexpected(String error);
+
+  /// No description provided for @exitTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Κλείσιμο ενώ τρέχει εργασία;'**
+  String get exitTitle;
+
+  /// No description provided for @exitMessage.
+  ///
+  /// In el, this message translates to:
+  /// **'Η εργασία θα διακοπεί, μαζί με όλες τις διεργασίες της.'**
+  String get exitMessage;
+
+  /// No description provided for @exitOk.
+  ///
+  /// In el, this message translates to:
+  /// **'Διακοπή και κλείσιμο'**
+  String get exitOk;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

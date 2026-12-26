@@ -41,6 +41,10 @@ List<String> parseDefines(String text) => [
     if (line.trim().isNotEmpty && !line.trim().startsWith('#')) line.trim(),
 ];
 
+/// Folder for the debug symbols of obfuscated builds.
+String symbolsDir(BuildOptions o) =>
+    o.splitDebugInfoDir.trim().isEmpty ? 'build/debug-info' : o.splitDebugInfoDir.trim();
+
 /// The arguments after `flutter` for one build target.
 List<String> buildArgs(BuildTarget t, BuildOptions o) {
   final a = <String>[...globalFlags, ...t.command, o.mode.flag];
@@ -49,7 +53,7 @@ List<String> buildArgs(BuildTarget t, BuildOptions o) {
   if (name.isNotEmpty) a.add('--build-name=$name');
   if (number.isNotEmpty) a.add('--build-number=$number');
   if (o.obfuscate && t.supportsObfuscate && o.mode != BuildMode.debug) {
-    final dir = o.splitDebugInfoDir.trim().isEmpty ? 'build/debug-info' : o.splitDebugInfoDir.trim();
+    final dir = symbolsDir(o);
     a
       ..add('--obfuscate')
       ..add('--split-debug-info=$dir/${t.id}');
@@ -85,10 +89,31 @@ List<String> addPlatformArgs(Iterable<String> platformDirs) => [
   '.',
 ];
 
-/// A command as a user could paste it in a terminal.
-String displayCommand(String exe, List<String> args) {
-  String q(String s) => s.contains(' ') ? '"$s"' : s;
-  final shown = args.where((a) => !globalFlags.contains(a));
+const hiddenValue = '•••';
+final _define = RegExp(r'^(--dart-define=[^=]*=)(.+)$', dotAll: true);
+
+/// The dart-define values in a command. They are often API keys.
+Set<String> defineValues(List<String> args) => {
+  for (final a in args)
+    if (_define.firstMatch(a) case final m?) m.group(2)!,
+};
+
+/// Hides [values] in a line of output. Short ones ("true", "1") are not
+/// secrets and hiding them would garble the text.
+String hideValues(String line, Set<String> values) {
+  for (final v in values) {
+    if (v.length >= 8) line = line.replaceAll(v, hiddenValue);
+  }
+  return line;
+}
+
+/// A command as a user could paste it in a terminal. With [hideDefines]
+/// the dart-define values are left out, for logs.
+String displayCommand(String exe, List<String> args, {bool hideDefines = false}) {
+  String q(String s) => RegExp(r'[\s&|<>^();]').hasMatch(s) ? '"$s"' : s;
+  final shown = args
+      .where((a) => !globalFlags.contains(a))
+      .map((a) => hideDefines ? a.replaceFirstMapped(_define, (m) => '${m.group(1)}$hiddenValue') : a);
   final base = exe.split(RegExp(r'[\\/]')).last.replaceAll(RegExp(r'\.(bat|exe)$'), '');
   return [q(base), ...shown.map(q)].join(' ');
 }

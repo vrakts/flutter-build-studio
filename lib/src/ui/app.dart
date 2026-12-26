@@ -1,3 +1,5 @@
+import 'dart:ui' show AppExitResponse;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -114,7 +116,7 @@ class _ShellState extends State<Shell> {
         go(i);
         return true;
       }
-      if (key == LogicalKeyboardKey.keyO && !c.isBusy) {
+      if (key == LogicalKeyboardKey.keyO && !c.isLocked) {
         addProjectFlow(context, c);
         return true;
       }
@@ -126,11 +128,43 @@ class _ShellState extends State<Shell> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(_onKey);
+    _lifecycle = AppLifecycleListener(
+      onExitRequested: _onExit,
+      // Back from the editor: pubspec.yaml may have changed.
+      onResume: () {
+        if (c.ready && !c.isLocked) c.refreshProject(save: false);
+      },
+    );
+  }
+
+  late final AppLifecycleListener _lifecycle;
+  bool _closing = false;
+
+  Future<AppExitResponse> _onExit() async {
+    if (_closing) return AppExitResponse.cancel;
+    _closing = true;
+    if (c.isLocked && mounted) {
+      final ok = await confirm(
+        context,
+        title: context.l.exitTitle,
+        message: context.l.exitMessage,
+        ok: context.l.exitOk,
+        destructive: true,
+        icon: Icons.warning_amber_rounded,
+      );
+      if (!ok) {
+        _closing = false;
+        return AppExitResponse.cancel;
+      }
+    }
+    await c.shutdown();
+    return AppExitResponse.exit;
   }
 
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
+    _lifecycle.dispose();
     super.dispose();
   }
 

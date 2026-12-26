@@ -940,4 +940,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get theme => 'Theme';
+
+  @override
+  String logSettingsDamaged(String path) {
+    return 'The settings file was damaged. A copy was kept: $path';
+  }
+
+  @override
+  String get logSettingsFromBackup => 'The settings were loaded from the last good backup.';
+
+  @override
+  String logUnexpected(String error) {
+    return 'Unexpected error: $error';
+  }
+
+  @override
+  String get exitTitle => 'Close while work is running?';
+
+  @override
+  String get exitMessage => 'The work will be stopped, along with all its processes.';
+
+  @override
+  String get exitOk => 'Stop and close';
 }

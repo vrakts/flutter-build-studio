@@ -14,6 +14,7 @@ class Artifact {
     required this.isDirectory,
     required this.sizeBytes,
     required this.modified,
+    this.symbols = false,
   });
 
   final String targetId;
@@ -21,6 +22,9 @@ class Artifact {
   final bool isDirectory;
   final int sizeBytes;
   final DateTime modified;
+
+  /// Debug symbols of an obfuscated build, not something to install.
+  final bool symbols;
 
   String get name => p.basename(path);
 }
@@ -99,11 +103,30 @@ Future<({int size, DateTime newest})> _measure(FileSystemEntity e) async {
   return (size: size, newest: newest);
 }
 
-/// Finds the artifacts of [t] built after [since] (if given).
-Future<List<Artifact>> findArtifacts(String projectDir, BuildTarget t, BuildMode m, {DateTime? since}) async {
+final _abi = RegExp(r'^app-(armeabi-v7a|arm64-v8a|x86_64|x86)-');
+
+/// Whether an .apk/.aab file name belongs to a build with these options.
+bool matchesOptions(String name, BuildMode m, {String flavor = '', bool splitPerAbi = false}) {
+  final base = p.basenameWithoutExtension(name).toLowerCase();
+  if (p.extension(name) == '.apk' && _abi.hasMatch(base) != splitPerAbi) return false;
+  final rest = base.replaceFirst(_abi, 'app-');
+  return rest == (flavor.isEmpty ? 'app-${m.name}' : 'app-${flavor.toLowerCase()}-${m.name}');
+}
+
+/// Finds what a successful build of [t] left behind. Outputs newer than
+/// [since] win. When nothing changed since the last build, flutter leaves
+/// the files as they are: then the newest existing ones are the result.
+Future<List<Artifact>> findArtifacts(
+  String projectDir,
+  BuildTarget t,
+  BuildMode m, {
+  DateTime? since,
+  String flavor = '',
+  bool splitPerAbi = false,
+}) async {
   final found = <Artifact>[];
   for (final rule in artifactRules(t, m)) {
-    final dir = Directory(p.join(projectDir, rule.dir));
+    final dir = Directory(p.normalize(p.join(projectDir, rule.dir)));
     if (!await dir.exists()) continue;
     final entries = <FileSystemEntity>[];
     if (rule.self) {
@@ -121,7 +144,6 @@ Future<List<Artifact>> findArtifacts(String projectDir, BuildTarget t, BuildMode
     }
     for (final e in entries) {
       final info = await _measure(e);
-      if (since != null && info.newest.isBefore(since)) continue;
       found.add(
         Artifact(
           targetId: t.id,
@@ -133,7 +155,37 @@ Future<List<Artifact>> findArtifacts(String projectDir, BuildTarget t, BuildMode
       );
     }
   }
-  return found;
+  if (found.isEmpty) return found;
+  // Leftovers of other flavors or ABI choices sit in the same folder.
+  if (t.platformDir == 'android') {
+    final exact = [
+      for (final a in found)
+        if (matchesOptions(a.name, m, flavor: flavor, splitPerAbi: splitPerAbi)) a,
+    ];
+    if (exact.isNotEmpty) return exact;
+  }
+  if (since == null) return found;
+  final fresh = found.where((a) => !a.modified.isBefore(since)).toList();
+  if (fresh.isNotEmpty) return fresh;
+  final newest = found.map((a) => a.modified).reduce((a, b) => a.isAfter(b) ? a : b);
+  final batch = newest.subtract(const Duration(minutes: 1));
+  return found.where((a) => !a.modified.isBefore(batch)).toList();
+}
+
+/// The debug symbols that an obfuscated build of [t] wrote, if any.
+Future<Artifact?> findSymbols(String projectDir, BuildTarget t, String symbolsDir) async {
+  final dir = Directory(p.normalize(p.join(projectDir, symbolsDir, t.id)));
+  if (!await dir.exists()) return null;
+  final info = await _measure(dir);
+  if (info.size == 0) return null;
+  return Artifact(
+    targetId: t.id,
+    path: dir.path,
+    isDirectory: true,
+    sizeBytes: info.size,
+    modified: info.newest,
+    symbols: true,
+  );
 }
 
 String formatBytes(int bytes) {

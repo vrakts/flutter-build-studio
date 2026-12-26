@@ -701,5 +701,25 @@
   "invalidFile": "Μη έγκυρο αρχείο",
   "resetMsg": "Θα διαγραφούν όλα τα projects της λίστας, οι ρυθμίσεις τους και το ιστορικό. Τα ίδια τα projects στον δίσκο δεν αγγίζονται.",
   "reset": "Επαναφορά",
-  "theme": "Θέμα"
+  "theme": "Θέμα",
+  "logSettingsDamaged": "Το αρχείο ρυθμίσεων ήταν κατεστραμμένο. Κρατήθηκε αντίγραφο: {path}",
+  "@logSettingsDamaged": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "logSettingsFromBackup": "Φορτώθηκαν οι ρυθμίσεις από το τελευταίο καλό αντίγραφο.",
+  "logUnexpected": "Απρόσμενο σφάλμα: {error}",
+  "@logUnexpected": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exitTitle": "Κλείσιμο ενώ τρέχει εργασία;",
+  "exitMessage": "Η εργασία θα διακοπεί, μαζί με όλες τις διεργασίες της.",
+  "exitOk": "Διακοπή και κλείσιμο"
 }

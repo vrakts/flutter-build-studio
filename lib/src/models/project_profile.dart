@@ -1,4 +1,5 @@
 import 'build_target.dart';
+import 'json_read.dart';
 
 /// Preparation steps that run before the builds, in this order.
 enum PrepStep {
@@ -52,19 +53,19 @@ class BuildOptions {
 
   factory BuildOptions.fromJson(Map<String, dynamic> j) => BuildOptions(
     mode: BuildMode.parse(j['mode']),
-    buildName: j['buildName'] as String? ?? '',
-    buildNumber: j['buildNumber'] as String? ?? '',
-    obfuscate: j['obfuscate'] as bool? ?? false,
-    splitDebugInfoDir: j['splitDebugInfoDir'] as String? ?? 'build/debug-info',
-    dartDefines: j['dartDefines'] as String? ?? '',
-    dartDefineFile: j['dartDefineFile'] as String? ?? '',
-    flavor: j['flavor'] as String? ?? '',
-    targetFile: j['targetFile'] as String? ?? '',
-    splitPerAbi: j['splitPerAbi'] as bool? ?? false,
-    wasm: j['wasm'] as bool? ?? false,
-    baseHref: j['baseHref'] as String? ?? '',
-    extraArgs: j['extraArgs'] as String? ?? '',
-    verbose: j['verbose'] as bool? ?? false,
+    buildName: read(j, 'buildName', ''),
+    buildNumber: read(j, 'buildNumber', ''),
+    obfuscate: read(j, 'obfuscate', false),
+    splitDebugInfoDir: read(j, 'splitDebugInfoDir', 'build/debug-info'),
+    dartDefines: read(j, 'dartDefines', ''),
+    dartDefineFile: read(j, 'dartDefineFile', ''),
+    flavor: read(j, 'flavor', ''),
+    targetFile: read(j, 'targetFile', ''),
+    splitPerAbi: read(j, 'splitPerAbi', false),
+    wasm: read(j, 'wasm', false),
+    baseHref: read(j, 'baseHref', ''),
+    extraArgs: read(j, 'extraArgs', ''),
+    verbose: read(j, 'verbose', false),
   );
 
   Map<String, dynamic> toJson() => {
@@ -132,17 +133,18 @@ class ProjectProfile {
   DateTime? lastUsed;
 
   factory ProjectProfile.fromJson(Map<String, dynamic> j) => ProjectProfile(
-    path: j['path'] as String? ?? '',
-    prep: {for (final p in (j['prep'] as List? ?? const [])) ...PrepStep.values.where((s) => s.name == p)},
+    path: read(j, 'path', ''),
+    prep: {for (final p in readStrings(j['prep'])) ...PrepStep.values.where((s) => s.name == p)},
     targets: {
-      for (final t in (j['targets'] as List? ?? const []))
-        if (BuildTarget.byId(t as String) != null) t,
+      for (final t in readStrings(j['targets']))
+        if (BuildTarget.byId(t) != null) t,
     },
-    options: BuildOptions.fromJson((j['options'] as Map?)?.cast<String, dynamic>() ?? const {}),
-    autoExport: j['autoExport'] as bool? ?? false,
-    zipExport: j['zipExport'] as bool? ?? true,
-    exportDir: j['exportDir'] as String? ?? '',
-    lastUsed: DateTime.tryParse(j['lastUsed'] as String? ?? ''),
+    options: BuildOptions.fromJson(readMap(j['options'])),
+    autoExport: read(j, 'autoExport', true),
+    zipExport: read(j, 'zipExport', true),
+    versionFolder: read(j, 'versionFolder', true),
+    exportDir: read(j, 'exportDir', ''),
+    lastUsed: DateTime.tryParse(read(j, 'lastUsed', '')),
   );
 
   Map<String, dynamic> toJson() => {
