@@ -18,10 +18,19 @@ case "$(uname)" in
     ;;
   Darwin)
     ditto -x -k dist/release/*.zip "$dir"
-    open "$dir"/*/*.app
+    app=$(echo "$dir"/*/*.app)
+    open "$app"
     sleep 20
     screencapture -x dist/screenshot.png || true
-    pkill -f "$dir/.*/MacOS/Flutter Build Studio" || pkill -x "Flutter Build Studio"
+    if ! pgrep -f "MacOS/Flutter Build Studio"; then
+      echo "It is not running. Started directly, it says:"
+      "$app/Contents/MacOS/Flutter Build Studio" & pid=$!
+      sleep 8
+      kill $pid && echo "Started directly, it runs."
+      for f in ~/Library/Logs/DiagnosticReports/*lutter*; do echo "$f"; head -c 2500 "$f"; done
+      exit 1
+    fi
+    pkill -f "MacOS/Flutter Build Studio"
     ;;
   *)
     powershell -NoProfile -Command '

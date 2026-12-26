@@ -23,7 +23,7 @@ jobs:
         include:
           - { os: windows, runner: windows-latest }
           - { os: linux, runner: ubuntu-24.04 }
-          - { os: macos, runner: macos-latest }
+          - { os: macos, runner: macos-26 }
           - { os: macos, runner: macos-15-intel, extra: -intel }
     name: ${{ matrix.os }}${{ matrix.extra }}
     runs-on: ${{ matrix.runner }}
@@ -58,10 +58,10 @@ jobs:
         run: |
           flutter pub get --enforce-lockfile
           flutter analyze
-          flutter test -j 2
+          bash tool/ci_step.sh flutter test -j 2 -r expanded
 
       - name: Build
-        run: flutter build ${{ matrix.os }} --release
+        run: bash tool/ci_step.sh flutter build ${{ matrix.os }} --release
 
       - name: Package for Windows
         if: matrix.os == 'windows'
@@ -70,13 +70,13 @@ jobs:
 
       - name: Package
         if: matrix.os != 'windows'
-        run: bash tool/package_release.sh "$TAG"
+        run: bash tool/ci_step.sh bash tool/package_release.sh "$TAG"
 
       - name: Open the packaged program
-        run: bash tool/smoke_test.sh
+        run: bash tool/ci_step.sh bash tool/smoke_test.sh
 
       - name: Build a project with it
-        run: REAL_BUILD=1 flutter test test/real_build_test.dart
+        run: REAL_BUILD=1 bash tool/ci_step.sh flutter test test/real_build_test.dart
 
       - uses: actions/upload-artifact@v7
         with:
