@@ -2764,6 +2764,18 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Κλείσιμο'**
   String get upClose;
+
+  /// No description provided for @licenses.
+  ///
+  /// In el, this message translates to:
+  /// **'Άδειες χρήσης'**
+  String get licenses;
+
+  /// No description provided for @licensesNote.
+  ///
+  /// In el, this message translates to:
+  /// **'Άδεια MIT © 2026 vrakts. Παρακάτω οι άδειες των βιβλιοθηκών που περιέχει.'**
+  String get licensesNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,10 +1,12 @@
-# A pushed tag (v2.4.0) becomes a GitHub release with the Windows program.
-# "Run workflow" is a rehearsal: same checks and build, nothing is published.
+# A pushed tag (v2.4.0) becomes a GitHub release with the program for Windows,
+# Linux and macOS. "Run workflow", or a push to the branch cross-platform, is
+# a rehearsal: same checks and builds, nothing is published.
 name: Release
 
 on:
   push:
     tags: ['v*']
+    branches: [cross-platform]
   workflow_dispatch:
 
 permissions:
@@ -14,55 +16,99 @@ env:
   FLUTTER_VERSION: 3.50.4
 
 jobs:
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 45
-    permissions:
-      contents: write
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows, runner: windows-latest }
+          - { os: linux, runner: ubuntu-24.04 }
+          - { os: macos, runner: macos-latest }
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
     defaults:
       run:
-        shell: pwsh
+        shell: bash
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
+      - name: Install the Linux tools
+        if: matrix.os == 'linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy clang cmake ninja-build pkg-config libgtk-3-dev xvfb imagemagick
+
       - name: Install Flutter
         run: |
           git config --global core.longpaths true
-          git clone -q --depth 1 --branch $env:FLUTTER_VERSION https://github.com/flutter/flutter.git "$env:RUNNER_TEMP\flutter"
-          if ($LASTEXITCODE) { exit 1 }
-          "$env:RUNNER_TEMP\flutter\bin" >> $env:GITHUB_PATH
+          git clone -q --depth 1 --branch $FLUTTER_VERSION https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          if [ $RUNNER_OS = Windows ]; then
+            cygpath -w "$RUNNER_TEMP/flutter/bin" >> $GITHUB_PATH
+          else
+            echo "$RUNNER_TEMP/flutter/bin" >> $GITHUB_PATH
+          fi
 
       - name: Check
         run: |
           flutter pub get --enforce-lockfile
-          if ($LASTEXITCODE) { exit 1 }
           flutter analyze
-          if ($LASTEXITCODE) { exit 1 }
           flutter test -j 2
 
       - name: Build
-        run: flutter build windows --release
+        run: flutter build ${{ matrix.os }} --release
 
-      - name: Package
-        env:
-          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      - name: Package for Windows
+        if: matrix.os == 'windows'
+        shell: pwsh
         run: ./tool/package_release.ps1 -Tag $env:TAG
 
-      - name: Keep the result of a rehearsal
-        if: github.ref_type != 'tag'
-        uses: actions/upload-artifact@v7
+      - name: Package
+        if: matrix.os != 'windows'
+        run: bash tool/package_release.sh "$TAG"
+
+      - name: Open the packaged program
+        run: bash tool/smoke_test.sh
+
+      - name: Build a project with it
+        run: REAL_BUILD=1 flutter test test/real_build_test.dart
+
+      - uses: actions/upload-artifact@v7
         with:
-          name: rehearsal
+          name: package-${{ matrix.os }}
           path: dist/release/
+          if-no-files-found: error
           retention-days: 7
 
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshot-${{ matrix.os }}
+          path: dist/screenshot.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: files
       - name: Publish
-        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          $zip = (Get-Item dist/release/*.zip).FullName
-          gh release create $env:TAG $zip --repo $env:GITHUB_REPOSITORY --verify-tag --title "Flutter Build Studio $env:TAG" --notes-file dist/release/notes.md
+          ls -l files
+          gh release create "$TAG" files/FlutterBuildStudio-* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Flutter Build Studio $TAG" --notes-file files/notes.md

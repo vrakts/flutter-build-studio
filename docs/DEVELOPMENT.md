@@ -46,6 +46,10 @@ test/              δες «Tests»
   `ui/widgets/error_card.dart`, και μία γραμμή στο test «known problems».
 - **Ρύθμιση:** πεδίο, `fromJson` και `toJson`. Το test «survives a restart» πιάνει ό,τι ξεχαστεί.
 
+- **Πακέτο:** μετά από κάθε αλλαγή στα πακέτα τρέξε `dart run tool/licenses.dart`. Αλλιώς αποτυγχάνει το test για το
+  `THIRD_PARTY_LICENSES.md`.
+- **Κάτι που δουλεύει μόνο σε ένα λειτουργικό:** κρύβεται στα άλλα και γράφεται στο `docs/PLATFORMS.md`.
+
 ## Tests
 
 ```
@@ -60,6 +64,8 @@ flutter test
 | `build_servers_test.dart` | μέτρηση και όριο CPU σε διεργασίες που έτρεχαν ήδη (Windows) |
 | `features_test.dart` | προφίλ, έκδοση, υπογραφή, adb, σφάλματα, εργαλεία |
 | `upgrade_test.dart` | ενημέρωση Flutter, με πραγματικά git repositories |
+| `platforms_test.dart` | PATH και τερματικά σε macOS/Linux, άδειες τρίτων |
+| `real_build_test.dart` | build ενός project με πραγματικό Flutter, μόνο στο GitHub (`REAL_BUILD=1`) |
 | `ui_test.dart` | οθόνες σε 4 μεγέθη και 2 γλώσσες, ροή εγκατάστασης |
 
 ## Νέα έκδοση
@@ -69,8 +75,8 @@ flutter test
 3. `flutter analyze`, `flutter test`, `flutter build windows --release`.
 4. Commit. Όταν συμφωνηθεί η έκδοση: `git tag -a vx.y.z -m "Version x.y.z"` και `git push origin main vx.y.z`.
 
-Η ετικέτα ξεκινά το `.github/workflows/release.yml`: ξανά `flutter analyze` και `flutter test`, build για Windows, και
-release στο GitHub με το zip και τις σημειώσεις της έκδοσης από το `CHANGELOG.md`. Αν κάτι αποτύχει ή η ετικέτα δεν
+Η ετικέτα ξεκινά το `.github/workflows/release.yml`: ξανά `flutter analyze` και `flutter test`, build για Windows, Linux και
+macOS, άνοιγμα του κάθε προγράμματος, και release στο GitHub με τα αρχεία και τις σημειώσεις της έκδοσης από το `CHANGELOG.md`. Αν κάτι αποτύχει ή η ετικέτα δεν
 ταιριάζει με την έκδοση, δεν βγαίνει release.
 
-Πρόβα χωρίς δημοσίευση: Actions → Release → Run workflow. Η έκδοση του Flutter ορίζεται στο `FLUTTER_VERSION`.
+Πρόβα χωρίς δημοσίευση: Actions → Release → Run workflow, ή push στο branch `cross-platform`. Η έκδοση του Flutter ορίζεται στο `FLUTTER_VERSION`.

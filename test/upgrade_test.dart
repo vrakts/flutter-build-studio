@@ -250,7 +250,11 @@ void main() {
     final root = tempDir();
     final project = makeProject(root, 'alpha', '1.0.0+1');
     final c = await controller(root, [ProjectProfile(path: project)]);
-    File(c.sdk!.executable).writeAsStringSync('@echo off\r\necho CWD %CD%\r\nexit /b 0');
+    fakeProgram(
+      p.dirname(p.dirname(c.sdk!.executable)),
+      bat: ['echo CWD %CD%'],
+      sh: [r'echo "CWD $(pwd -P)"'],
+    );
     final u = c.flutterUpgrade();
     addTearDown(u.dispose);
     final work = u.start();
@@ -259,7 +263,11 @@ void main() {
     await work;
     expect(c.isLocked, isFalse);
     final cwd = u.lines.firstWhere((l) => l.startsWith('CWD ')).substring(4);
-    expect(p.equals(cwd, project), isFalse);
-    expect(p.isWithin(cwd, project), isTrue); // the temp folder that holds it
-  }, skip: Platform.isWindows ? false : 'uses a .bat');
+    final real = Directory(project).resolveSymbolicLinksSync();
+    expect(p.equals(cwd, real), isFalse);
+    expect(
+      p.isWithin(Directory(cwd).resolveSymbolicLinksSync(), real),
+      isTrue,
+    ); // the temp folder that holds it
+  });
 }

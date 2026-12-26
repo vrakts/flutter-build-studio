@@ -25,6 +25,8 @@ $name = "FlutterBuildStudio-$version-windows-x64"
 New-Item -ItemType Directory "$out\$name" | Out-Null
 Copy-Item "$build\*" "$out\$name" -Recurse
 
+Copy-Item LICENSE, THIRD_PARTY_LICENSES.md, docs\PLATFORMS.md "$out\$name"
+
 # The C++ runtime, for computers that do not have it.
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 $vs = & $vswhere -latest -products * -property installationPath

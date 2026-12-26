@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import '../models/build_target.dart';
+import 'shell_path.dart';
 
 HostOs get currentHost {
   if (Platform.isWindows) return HostOs.windows;
@@ -48,11 +49,13 @@ Future<List<String>> _candidates() async {
   final root = Platform.environment['FLUTTER_ROOT'];
   if (root != null && root.isNotEmpty) out.add(p.join(root, 'bin', _exeName));
   try {
-    final r = await Process.run(Platform.isWindows ? 'where' : 'which', [
-      Platform.isWindows ? 'flutter.bat' : 'flutter',
-    ], runInShell: Platform.isWindows);
-    if (r.exitCode == 0) {
-      out.addAll(LineSplitter.split(r.stdout as String).map((l) => l.trim()).where((l) => l.isNotEmpty));
+    if (Platform.isWindows) {
+      final r = await Process.run('where', ['flutter.bat'], runInShell: true);
+      if (r.exitCode == 0) {
+        out.addAll(LineSplitter.split(r.stdout as String).map((l) => l.trim()).where((l) => l.isNotEmpty));
+      }
+    } else if (ShellPath.find('flutter') case final found when found != 'flutter') {
+      out.add(found);
     }
   } catch (_) {}
   final home = Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '';
@@ -75,6 +78,7 @@ Future<List<String>> _candidates() async {
       '/opt/flutter',
       '/usr/local/flutter',
       '/opt/homebrew/share/flutter',
+      '/usr/local/share/flutter',
       '/snap/flutter/current',
     ],
   ]) {
@@ -109,7 +113,7 @@ Future<Process> startFlutter(
   String root = '',
   Map<String, String> environment = const {},
 }) async {
-  final env = {'NO_COLOR': '1', ...environment};
+  final env = {'NO_COLOR': '1', ...ShellPath.environment, ...environment};
   if (Platform.isWindows && needsDirectLaunch(args)) {
     for (final sdk in [p.dirname(p.dirname(exe)), if (root.isNotEmpty) p.normalize(root)]) {
       final dart = p.join(sdk, 'bin', 'cache', 'dart-sdk', 'bin', 'dart.exe');

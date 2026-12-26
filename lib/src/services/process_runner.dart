@@ -59,13 +59,14 @@ class ProcessRunner {
       await Process.run('taskkill', ['/PID', '${proc.pid}', '/T', '/F']);
       job?.terminate();
     } else {
-      for (final pid in {...descendantsOf(proc.pid, await _unixParents()), proc.pid}) {
+      for (final pid in {...descendantsOf(proc.pid, await unixParents()), proc.pid}) {
         Process.killPid(pid);
       }
     }
   }
 
-  static Future<Map<int, int>> _unixParents() async {
+  /// The parent of every process, on macOS and Linux.
+  static Future<Map<int, int>> unixParents() async {
     try {
       final r = await Process.run('ps', ['-A', '-o', 'pid=,ppid=']);
       return {

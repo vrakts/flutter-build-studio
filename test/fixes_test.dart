@@ -12,6 +12,7 @@ import 'package:build_studio/src/models/build_target.dart';
 import 'package:build_studio/src/models/project_profile.dart';
 import 'package:build_studio/src/services/exporter.dart';
 import 'package:build_studio/src/services/flutter_sdk.dart';
+import 'package:build_studio/src/services/process_runner.dart';
 import 'package:build_studio/src/services/settings_store.dart';
 import 'package:build_studio/src/services/system_shell.dart';
 import 'package:build_studio/src/services/win_job.dart';
@@ -263,7 +264,14 @@ void main() {
         '--dart-define=Q=say "hi" ^ | <x>!',
         '--dart-define=G=Ελλάδα',
       ];
-      final proc = await startFlutter(p.join(sdk, 'bin', 'flutter.bat'), args);
+      final exe = Platform.isWindows
+          ? p.join(sdk, 'bin', 'flutter.bat')
+          : fakeProgram(
+              sdk,
+              bat: [],
+              sh: [r'cd "$(dirname "$0")/cache"', r'exec dart-sdk/bin/dart flutter_tools.snapshot "$@"'],
+            );
+      final proc = await startFlutter(exe, args);
       final out = await proc.stdout.transform(utf8.decoder).join();
       expect(await proc.exitCode, 0);
       expect(jsonDecode(utf8.decode(base64.decode(out.trim()))), args);
@@ -284,7 +292,8 @@ void main() {
   });
 
   group('stopping', () {
-    Future<Set<int>> childrenOf(AppController c) async => descendantsOf(pid, WinJob.processParents());
+    Future<Set<int>> childrenOf(AppController c) async =>
+        descendantsOf(pid, Platform.isWindows ? WinJob.processParents() : await ProcessRunner.unixParents());
 
     test('stop ends the whole tree', () async {
       final root = tempDir();
@@ -296,7 +305,7 @@ void main() {
       final run = c.startBuild();
       await Future<void>.delayed(const Duration(milliseconds: 900));
       final started = (await childrenOf(c)).difference(before);
-      expect(started.length, greaterThanOrEqualTo(2)); // cmd and ping
+      expect(started.length, greaterThanOrEqualTo(2)); // the shell and ping or sleep
       await c.cancel();
       await run;
       expect(c.runState, RunState.cancelled);

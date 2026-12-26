@@ -1584,4 +1584,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upClose => 'Close';
+
+  @override
+  String get licenses => 'Licenses';
+
+  @override
+  String get licensesNote =>
+      'MIT license © 2026 vrakts. Below are the licenses of the libraries it contains.';
 }

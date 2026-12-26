@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui' show AppExitResponse;
 
 import 'package:flutter/services.dart';
@@ -104,11 +105,13 @@ class _ShellState extends State<Shell> {
       c.cancel();
       return true;
     }
-    if (key == LogicalKeyboardKey.f5 || (k.isControlPressed && key == LogicalKeyboardKey.enter)) {
+    // Cmd on a Mac, where Ctrl means something else.
+    final command = Platform.isMacOS ? k.isMetaPressed : k.isControlPressed;
+    if (key == LogicalKeyboardKey.f5 || (command && key == LogicalKeyboardKey.enter)) {
       requestBuild(context, c);
       return true;
     }
-    if (k.isControlPressed) {
+    if (command) {
       const digits = [
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,

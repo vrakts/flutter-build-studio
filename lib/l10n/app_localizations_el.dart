@@ -1598,4 +1598,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get upClose => 'Κλείσιμο';
+
+  @override
+  String get licenses => 'Άδειες χρήσης';
+
+  @override
+  String get licensesNote => 'Άδεια MIT © 2026 vrakts. Παρακάτω οι άδειες των βιβλιοθηκών που περιέχει.';
 }

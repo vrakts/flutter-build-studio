@@ -206,10 +206,10 @@ class SettingsPage extends StatelessWidget {
                   icon: Icons.keyboard_outlined,
                   child: Column(
                     children: [
-                      _Key(context.l.keysBuild, 'Build'),
+                      _Key(context.l.keysBuild.replaceFirst('Ctrl+', commandKey), 'Build'),
                       _Key('Shift+F5', context.l.stop),
-                      _Key('Ctrl+1 … Ctrl+4', context.l.switchPage),
-                      _Key('Ctrl+O', context.l.fixAddProject),
+                      _Key('${commandKey}1 … ${commandKey}4', context.l.switchPage),
+                      _Key('${commandKey}O', context.l.fixAddProject),
                     ],
                   ),
                 ),
@@ -218,6 +218,17 @@ class SettingsPage extends StatelessWidget {
                   child: Text(
                     'Flutter Build Studio $appVersion · ${c.host.label}',
                     style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
+                  ),
+                ),
+                Center(
+                  child: TextButton(
+                    onPressed: () => showLicensePage(
+                      context: context,
+                      applicationName: 'Flutter Build Studio',
+                      applicationVersion: appVersion,
+                      applicationLegalese: context.l.licensesNote,
+                    ),
+                    child: Text(context.l.licenses),
                   ),
                 ),
               ],
@@ -278,6 +289,9 @@ class SettingsPage extends StatelessWidget {
     await c.replaceSettings(AppSettings());
   }
 }
+
+/// The key for shortcuts, as each system writes it.
+final commandKey = Platform.isMacOS ? '⌘' : 'Ctrl+';
 
 class _Key extends StatelessWidget {
   const _Key(this.keys, this.action);

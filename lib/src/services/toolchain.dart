@@ -6,6 +6,7 @@ import 'package:yaml/yaml.dart';
 
 import '../models/build_target.dart';
 import 'android_device.dart';
+import 'shell_path.dart';
 
 /// A program or library that builds rely on.
 class ToolInfo {
@@ -94,7 +95,12 @@ List<ToolInfo> lockedPackages(String? lock) {
 
 Future<String?> _output(String exe, List<String> args) async {
   try {
-    final r = await Process.run(exe, args, stdoutEncoding: const Utf8Codec(allowMalformed: true));
+    final r = await Process.run(
+      ShellPath.find(exe),
+      args,
+      environment: ShellPath.environment,
+      stdoutEncoding: const Utf8Codec(allowMalformed: true),
+    );
     return r.exitCode == 0 ? (r.stdout as String).trim() : null;
   } catch (_) {
     return null;

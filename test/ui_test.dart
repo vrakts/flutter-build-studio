@@ -175,7 +175,14 @@ void main() {
     expect(c.settings.cpuLimit, inInclusiveRange(50, 60));
     expect(find.text('Όριο ${c.settings.cpuLimit}%'), findsOneWidget);
     await finish(tester);
-  });
+  }, skip: !Platform.isWindows);
+
+  testWidgets('no CPU limit where it cannot work', (tester) async {
+    await open(tester);
+    expect(find.text('CPU 0%'), findsOneWidget);
+    expect(find.byType(Slider), findsNothing);
+    expect(find.text('Χωρίς όριο'), findsNothing);
+  }, skip: Platform.isWindows);
 
   // Any overflow fails these by itself.
   for (final size in [
@@ -236,10 +243,9 @@ void main() {
       late String root;
       await tester.runAsync(() async {
         root = p.join(tempDir().path, 'sdk');
-        final bat = File(p.join(root, 'bin', 'flutter.bat'))..createSync(recursive: true);
-        bat.writeAsStringSync(
-          [
-            '@echo off',
+        final exe = fakeProgram(
+          root,
+          bat: [
             'if "%2"=="--version" goto version',
             'if "%3"=="--force" goto force',
             'echo Your flutter checkout has local changes that would be erased by upgrading.',
@@ -252,7 +258,15 @@ void main() {
             'set V=3.50.3',
             'if exist "%~dp0version.txt" set V=3.50.4',
             'echo {"frameworkVersion":"%V%","channel":"stable","dartSdkVersion":"3"}',
-          ].join('\r\n'),
+          ],
+          sh: [
+            r'cd "$(dirname "$0")"',
+            r'if [ "$2" = --version ]; then',
+            '  V=3.50.3; [ -f version.txt ] && V=3.50.4',
+            r'''  echo "{\"frameworkVersion\":\"$V\",\"channel\":\"stable\",\"dartSdkVersion\":\"3\"}";''',
+            r'elif [ "$3" = --force ]; then git -C .. reset -q --hard; echo 3.50.4 > version.txt',
+            'else echo "Your flutter checkout has local changes that would be erased by upgrading."; exit 1; fi',
+          ],
         );
         final file = File(p.join(root, 'pubspec.lock'))..writeAsStringSync('old\n');
         for (final args in [
@@ -264,7 +278,7 @@ void main() {
         }
         file.writeAsStringSync('changed\n');
         c.settings.checkUpdates = false;
-        await c.setFlutterPath(bat.path);
+        await c.setFlutterPath(exe);
       });
       expect(c.sdk!.version, '3.50.3');
       c.page.value = 1;

@@ -445,5 +445,7 @@
   "upBackupFailed": "No copy could be kept, so nothing was changed: {error}",
   "upBackupAt": "Copy of the changes: {path}",
   "upBack": "Back",
-  "upClose": "Close"
+  "upClose": "Close",
+  "licenses": "Licenses",
+  "licensesNote": "MIT license © 2026 vrakts. Below are the licenses of the libraries it contains."
 }

@@ -26,6 +26,7 @@ import '../services/flutter_sdk.dart';
 import '../services/notifier.dart';
 import '../services/process_runner.dart';
 import '../services/sdk_repo.dart';
+import '../services/shell_path.dart';
 import '../services/settings_store.dart';
 import '../services/toolchain.dart';
 import 'cpu_monitor.dart';
@@ -75,7 +76,9 @@ enum RunState { idle, running, succeeded, failed, cancelled }
 const _platformFolders = ['android', 'ios', 'web', 'windows', 'linux', 'macos'];
 
 class AppController extends ChangeNotifier {
-  AppController({SettingsStore? store}) : store = store ?? SettingsStore();
+  AppController({SettingsStore? store, HostOs? host})
+    : store = store ?? SettingsStore(),
+      host = host ?? currentHost;
 
   final SettingsStore store;
   final ProcessRunner _runner = ProcessRunner();
@@ -86,7 +89,7 @@ class AppController extends ChangeNotifier {
   RunInfo? run;
   bool _active = false;
   final LogStore log = LogStore();
-  final HostOs host = currentHost;
+  final HostOs host;
 
   AppSettings settings = AppSettings();
   DateTime? lastSaved;
@@ -185,6 +188,7 @@ class AppController extends ChangeNotifier {
     }
     notifyListeners();
     await refreshProject();
+    await ShellPath.load();
     final saved = settings.flutterPath;
     await refreshSdk(detect: saved.isEmpty || !await File(saved).exists());
     unawaited(refreshTools());

@@ -1,0 +1,43 @@
+#!/bin/bash
+# Unpacks dist/release and opens the program, as a user would: it must still
+# be running after a while. Leaves dist/screenshot.png. For the workflow.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dir=dist/smoke
+rm -rf "$dir"
+mkdir -p "$dir"
+case "$(uname)" in
+  Linux)
+    tar -C "$dir" -xzf dist/release/*.tar.gz
+    ldd "$dir"/*/flutter_build_studio "$dir"/*/lib/*.so | grep "not found" && exit 1
+    xvfb-run -a -s "-screen 0 1400x900x24" bash -c '
+      "$0"/*/flutter_build_studio & pid=$!
+      sleep 20
+      import -window root dist/screenshot.png
+      kill -0 $pid && kill $pid' "$dir"
+    ;;
+  Darwin)
+    ditto -x -k dist/release/*.zip "$dir"
+    open "$dir"/*/*.app
+    sleep 20
+    screencapture -x dist/screenshot.png || true
+    pkill -f "$dir/.*/MacOS/Flutter Build Studio" || pkill -x "Flutter Build Studio"
+    ;;
+  *)
+    powershell -NoProfile -Command '
+      Expand-Archive dist/release/*.zip dist/smoke
+      $p = Start-Process -PassThru (Get-Item dist/smoke/*/FlutterBuildStudio.exe)
+      Start-Sleep 20
+      Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+      try {
+        $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+        [Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+        $i.Save("$PWD/dist/screenshot.png")
+      } catch { "No screenshot: $_" }
+      if ($p.HasExited) { exit 1 }
+      Stop-Process $p.Id'
+    ;;
+esac
+rm -rf "$dir"
+echo "It opened and kept running."

@@ -48,11 +48,34 @@ class SystemShell {
       // cmd /k keeps the window open. `start` takes a quoted title first.
       await Process.start('cmd', ['/c', 'start', '', 'cmd', '/k', exe, ...args]);
     } else if (Platform.isMacOS) {
-      final command = [exe, ...args].map((a) => "'$a'").join(' ');
-      await Process.start('osascript', ['-e', 'tell application "Terminal" to do script "$command"']);
+      await Process.start('osascript', [
+        '-e',
+        appleTerminalScript([exe, ...args]),
+      ]);
     } else {
-      await Process.start('x-terminal-emulator', ['-e', exe, ...args]);
+      // No name works on every desktop.
+      for (final (t, run) in _linuxTerminals) {
+        try {
+          await Process.start(t, [run, exe, ...args]);
+          return;
+        } catch (_) {}
+      }
     }
+  }
+
+  /// Each terminal with its option for "run this".
+  static const _linuxTerminals = [
+    ('x-terminal-emulator', '-e'),
+    ('gnome-terminal', '--'),
+    ('konsole', '-e'),
+    ('xfce4-terminal', '-x'),
+    ('xterm', '-e'),
+  ];
+
+  /// Quoted once for the shell and once for AppleScript.
+  static String appleTerminalScript(List<String> command) {
+    final line = command.map((a) => "'${a.replaceAll("'", r"'\''")}'").join(' ');
+    return 'tell application "Terminal" to do script "${line.replaceAll(r'\', r'\\').replaceAll('"', r'\"')}"';
   }
 
   /// Opens a terminal in a folder.
@@ -62,7 +85,7 @@ class SystemShell {
     } else if (Platform.isMacOS) {
       await Process.start('open', ['-a', 'Terminal', dir]);
     } else {
-      for (final t in ['x-terminal-emulator', 'gnome-terminal', 'konsole', 'xterm']) {
+      for (final (t, _) in _linuxTerminals) {
         try {
           await Process.start(t, [], workingDirectory: dir);
           return;

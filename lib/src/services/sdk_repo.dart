@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'shell_path.dart';
+
 enum FileChange { modified, added, deleted, renamed, conflict, untracked }
 
 class ChangedFile {
@@ -63,10 +65,15 @@ class SdkRepo {
   final String root;
 
   Future<ProcessResult> _git(List<String> args, {bool bytes = false}) => Process.run(
-    'git',
+    ShellPath.find('git'),
     ['-c', 'core.quotepath=false', ...args],
     workingDirectory: root,
-    environment: const {'LC_ALL': 'C', 'GIT_OPTIONAL_LOCKS': '0', 'GIT_TERMINAL_PROMPT': '0'},
+    environment: {
+      ...ShellPath.environment,
+      'LC_ALL': 'C',
+      'GIT_OPTIONAL_LOCKS': '0',
+      'GIT_TERMINAL_PROMPT': '0',
+    },
     stdoutEncoding: bytes ? null : const Utf8Codec(allowMalformed: true),
     stderrEncoding: const Utf8Codec(allowMalformed: true),
   ).timeout(const Duration(minutes: 3));
