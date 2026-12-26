@@ -79,6 +79,12 @@ Desktop εφαρμογή (Windows / macOS / Linux) για build Flutter projects
 | Ctrl+1 … Ctrl+4 | Σελίδες |
 | Ctrl+O | Προσθήκη project |
 
+## Λήψη για Windows
+
+Κατέβασε το zip της τελευταίας έκδοσης από τα [Releases](https://github.com/vrakts/flutter-build-studio/releases/latest),
+αποσυμπίεσέ το και άνοιξε το `FlutterBuildStudio.exe`. Το πρόγραμμα δεν έχει ψηφιακή υπογραφή, οπότε τα Windows μπορεί
+να δείξουν προειδοποίηση την πρώτη φορά.
+
 ## Build της εφαρμογής
 
 Χρειάζεται Flutter 3.47 ή νεότερο, με Material από το πακέτο `material_ui`.
