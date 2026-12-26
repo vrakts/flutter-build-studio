@@ -2344,6 +2344,12 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Το build διακόπηκε'**
   String get notifyCancelled;
+
+  /// No description provided for @notifyBlocked.
+  ///
+  /// In el, this message translates to:
+  /// **'Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.'**
+  String get notifyBlocked;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -375,5 +375,6 @@
   "ekUnknown": "The step failed. The output says:",
   "notifyOk": "Build finished",
   "notifyFailed": "Build failed",
-  "notifyCancelled": "Build stopped"
+  "notifyCancelled": "Build stopped",
+  "notifyBlocked": "Notifications are off in Windows. Turn them on in Settings > System > Notifications & actions."
 }

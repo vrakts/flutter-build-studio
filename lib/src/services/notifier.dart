@@ -7,6 +7,20 @@ import 'package:flutter/services.dart';
 class Notifier {
   static const _channel = MethodChannel('build_studio/notifier');
 
+  /// Whether Windows hides the notifications of every app.
+  static Future<bool> blocked() async {
+    if (!Platform.isWindows) return false;
+    try {
+      const key = r'HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications';
+      final r = await Process.run('reg', ['query', key, '/v', 'ToastEnabled']);
+      return isOff(r.stdout as String);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static bool isOff(String regOutput) => RegExp(r'ToastEnabled\s+REG_DWORD\s+0x0\b').hasMatch(regOutput);
+
   static Future<void> show(String title, String body) async {
     try {
       if (Platform.isWindows) {

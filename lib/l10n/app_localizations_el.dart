@@ -1352,4 +1352,8 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get notifyCancelled => 'Το build διακόπηκε';
+
+  @override
+  String get notifyBlocked =>
+      'Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.';
 }

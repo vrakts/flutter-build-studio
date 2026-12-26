@@ -13,6 +13,7 @@ import 'package:build_studio/src/models/build_target.dart';
 import 'package:build_studio/src/models/project_profile.dart';
 import 'package:build_studio/src/services/android_device.dart';
 import 'package:build_studio/src/services/flutter_releases.dart';
+import 'package:build_studio/src/services/notifier.dart';
 import 'package:build_studio/src/services/toolchain.dart';
 import 'package:build_studio/src/ui/install_flow.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -325,5 +326,11 @@ packages:
       expect(t.single.version, '1.2.0');
       expect(lockedPackages('nonsense'), isEmpty);
     });
+  });
+
+  test('knows when Windows hides notifications', () {
+    expect(Notifier.isOff('    ToastEnabled    REG_DWORD    0x0\r\n'), isTrue);
+    expect(Notifier.isOff('    ToastEnabled    REG_DWORD    0x1\r\n'), isFalse);
+    expect(Notifier.isOff(''), isFalse);
   });
 }

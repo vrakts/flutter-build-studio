@@ -992,5 +992,6 @@
   "ekUnknown": "Το βήμα απέτυχε. Αυτά λέει η έξοδος:",
   "notifyOk": "Το build ολοκληρώθηκε",
   "notifyFailed": "Το build απέτυχε",
-  "notifyCancelled": "Το build διακόπηκε"
+  "notifyCancelled": "Το build διακόπηκε",
+  "notifyBlocked": "Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες."
 }

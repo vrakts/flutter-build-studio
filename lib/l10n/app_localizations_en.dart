@@ -1338,4 +1338,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyCancelled => 'Build stopped';
+
+  @override
+  String get notifyBlocked =>
+      'Notifications are off in Windows. Turn them on in Settings > System > Notifications & actions.';
 }

@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../../models/app_settings.dart';
 import '../../services/system_shell.dart';
+import '../../services/notifier.dart';
 import '../../state/app_controller.dart';
 import '../../version.dart';
 import '../widgets/common.dart';
@@ -136,7 +137,12 @@ class SettingsPage extends StatelessWidget {
                         title: Text(context.l.notifySetting),
                         subtitle: Text(context.l.notifySettingSub),
                         value: s.notifyOnFinish,
-                        onChanged: (v) => c.updateSettings((s) => s.notifyOnFinish = v),
+                        onChanged: (v) async {
+                          c.updateSettings((s) => s.notifyOnFinish = v);
+                          if (v && await Notifier.blocked() && context.mounted) {
+                            toast(context, context.l.notifyBlocked, error: true);
+                          }
+                        },
                       ),
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
