@@ -757,16 +757,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sdkFolder => 'SDK folder';
 
   @override
-  String get upgradeTitle => 'Upgrade Flutter';
-
-  @override
-  String get upgradeMsg =>
-      'This runs \"flutter upgrade\". It can take a few minutes and needs an internet connection. The output appears in the console.';
-
-  @override
-  String get upgrade => 'Upgrade';
-
-  @override
   String get doctorIntro => 'Checks that everything each platform needs is installed';
 
   @override
@@ -1348,4 +1338,250 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get presetNoAabSub => 'Without the Play Store';
+
+  @override
+  String get upTitle => 'Update Flutter';
+
+  @override
+  String upIntro(String from) {
+    return 'You have version $from. This runs \"flutter upgrade\", which downloads the new version and its tools.\n\nIt needs the internet and a few minutes. Your projects do not change.';
+  }
+
+  @override
+  String get upStart => 'Start';
+
+  @override
+  String upRunning(String command) {
+    return 'Running: $command';
+  }
+
+  @override
+  String get upRunningSub => 'Do not turn off the computer. It can look stuck while it downloads.';
+
+  @override
+  String get upDone => 'Flutter was updated';
+
+  @override
+  String upDoneSub(String from, String to) {
+    return 'From $from to $to.';
+  }
+
+  @override
+  String upSame(String version) {
+    return 'You already have the latest version, $version.';
+  }
+
+  @override
+  String get upFailed => 'The update did not work';
+
+  @override
+  String upStill(String version) {
+    return 'You still have version $version and it keeps working.';
+  }
+
+  @override
+  String get upOutput => 'What flutter wrote';
+
+  @override
+  String get upSeeChanges => 'See what changed';
+
+  @override
+  String get upRepair => 'Repair and try again';
+
+  @override
+  String get upRetry => 'Try again';
+
+  @override
+  String upRepairFailed(String error) {
+    return 'The repair did not work: $error';
+  }
+
+  @override
+  String get upGitRunning => 'A git program is running right now. Wait for it to end, or close it.';
+
+  @override
+  String get upLocalChanges => 'Some files of Flutter were changed';
+
+  @override
+  String get upLocalChangesMsg =>
+      'Flutter stopped so that these changes are not lost. This is about the Flutter folder, not your projects.\n\nFirst see what changed, then decide whether to go on.';
+
+  @override
+  String get upUnknownVersion => 'Flutter does not recognise its own version';
+
+  @override
+  String get upUnknownVersionMsg =>
+      'The Flutter folder is not at an official release, so it stopped. First see whether there are changes you want to keep.';
+
+  @override
+  String get upStatusFailed => 'It could not check the files of Flutter';
+
+  @override
+  String get upStatusFailedMsg => 'Git did not answer properly. See what the file check says.';
+
+  @override
+  String get upLocked => 'The Flutter folder is locked';
+
+  @override
+  String get upLockedMsg =>
+      'A git lock was left behind, usually by an update that was interrupted. If no other git is running, I can remove it.';
+
+  @override
+  String get upLongPaths => 'Some file names are too long';
+
+  @override
+  String get upLongPathsMsg =>
+      'Windows limits the length of a path. I can allow it in git, only for the Flutter folder.';
+
+  @override
+  String get upNotTrusted => 'Git does not trust the Flutter folder';
+
+  @override
+  String get upNotTrustedMsg =>
+      'The folder belongs to another user of this computer. If you installed it, I can add it to the folders git trusts.';
+
+  @override
+  String get upNoChannel => 'Flutter is not on an update channel';
+
+  @override
+  String get upNoChannelMsg =>
+      'Without a channel it does not know which version to get. I can switch it to stable, the normal channel.';
+
+  @override
+  String get upNoGit => 'Git was not found';
+
+  @override
+  String get upNoGitMsg =>
+      'Flutter updates itself through git. Install it from git-scm.com, then close and open Build Studio again.';
+
+  @override
+  String get upNotOfficial => 'This Flutter is not from the official source';
+
+  @override
+  String get upNotOfficialMsg =>
+      'It cannot be updated from here, not even with force. It needs a new installation from flutter.dev.';
+
+  @override
+  String get upNetwork => 'No connection to the server';
+
+  @override
+  String get upNetworkMsg => 'Check the internet, the VPN or the antivirus and try again.';
+
+  @override
+  String get upInUse => 'A file of Flutter is in use';
+
+  @override
+  String get upInUseMsg =>
+      'Close Android Studio, VS Code and any Flutter app that is running, then try again.';
+
+  @override
+  String get upDiskFull => 'The disk is full';
+
+  @override
+  String get upDiskFullMsg => 'Free a few GB and try again.';
+
+  @override
+  String get upStopped => 'You stopped it';
+
+  @override
+  String get upStoppedMsg => 'If it had begun to download, run it again so that it completes.';
+
+  @override
+  String get upUnknown => 'Unknown error';
+
+  @override
+  String get upUnknownMsg =>
+      'Read below what flutter wrote. You can also check whether its files were changed.';
+
+  @override
+  String get upReview => 'What changed in Flutter';
+
+  @override
+  String upReviewCmd(String path) {
+    return 'Result of \"git status\" in $path';
+  }
+
+  @override
+  String upReviewFailed(String error) {
+    return 'git status did not run: $error';
+  }
+
+  @override
+  String get upNothing => 'No file was changed.';
+
+  @override
+  String get upModified => 'Changed';
+
+  @override
+  String get upAdded => 'Added';
+
+  @override
+  String get upDeleted => 'Deleted';
+
+  @override
+  String get upRenamed => 'Renamed';
+
+  @override
+  String get upConflict => 'Conflict';
+
+  @override
+  String get upUntracked => 'Your own file, it stays';
+
+  @override
+  String get upGenerated => 'Flutter changes this by itself';
+
+  @override
+  String upCommits(int count) {
+    return 'Commits that exist only here: $count';
+  }
+
+  @override
+  String upMore(int count) {
+    return '…and $count more';
+  }
+
+  @override
+  String get upForceTitle => 'If you go on with force';
+
+  @override
+  String upForceLoses(int count) {
+    return 'The changes in $count files of Flutter are lost.';
+  }
+
+  @override
+  String get upForceLosesCommits => 'The commits that exist only here are dropped too.';
+
+  @override
+  String get upForceKeeps => 'Your projects and your own new files are not touched.';
+
+  @override
+  String get upForceSafe => 'This is safe: the only thing that changed is written by Flutter itself.';
+
+  @override
+  String get upForceNothing => 'Nothing is lost.';
+
+  @override
+  String get upKeepBackup => 'First keep a copy of the changes';
+
+  @override
+  String get upForce => 'Update with force';
+
+  @override
+  String get upForceUseless => 'Force does not solve this problem, so it is not offered.';
+
+  @override
+  String upBackupFailed(String error) {
+    return 'No copy could be kept, so nothing was changed: $error';
+  }
+
+  @override
+  String upBackupAt(String path) {
+    return 'Copy of the changes: $path';
+  }
+
+  @override
+  String get upBack => 'Back';
+
+  @override
+  String get upClose => 'Close';
 }

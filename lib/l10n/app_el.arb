@@ -599,9 +599,6 @@
   "chooseExe": "Επιλογή εκτελέσιμου…",
   "recheck": "Επανέλεγχος",
   "sdkFolder": "Φάκελος SDK",
-  "upgradeTitle": "Αναβάθμιση Flutter",
-  "upgradeMsg": "Θα τρέξει «flutter upgrade». Μπορεί να πάρει μερικά λεπτά και χρειάζεται σύνδεση στο internet. Η έξοδος φαίνεται στην κονσόλα.",
-  "upgrade": "Αναβάθμιση",
   "doctorIntro": "Ελέγχει αν είναι εγκατεστημένα όσα χρειάζονται για κάθε πλατφόρμα",
   "lastCheck": "Τελευταίος έλεγχος: {time}",
   "@lastCheck": {
@@ -995,5 +992,169 @@
   "notifyCancelled": "Το build διακόπηκε",
   "notifyBlocked": "Οι ειδοποιήσεις είναι κλειστές στα Windows. Άνοιξέ τες από Ρυθμίσεις > Σύστημα > Ειδοποιήσεις και ενέργειες.",
   "presetNoAab": "Όλα -AAB",
-  "presetNoAabSub": "Χωρίς Play Store"
+  "presetNoAabSub": "Χωρίς Play Store",
+  "upTitle": "Ενημέρωση του Flutter",
+  "upIntro": "Έχεις την έκδοση {from}. Θα τρέξει «flutter upgrade»: κατεβάζει τη νέα έκδοση και τα εργαλεία της.\n\nΧρειάζεται internet και μερικά λεπτά. Τα project σου δεν αλλάζουν.",
+  "@upIntro": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "upStart": "Ξεκίνα",
+  "upRunning": "Τρέχει: {command}",
+  "@upRunning": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
+  "upRunningSub": "Μη κλείσεις τον υπολογιστή. Μπορεί να φαίνεται σταματημένο όσο κατεβάζει.",
+  "upDone": "Το Flutter ενημερώθηκε",
+  "upDoneSub": "Από {from} σε {to}.",
+  "@upDoneSub": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "upSame": "Έχεις ήδη τη νεότερη έκδοση, {version}.",
+  "@upSame": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "upFailed": "Η ενημέρωση δεν έγινε",
+  "upStill": "Έχεις ακόμα την έκδοση {version} και συνεχίζει να δουλεύει.",
+  "@upStill": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "upOutput": "Τι έγραψε το flutter",
+  "upSeeChanges": "Δες τι έχει αλλάξει",
+  "upRepair": "Διόρθωσέ το και ξαναδοκίμασε",
+  "upRetry": "Δοκίμασε ξανά",
+  "upRepairFailed": "Η διόρθωση δεν έγινε: {error}",
+  "@upRepairFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "upGitRunning": "Ένα πρόγραμμα git τρέχει αυτή τη στιγμή. Περίμενε να τελειώσει ή κλείσε το.",
+  "upLocalChanges": "Κάποια αρχεία του Flutter έχουν αλλάξει",
+  "upLocalChangesMsg": "Το Flutter σταμάτησε για να μη χαθούν αυτές οι αλλαγές. Αφορά τον φάκελο του Flutter, όχι τα project σου.\n\nΔες πρώτα τι έχει αλλάξει, και μετά αποφασίζεις αν θα συνεχίσεις.",
+  "upUnknownVersion": "Το Flutter δεν αναγνωρίζει την έκδοσή του",
+  "upUnknownVersionMsg": "Ο φάκελος του Flutter δεν είναι σε κάποια επίσημη έκδοση, γι' αυτό σταμάτησε. Δες πρώτα αν υπάρχουν αλλαγές που θέλεις να κρατήσεις.",
+  "upStatusFailed": "Δεν μπόρεσε να ελέγξει τα αρχεία του Flutter",
+  "upStatusFailedMsg": "Το git δεν απάντησε σωστά. Δες τι λέει ο έλεγχος αρχείων.",
+  "upLocked": "Ο φάκελος του Flutter είναι κλειδωμένος",
+  "upLockedMsg": "Έμεινε ένα κλείδωμα του git, συνήθως από ενημέρωση που διακόπηκε. Αν δεν τρέχει άλλο git, μπορώ να το αφαιρέσω.",
+  "upLongPaths": "Κάποια ονόματα αρχείων είναι πολύ μεγάλα",
+  "upLongPathsMsg": "Τα Windows περιορίζουν το μήκος της διαδρομής. Μπορώ να το επιτρέψω στο git, μόνο για τον φάκελο του Flutter.",
+  "upNotTrusted": "Το git δεν εμπιστεύεται τον φάκελο του Flutter",
+  "upNotTrustedMsg": "Ο φάκελος ανήκει σε άλλον χρήστη των Windows. Αν τον εγκατέστησες εσύ, μπορώ να τον προσθέσω στους έμπιστους φακέλους του git.",
+  "upNoChannel": "Το Flutter δεν είναι σε κανάλι ενημερώσεων",
+  "upNoChannelMsg": "Χωρίς κανάλι δεν ξέρει ποια έκδοση να πάρει. Μπορώ να το γυρίσω στο stable, το κανονικό κανάλι.",
+  "upNoGit": "Δεν βρέθηκε το git",
+  "upNoGitMsg": "Το Flutter ενημερώνεται μέσω git. Εγκατάστησέ το από το git-scm.com, κλείσε και άνοιξε ξανά το Build Studio.",
+  "upNotOfficial": "Αυτό το Flutter δεν ήρθε από την επίσημη πηγή",
+  "upNotOfficialMsg": "Δεν μπορεί να ενημερωθεί από εδώ, ούτε με force. Χρειάζεται νέα εγκατάσταση από το flutter.dev.",
+  "upNetwork": "Δεν υπάρχει σύνδεση με τον διακομιστή",
+  "upNetworkMsg": "Έλεγξε το internet, το VPN ή το antivirus και δοκίμασε ξανά.",
+  "upInUse": "Ένα αρχείο του Flutter χρησιμοποιείται",
+  "upInUseMsg": "Κλείσε το Android Studio, το VS Code και όποια εφαρμογή Flutter τρέχει, και δοκίμασε ξανά.",
+  "upDiskFull": "Γέμισε ο δίσκος",
+  "upDiskFullMsg": "Ελευθέρωσε μερικά GB και δοκίμασε ξανά.",
+  "upStopped": "Τη σταμάτησες εσύ",
+  "upStoppedMsg": "Αν είχε αρχίσει να κατεβάζει, τρέξε την ξανά για να ολοκληρωθεί.",
+  "upUnknown": "Άγνωστο σφάλμα",
+  "upUnknownMsg": "Διάβασε παρακάτω τι έγραψε το flutter. Μπορείς επίσης να ελέγξεις αν έχουν αλλάξει αρχεία του.",
+  "upReview": "Τι έχει αλλάξει στο Flutter",
+  "upReviewCmd": "Αποτέλεσμα του «git status» στον φάκελο {path}",
+  "@upReviewCmd": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "upReviewFailed": "Το git status δεν έτρεξε: {error}",
+  "@upReviewFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "upNothing": "Κανένα αρχείο δεν έχει αλλάξει.",
+  "upModified": "Αλλαγμένο",
+  "upAdded": "Προστέθηκε",
+  "upDeleted": "Διαγράφηκε",
+  "upRenamed": "Μετονομάστηκε",
+  "upConflict": "Σύγκρουση",
+  "upUntracked": "Δικό σου αρχείο, μένει",
+  "upGenerated": "Το αλλάζει μόνο του το Flutter",
+  "upCommits": "Commits που υπάρχουν μόνο εδώ: {count}",
+  "@upCommits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upMore": "…και άλλα {count}",
+  "@upMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upForceTitle": "Αν συνεχίσεις με force",
+  "upForceLoses": "Χάνονται οι αλλαγές σε {count} αρχεία του Flutter.",
+  "@upForceLoses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "upForceLosesCommits": "Φεύγουν και τα commits που υπάρχουν μόνο εδώ.",
+  "upForceKeeps": "Τα project σου και τα δικά σου νέα αρχεία δεν πειράζονται.",
+  "upForceSafe": "Είναι ασφαλές: το μόνο που άλλαξε το γράφει το ίδιο το Flutter.",
+  "upForceNothing": "Δεν χάνεται τίποτα.",
+  "upKeepBackup": "Κράτα πρώτα αντίγραφο των αλλαγών",
+  "upForce": "Ενημέρωση με force",
+  "upForceUseless": "Το force δεν λύνει αυτό το πρόβλημα, γι' αυτό δεν προσφέρεται.",
+  "upBackupFailed": "Δεν κρατήθηκε αντίγραφο, γι' αυτό δεν άλλαξα τίποτα: {error}",
+  "@upBackupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "upBackupAt": "Αντίγραφο των αλλαγών: {path}",
+  "@upBackupAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "upBack": "Πίσω",
+  "upClose": "Κλείσιμο"
 }

@@ -768,16 +768,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get sdkFolder => 'Φάκελος SDK';
 
   @override
-  String get upgradeTitle => 'Αναβάθμιση Flutter';
-
-  @override
-  String get upgradeMsg =>
-      'Θα τρέξει «flutter upgrade». Μπορεί να πάρει μερικά λεπτά και χρειάζεται σύνδεση στο internet. Η έξοδος φαίνεται στην κονσόλα.';
-
-  @override
-  String get upgrade => 'Αναβάθμιση';
-
-  @override
   String get doctorIntro => 'Ελέγχει αν είναι εγκατεστημένα όσα χρειάζονται για κάθε πλατφόρμα';
 
   @override
@@ -1362,4 +1352,250 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get presetNoAabSub => 'Χωρίς Play Store';
+
+  @override
+  String get upTitle => 'Ενημέρωση του Flutter';
+
+  @override
+  String upIntro(String from) {
+    return 'Έχεις την έκδοση $from. Θα τρέξει «flutter upgrade»: κατεβάζει τη νέα έκδοση και τα εργαλεία της.\n\nΧρειάζεται internet και μερικά λεπτά. Τα project σου δεν αλλάζουν.';
+  }
+
+  @override
+  String get upStart => 'Ξεκίνα';
+
+  @override
+  String upRunning(String command) {
+    return 'Τρέχει: $command';
+  }
+
+  @override
+  String get upRunningSub => 'Μη κλείσεις τον υπολογιστή. Μπορεί να φαίνεται σταματημένο όσο κατεβάζει.';
+
+  @override
+  String get upDone => 'Το Flutter ενημερώθηκε';
+
+  @override
+  String upDoneSub(String from, String to) {
+    return 'Από $from σε $to.';
+  }
+
+  @override
+  String upSame(String version) {
+    return 'Έχεις ήδη τη νεότερη έκδοση, $version.';
+  }
+
+  @override
+  String get upFailed => 'Η ενημέρωση δεν έγινε';
+
+  @override
+  String upStill(String version) {
+    return 'Έχεις ακόμα την έκδοση $version και συνεχίζει να δουλεύει.';
+  }
+
+  @override
+  String get upOutput => 'Τι έγραψε το flutter';
+
+  @override
+  String get upSeeChanges => 'Δες τι έχει αλλάξει';
+
+  @override
+  String get upRepair => 'Διόρθωσέ το και ξαναδοκίμασε';
+
+  @override
+  String get upRetry => 'Δοκίμασε ξανά';
+
+  @override
+  String upRepairFailed(String error) {
+    return 'Η διόρθωση δεν έγινε: $error';
+  }
+
+  @override
+  String get upGitRunning => 'Ένα πρόγραμμα git τρέχει αυτή τη στιγμή. Περίμενε να τελειώσει ή κλείσε το.';
+
+  @override
+  String get upLocalChanges => 'Κάποια αρχεία του Flutter έχουν αλλάξει';
+
+  @override
+  String get upLocalChangesMsg =>
+      'Το Flutter σταμάτησε για να μη χαθούν αυτές οι αλλαγές. Αφορά τον φάκελο του Flutter, όχι τα project σου.\n\nΔες πρώτα τι έχει αλλάξει, και μετά αποφασίζεις αν θα συνεχίσεις.';
+
+  @override
+  String get upUnknownVersion => 'Το Flutter δεν αναγνωρίζει την έκδοσή του';
+
+  @override
+  String get upUnknownVersionMsg =>
+      'Ο φάκελος του Flutter δεν είναι σε κάποια επίσημη έκδοση, γι\' αυτό σταμάτησε. Δες πρώτα αν υπάρχουν αλλαγές που θέλεις να κρατήσεις.';
+
+  @override
+  String get upStatusFailed => 'Δεν μπόρεσε να ελέγξει τα αρχεία του Flutter';
+
+  @override
+  String get upStatusFailedMsg => 'Το git δεν απάντησε σωστά. Δες τι λέει ο έλεγχος αρχείων.';
+
+  @override
+  String get upLocked => 'Ο φάκελος του Flutter είναι κλειδωμένος';
+
+  @override
+  String get upLockedMsg =>
+      'Έμεινε ένα κλείδωμα του git, συνήθως από ενημέρωση που διακόπηκε. Αν δεν τρέχει άλλο git, μπορώ να το αφαιρέσω.';
+
+  @override
+  String get upLongPaths => 'Κάποια ονόματα αρχείων είναι πολύ μεγάλα';
+
+  @override
+  String get upLongPathsMsg =>
+      'Τα Windows περιορίζουν το μήκος της διαδρομής. Μπορώ να το επιτρέψω στο git, μόνο για τον φάκελο του Flutter.';
+
+  @override
+  String get upNotTrusted => 'Το git δεν εμπιστεύεται τον φάκελο του Flutter';
+
+  @override
+  String get upNotTrustedMsg =>
+      'Ο φάκελος ανήκει σε άλλον χρήστη των Windows. Αν τον εγκατέστησες εσύ, μπορώ να τον προσθέσω στους έμπιστους φακέλους του git.';
+
+  @override
+  String get upNoChannel => 'Το Flutter δεν είναι σε κανάλι ενημερώσεων';
+
+  @override
+  String get upNoChannelMsg =>
+      'Χωρίς κανάλι δεν ξέρει ποια έκδοση να πάρει. Μπορώ να το γυρίσω στο stable, το κανονικό κανάλι.';
+
+  @override
+  String get upNoGit => 'Δεν βρέθηκε το git';
+
+  @override
+  String get upNoGitMsg =>
+      'Το Flutter ενημερώνεται μέσω git. Εγκατάστησέ το από το git-scm.com, κλείσε και άνοιξε ξανά το Build Studio.';
+
+  @override
+  String get upNotOfficial => 'Αυτό το Flutter δεν ήρθε από την επίσημη πηγή';
+
+  @override
+  String get upNotOfficialMsg =>
+      'Δεν μπορεί να ενημερωθεί από εδώ, ούτε με force. Χρειάζεται νέα εγκατάσταση από το flutter.dev.';
+
+  @override
+  String get upNetwork => 'Δεν υπάρχει σύνδεση με τον διακομιστή';
+
+  @override
+  String get upNetworkMsg => 'Έλεγξε το internet, το VPN ή το antivirus και δοκίμασε ξανά.';
+
+  @override
+  String get upInUse => 'Ένα αρχείο του Flutter χρησιμοποιείται';
+
+  @override
+  String get upInUseMsg =>
+      'Κλείσε το Android Studio, το VS Code και όποια εφαρμογή Flutter τρέχει, και δοκίμασε ξανά.';
+
+  @override
+  String get upDiskFull => 'Γέμισε ο δίσκος';
+
+  @override
+  String get upDiskFullMsg => 'Ελευθέρωσε μερικά GB και δοκίμασε ξανά.';
+
+  @override
+  String get upStopped => 'Τη σταμάτησες εσύ';
+
+  @override
+  String get upStoppedMsg => 'Αν είχε αρχίσει να κατεβάζει, τρέξε την ξανά για να ολοκληρωθεί.';
+
+  @override
+  String get upUnknown => 'Άγνωστο σφάλμα';
+
+  @override
+  String get upUnknownMsg =>
+      'Διάβασε παρακάτω τι έγραψε το flutter. Μπορείς επίσης να ελέγξεις αν έχουν αλλάξει αρχεία του.';
+
+  @override
+  String get upReview => 'Τι έχει αλλάξει στο Flutter';
+
+  @override
+  String upReviewCmd(String path) {
+    return 'Αποτέλεσμα του «git status» στον φάκελο $path';
+  }
+
+  @override
+  String upReviewFailed(String error) {
+    return 'Το git status δεν έτρεξε: $error';
+  }
+
+  @override
+  String get upNothing => 'Κανένα αρχείο δεν έχει αλλάξει.';
+
+  @override
+  String get upModified => 'Αλλαγμένο';
+
+  @override
+  String get upAdded => 'Προστέθηκε';
+
+  @override
+  String get upDeleted => 'Διαγράφηκε';
+
+  @override
+  String get upRenamed => 'Μετονομάστηκε';
+
+  @override
+  String get upConflict => 'Σύγκρουση';
+
+  @override
+  String get upUntracked => 'Δικό σου αρχείο, μένει';
+
+  @override
+  String get upGenerated => 'Το αλλάζει μόνο του το Flutter';
+
+  @override
+  String upCommits(int count) {
+    return 'Commits που υπάρχουν μόνο εδώ: $count';
+  }
+
+  @override
+  String upMore(int count) {
+    return '…και άλλα $count';
+  }
+
+  @override
+  String get upForceTitle => 'Αν συνεχίσεις με force';
+
+  @override
+  String upForceLoses(int count) {
+    return 'Χάνονται οι αλλαγές σε $count αρχεία του Flutter.';
+  }
+
+  @override
+  String get upForceLosesCommits => 'Φεύγουν και τα commits που υπάρχουν μόνο εδώ.';
+
+  @override
+  String get upForceKeeps => 'Τα project σου και τα δικά σου νέα αρχεία δεν πειράζονται.';
+
+  @override
+  String get upForceSafe => 'Είναι ασφαλές: το μόνο που άλλαξε το γράφει το ίδιο το Flutter.';
+
+  @override
+  String get upForceNothing => 'Δεν χάνεται τίποτα.';
+
+  @override
+  String get upKeepBackup => 'Κράτα πρώτα αντίγραφο των αλλαγών';
+
+  @override
+  String get upForce => 'Ενημέρωση με force';
+
+  @override
+  String get upForceUseless => 'Το force δεν λύνει αυτό το πρόβλημα, γι\' αυτό δεν προσφέρεται.';
+
+  @override
+  String upBackupFailed(String error) {
+    return 'Δεν κρατήθηκε αντίγραφο, γι\' αυτό δεν άλλαξα τίποτα: $error';
+  }
+
+  @override
+  String upBackupAt(String path) {
+    return 'Αντίγραφο των αλλαγών: $path';
+  }
+
+  @override
+  String get upBack => 'Πίσω';
+
+  @override
+  String get upClose => 'Κλείσιμο';
 }

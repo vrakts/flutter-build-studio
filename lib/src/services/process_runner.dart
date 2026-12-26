@@ -23,12 +23,13 @@ class ProcessRunner {
     required String cwd,
     required void Function(String line, bool isStderr) onLine,
     String root = '',
+    Map<String, String> environment = const {},
     String Function(String reason)? startError,
   }) async {
     _killed = false;
     final Process proc;
     try {
-      proc = await startFlutter(exe, args, cwd: cwd, root: root);
+      proc = await startFlutter(exe, args, cwd: cwd, root: root, environment: environment);
     } on ProcessException catch (e) {
       onLine(startError?.call(e.message) ?? 'Cannot start: ${e.message}', true);
       return -1;

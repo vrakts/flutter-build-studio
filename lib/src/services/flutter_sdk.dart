@@ -102,8 +102,14 @@ bool needsDirectLaunch(List<String> args) => args.any(_cmdSpecial.hasMatch);
 /// Those go straight to the program that flutter.bat itself starts:
 /// `dart flutter_tools.snapshot`. [root] is the SDK folder, for when [exe]
 /// is only a shortcut to it.
-Future<Process> startFlutter(String exe, List<String> args, {String? cwd, String root = ''}) async {
-  const env = {'NO_COLOR': '1'};
+Future<Process> startFlutter(
+  String exe,
+  List<String> args, {
+  String? cwd,
+  String root = '',
+  Map<String, String> environment = const {},
+}) async {
+  final env = {'NO_COLOR': '1', ...environment};
   if (Platform.isWindows && needsDirectLaunch(args)) {
     for (final sdk in [p.dirname(p.dirname(exe)), if (root.isNotEmpty) p.normalize(root)]) {
       final dart = p.join(sdk, 'bin', 'cache', 'dart-sdk', 'bin', 'dart.exe');

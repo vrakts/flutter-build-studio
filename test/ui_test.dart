@@ -97,7 +97,7 @@ void addApk(AppController c, {String owner = 'Android Debug'}) {
 /// computer is.
 Future<void> waitFor(WidgetTester tester, bool Function() done) async {
   final clock = Stopwatch()..start();
-  while (!done() && clock.elapsed < const Duration(seconds: 30)) {
+  while (!done() && clock.elapsed < const Duration(seconds: 90)) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
     await tester.pump(const Duration(milliseconds: 50));
   }
@@ -223,6 +223,90 @@ void main() {
       });
     }
   }
+
+  group('Flutter upgrade', () {
+    /// An SDK in git with a changed file, and a flutter.bat that refuses to
+    /// upgrade it without --force.
+    Future<(AppController, String)> start(
+      WidgetTester tester, {
+      required Size size,
+      required String lang,
+    }) async {
+      final c = await open(tester, size: size, lang: lang);
+      late String root;
+      await tester.runAsync(() async {
+        root = p.join(tempDir().path, 'sdk');
+        final bat = File(p.join(root, 'bin', 'flutter.bat'))..createSync(recursive: true);
+        bat.writeAsStringSync(
+          [
+            '@echo off',
+            'if "%2"=="--version" goto version',
+            'if "%3"=="--force" goto force',
+            'echo Your flutter checkout has local changes that would be erased by upgrading.',
+            'exit /b 1',
+            ':force',
+            'git -C "%~dp0.." reset -q --hard',
+            'echo 3.50.4> "%~dp0version.txt"',
+            'exit /b 0',
+            ':version',
+            'set V=3.50.3',
+            'if exist "%~dp0version.txt" set V=3.50.4',
+            'echo {"frameworkVersion":"%V%","channel":"stable","dartSdkVersion":"3"}',
+          ].join('\r\n'),
+        );
+        final file = File(p.join(root, 'pubspec.lock'))..writeAsStringSync('old\n');
+        for (final args in [
+          ['init', '-q'],
+          ['add', '.'],
+          ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'x'],
+        ]) {
+          expect(Process.runSync('git', args, workingDirectory: root).exitCode, 0);
+        }
+        file.writeAsStringSync('changed\n');
+        c.settings.checkUpdates = false;
+        await c.setFlutterPath(bat.path);
+      });
+      expect(c.sdk!.version, '3.50.3');
+      c.page.value = 1;
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('flutter upgrade'));
+      await tester.pumpAndSettle();
+      return (c, root);
+    }
+
+    for (final (size, lang, words) in [
+      (
+        const Size(860, 600),
+        'en',
+        ['Start', 'See what changed', 'pubspec.lock', 'Update with force', 'Flutter was updated'],
+      ),
+      (
+        const Size(1400, 900),
+        'el',
+        ['Ξεκίνα', 'Δες τι έχει αλλάξει', 'pubspec.lock', 'Ενημέρωση με force', 'Το Flutter ενημερώθηκε'],
+      ),
+    ]) {
+      testWidgets('fails, shows the changes, forces ($lang)', (tester) async {
+        final (c, root) = await start(tester, size: size, lang: lang);
+        final [begin, see, file, force, done] = words;
+        await tester.tap(find.text(begin));
+        await waitFor(tester, () => shown(see));
+        expect(find.text(force), findsNothing);
+        await tester.tap(find.text(see));
+        await waitFor(tester, () => shown(file));
+        await tester.tap(find.text(file));
+        await waitFor(tester, () => find.textContaining('+changed').evaluate().isNotEmpty);
+        await tester.tap(find.text(force));
+        await waitFor(tester, () => shown(done));
+        expect(find.textContaining('3.50.4'), findsWidgets);
+        expect(c.sdk!.version, '3.50.4');
+        expect(File(p.join(root, 'pubspec.lock')).readAsStringSync().trim(), 'old');
+        await tester.tap(find.widgetWithText(FilledButton, lang == 'el' ? 'Εντάξει' : 'OK'));
+        await finish(tester);
+        expect(find.text(done), findsNothing);
+      });
+    }
+  });
 
   group('install', () {
     Future<void> start(

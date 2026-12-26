@@ -1331,24 +1331,6 @@ abstract class AppLocalizations {
   /// **'Φάκελος SDK'**
   String get sdkFolder;
 
-  /// No description provided for @upgradeTitle.
-  ///
-  /// In el, this message translates to:
-  /// **'Αναβάθμιση Flutter'**
-  String get upgradeTitle;
-
-  /// No description provided for @upgradeMsg.
-  ///
-  /// In el, this message translates to:
-  /// **'Θα τρέξει «flutter upgrade». Μπορεί να πάρει μερικά λεπτά και χρειάζεται σύνδεση στο internet. Η έξοδος φαίνεται στην κονσόλα.'**
-  String get upgradeMsg;
-
-  /// No description provided for @upgrade.
-  ///
-  /// In el, this message translates to:
-  /// **'Αναβάθμιση'**
-  String get upgrade;
-
   /// No description provided for @doctorIntro.
   ///
   /// In el, this message translates to:
@@ -2362,6 +2344,426 @@ abstract class AppLocalizations {
   /// In el, this message translates to:
   /// **'Χωρίς Play Store'**
   String get presetNoAabSub;
+
+  /// No description provided for @upTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Ενημέρωση του Flutter'**
+  String get upTitle;
+
+  /// No description provided for @upIntro.
+  ///
+  /// In el, this message translates to:
+  /// **'Έχεις την έκδοση {from}. Θα τρέξει «flutter upgrade»: κατεβάζει τη νέα έκδοση και τα εργαλεία της.\n\nΧρειάζεται internet και μερικά λεπτά. Τα project σου δεν αλλάζουν.'**
+  String upIntro(String from);
+
+  /// No description provided for @upStart.
+  ///
+  /// In el, this message translates to:
+  /// **'Ξεκίνα'**
+  String get upStart;
+
+  /// No description provided for @upRunning.
+  ///
+  /// In el, this message translates to:
+  /// **'Τρέχει: {command}'**
+  String upRunning(String command);
+
+  /// No description provided for @upRunningSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Μη κλείσεις τον υπολογιστή. Μπορεί να φαίνεται σταματημένο όσο κατεβάζει.'**
+  String get upRunningSub;
+
+  /// No description provided for @upDone.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter ενημερώθηκε'**
+  String get upDone;
+
+  /// No description provided for @upDoneSub.
+  ///
+  /// In el, this message translates to:
+  /// **'Από {from} σε {to}.'**
+  String upDoneSub(String from, String to);
+
+  /// No description provided for @upSame.
+  ///
+  /// In el, this message translates to:
+  /// **'Έχεις ήδη τη νεότερη έκδοση, {version}.'**
+  String upSame(String version);
+
+  /// No description provided for @upFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Η ενημέρωση δεν έγινε'**
+  String get upFailed;
+
+  /// No description provided for @upStill.
+  ///
+  /// In el, this message translates to:
+  /// **'Έχεις ακόμα την έκδοση {version} και συνεχίζει να δουλεύει.'**
+  String upStill(String version);
+
+  /// No description provided for @upOutput.
+  ///
+  /// In el, this message translates to:
+  /// **'Τι έγραψε το flutter'**
+  String get upOutput;
+
+  /// No description provided for @upSeeChanges.
+  ///
+  /// In el, this message translates to:
+  /// **'Δες τι έχει αλλάξει'**
+  String get upSeeChanges;
+
+  /// No description provided for @upRepair.
+  ///
+  /// In el, this message translates to:
+  /// **'Διόρθωσέ το και ξαναδοκίμασε'**
+  String get upRepair;
+
+  /// No description provided for @upRetry.
+  ///
+  /// In el, this message translates to:
+  /// **'Δοκίμασε ξανά'**
+  String get upRetry;
+
+  /// No description provided for @upRepairFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Η διόρθωση δεν έγινε: {error}'**
+  String upRepairFailed(String error);
+
+  /// No description provided for @upGitRunning.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα πρόγραμμα git τρέχει αυτή τη στιγμή. Περίμενε να τελειώσει ή κλείσε το.'**
+  String get upGitRunning;
+
+  /// No description provided for @upLocalChanges.
+  ///
+  /// In el, this message translates to:
+  /// **'Κάποια αρχεία του Flutter έχουν αλλάξει'**
+  String get upLocalChanges;
+
+  /// No description provided for @upLocalChangesMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter σταμάτησε για να μη χαθούν αυτές οι αλλαγές. Αφορά τον φάκελο του Flutter, όχι τα project σου.\n\nΔες πρώτα τι έχει αλλάξει, και μετά αποφασίζεις αν θα συνεχίσεις.'**
+  String get upLocalChangesMsg;
+
+  /// No description provided for @upUnknownVersion.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter δεν αναγνωρίζει την έκδοσή του'**
+  String get upUnknownVersion;
+
+  /// No description provided for @upUnknownVersionMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Ο φάκελος του Flutter δεν είναι σε κάποια επίσημη έκδοση, γι\' αυτό σταμάτησε. Δες πρώτα αν υπάρχουν αλλαγές που θέλεις να κρατήσεις.'**
+  String get upUnknownVersionMsg;
+
+  /// No description provided for @upStatusFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν μπόρεσε να ελέγξει τα αρχεία του Flutter'**
+  String get upStatusFailed;
+
+  /// No description provided for @upStatusFailedMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Το git δεν απάντησε σωστά. Δες τι λέει ο έλεγχος αρχείων.'**
+  String get upStatusFailedMsg;
+
+  /// No description provided for @upLocked.
+  ///
+  /// In el, this message translates to:
+  /// **'Ο φάκελος του Flutter είναι κλειδωμένος'**
+  String get upLocked;
+
+  /// No description provided for @upLockedMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Έμεινε ένα κλείδωμα του git, συνήθως από ενημέρωση που διακόπηκε. Αν δεν τρέχει άλλο git, μπορώ να το αφαιρέσω.'**
+  String get upLockedMsg;
+
+  /// No description provided for @upLongPaths.
+  ///
+  /// In el, this message translates to:
+  /// **'Κάποια ονόματα αρχείων είναι πολύ μεγάλα'**
+  String get upLongPaths;
+
+  /// No description provided for @upLongPathsMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Τα Windows περιορίζουν το μήκος της διαδρομής. Μπορώ να το επιτρέψω στο git, μόνο για τον φάκελο του Flutter.'**
+  String get upLongPathsMsg;
+
+  /// No description provided for @upNotTrusted.
+  ///
+  /// In el, this message translates to:
+  /// **'Το git δεν εμπιστεύεται τον φάκελο του Flutter'**
+  String get upNotTrusted;
+
+  /// No description provided for @upNotTrustedMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Ο φάκελος ανήκει σε άλλον χρήστη των Windows. Αν τον εγκατέστησες εσύ, μπορώ να τον προσθέσω στους έμπιστους φακέλους του git.'**
+  String get upNotTrustedMsg;
+
+  /// No description provided for @upNoChannel.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter δεν είναι σε κανάλι ενημερώσεων'**
+  String get upNoChannel;
+
+  /// No description provided for @upNoChannelMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Χωρίς κανάλι δεν ξέρει ποια έκδοση να πάρει. Μπορώ να το γυρίσω στο stable, το κανονικό κανάλι.'**
+  String get upNoChannelMsg;
+
+  /// No description provided for @upNoGit.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν βρέθηκε το git'**
+  String get upNoGit;
+
+  /// No description provided for @upNoGitMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Το Flutter ενημερώνεται μέσω git. Εγκατάστησέ το από το git-scm.com, κλείσε και άνοιξε ξανά το Build Studio.'**
+  String get upNoGitMsg;
+
+  /// No description provided for @upNotOfficial.
+  ///
+  /// In el, this message translates to:
+  /// **'Αυτό το Flutter δεν ήρθε από την επίσημη πηγή'**
+  String get upNotOfficial;
+
+  /// No description provided for @upNotOfficialMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν μπορεί να ενημερωθεί από εδώ, ούτε με force. Χρειάζεται νέα εγκατάσταση από το flutter.dev.'**
+  String get upNotOfficialMsg;
+
+  /// No description provided for @upNetwork.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν υπάρχει σύνδεση με τον διακομιστή'**
+  String get upNetwork;
+
+  /// No description provided for @upNetworkMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Έλεγξε το internet, το VPN ή το antivirus και δοκίμασε ξανά.'**
+  String get upNetworkMsg;
+
+  /// No description provided for @upInUse.
+  ///
+  /// In el, this message translates to:
+  /// **'Ένα αρχείο του Flutter χρησιμοποιείται'**
+  String get upInUse;
+
+  /// No description provided for @upInUseMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Κλείσε το Android Studio, το VS Code και όποια εφαρμογή Flutter τρέχει, και δοκίμασε ξανά.'**
+  String get upInUseMsg;
+
+  /// No description provided for @upDiskFull.
+  ///
+  /// In el, this message translates to:
+  /// **'Γέμισε ο δίσκος'**
+  String get upDiskFull;
+
+  /// No description provided for @upDiskFullMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Ελευθέρωσε μερικά GB και δοκίμασε ξανά.'**
+  String get upDiskFullMsg;
+
+  /// No description provided for @upStopped.
+  ///
+  /// In el, this message translates to:
+  /// **'Τη σταμάτησες εσύ'**
+  String get upStopped;
+
+  /// No description provided for @upStoppedMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Αν είχε αρχίσει να κατεβάζει, τρέξε την ξανά για να ολοκληρωθεί.'**
+  String get upStoppedMsg;
+
+  /// No description provided for @upUnknown.
+  ///
+  /// In el, this message translates to:
+  /// **'Άγνωστο σφάλμα'**
+  String get upUnknown;
+
+  /// No description provided for @upUnknownMsg.
+  ///
+  /// In el, this message translates to:
+  /// **'Διάβασε παρακάτω τι έγραψε το flutter. Μπορείς επίσης να ελέγξεις αν έχουν αλλάξει αρχεία του.'**
+  String get upUnknownMsg;
+
+  /// No description provided for @upReview.
+  ///
+  /// In el, this message translates to:
+  /// **'Τι έχει αλλάξει στο Flutter'**
+  String get upReview;
+
+  /// No description provided for @upReviewCmd.
+  ///
+  /// In el, this message translates to:
+  /// **'Αποτέλεσμα του «git status» στον φάκελο {path}'**
+  String upReviewCmd(String path);
+
+  /// No description provided for @upReviewFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Το git status δεν έτρεξε: {error}'**
+  String upReviewFailed(String error);
+
+  /// No description provided for @upNothing.
+  ///
+  /// In el, this message translates to:
+  /// **'Κανένα αρχείο δεν έχει αλλάξει.'**
+  String get upNothing;
+
+  /// No description provided for @upModified.
+  ///
+  /// In el, this message translates to:
+  /// **'Αλλαγμένο'**
+  String get upModified;
+
+  /// No description provided for @upAdded.
+  ///
+  /// In el, this message translates to:
+  /// **'Προστέθηκε'**
+  String get upAdded;
+
+  /// No description provided for @upDeleted.
+  ///
+  /// In el, this message translates to:
+  /// **'Διαγράφηκε'**
+  String get upDeleted;
+
+  /// No description provided for @upRenamed.
+  ///
+  /// In el, this message translates to:
+  /// **'Μετονομάστηκε'**
+  String get upRenamed;
+
+  /// No description provided for @upConflict.
+  ///
+  /// In el, this message translates to:
+  /// **'Σύγκρουση'**
+  String get upConflict;
+
+  /// No description provided for @upUntracked.
+  ///
+  /// In el, this message translates to:
+  /// **'Δικό σου αρχείο, μένει'**
+  String get upUntracked;
+
+  /// No description provided for @upGenerated.
+  ///
+  /// In el, this message translates to:
+  /// **'Το αλλάζει μόνο του το Flutter'**
+  String get upGenerated;
+
+  /// No description provided for @upCommits.
+  ///
+  /// In el, this message translates to:
+  /// **'Commits που υπάρχουν μόνο εδώ: {count}'**
+  String upCommits(int count);
+
+  /// No description provided for @upMore.
+  ///
+  /// In el, this message translates to:
+  /// **'…και άλλα {count}'**
+  String upMore(int count);
+
+  /// No description provided for @upForceTitle.
+  ///
+  /// In el, this message translates to:
+  /// **'Αν συνεχίσεις με force'**
+  String get upForceTitle;
+
+  /// No description provided for @upForceLoses.
+  ///
+  /// In el, this message translates to:
+  /// **'Χάνονται οι αλλαγές σε {count} αρχεία του Flutter.'**
+  String upForceLoses(int count);
+
+  /// No description provided for @upForceLosesCommits.
+  ///
+  /// In el, this message translates to:
+  /// **'Φεύγουν και τα commits που υπάρχουν μόνο εδώ.'**
+  String get upForceLosesCommits;
+
+  /// No description provided for @upForceKeeps.
+  ///
+  /// In el, this message translates to:
+  /// **'Τα project σου και τα δικά σου νέα αρχεία δεν πειράζονται.'**
+  String get upForceKeeps;
+
+  /// No description provided for @upForceSafe.
+  ///
+  /// In el, this message translates to:
+  /// **'Είναι ασφαλές: το μόνο που άλλαξε το γράφει το ίδιο το Flutter.'**
+  String get upForceSafe;
+
+  /// No description provided for @upForceNothing.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν χάνεται τίποτα.'**
+  String get upForceNothing;
+
+  /// No description provided for @upKeepBackup.
+  ///
+  /// In el, this message translates to:
+  /// **'Κράτα πρώτα αντίγραφο των αλλαγών'**
+  String get upKeepBackup;
+
+  /// No description provided for @upForce.
+  ///
+  /// In el, this message translates to:
+  /// **'Ενημέρωση με force'**
+  String get upForce;
+
+  /// No description provided for @upForceUseless.
+  ///
+  /// In el, this message translates to:
+  /// **'Το force δεν λύνει αυτό το πρόβλημα, γι\' αυτό δεν προσφέρεται.'**
+  String get upForceUseless;
+
+  /// No description provided for @upBackupFailed.
+  ///
+  /// In el, this message translates to:
+  /// **'Δεν κρατήθηκε αντίγραφο, γι\' αυτό δεν άλλαξα τίποτα: {error}'**
+  String upBackupFailed(String error);
+
+  /// No description provided for @upBackupAt.
+  ///
+  /// In el, this message translates to:
+  /// **'Αντίγραφο των αλλαγών: {path}'**
+  String upBackupAt(String path);
+
+  /// No description provided for @upBack.
+  ///
+  /// In el, this message translates to:
+  /// **'Πίσω'**
+  String get upBack;
+
+  /// No description provided for @upClose.
+  ///
+  /// In el, this message translates to:
+  /// **'Κλείσιμο'**
+  String get upClose;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -8,6 +8,7 @@ import '../widgets/common.dart';
 import '../widgets/tools_card.dart';
 import '../l10n_ext.dart';
 import '../widgets/spinner.dart';
+import '../upgrade_flow.dart';
 
 /// Flutter SDK details and a readable `flutter doctor`.
 class DoctorPage extends StatelessWidget {
@@ -42,17 +43,6 @@ class DoctorPage extends StatelessWidget {
 class _SdkCard extends StatelessWidget {
   const _SdkCard({required this.c});
   final AppController c;
-
-  Future<void> _upgrade(BuildContext context) async {
-    final ok = await confirm(
-      context,
-      title: context.l.upgradeTitle,
-      icon: Icons.upgrade,
-      message: context.l.upgradeMsg,
-      ok: context.l.upgrade,
-    );
-    if (ok) await c.upgradeFlutter();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +101,7 @@ class _SdkCard extends StatelessWidget {
                   Expanded(child: Text(c.updateMessage!)),
                   if (c.newFlutter != null)
                     FilledButton.icon(
-                      onPressed: c.isBusy || c.profile == null ? null : () => _upgrade(context),
+                      onPressed: c.isBusy ? null : () => upgradeFlow(context, c),
                       icon: const Icon(Icons.upgrade, size: 18),
                       label: Text(context.l.updateNow),
                     ),
@@ -155,7 +145,7 @@ class _SdkCard extends StatelessWidget {
                   label: Text(context.l.sdkFolder),
                 ),
               OutlinedButton.icon(
-                onPressed: c.isBusy || c.profile == null || sdk?.ok != true ? null : () => _upgrade(context),
+                onPressed: c.isBusy || sdk?.ok != true ? null : () => upgradeFlow(context, c),
                 icon: const Icon(Icons.upgrade, size: 18),
                 label: const Text('flutter upgrade'),
               ),

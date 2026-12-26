@@ -25,9 +25,11 @@ import '../services/flutter_releases.dart';
 import '../services/flutter_sdk.dart';
 import '../services/notifier.dart';
 import '../services/process_runner.dart';
+import '../services/sdk_repo.dart';
 import '../services/settings_store.dart';
 import '../services/toolchain.dart';
 import 'cpu_monitor.dart';
+import 'flutter_upgrade.dart';
 import 'log_store.dart';
 
 enum StepKind { prep, build, tool }
@@ -134,6 +136,9 @@ class AppController extends ChangeNotifier {
   DoctorReport? doctor;
   String doctorRaw = '';
   bool doctorRunning = false;
+
+  /// flutter upgrade is running.
+  bool upgrading = false;
   DateTime? doctorTime;
 
   /// Navigation index of the shell; the controller can switch pages.
@@ -142,7 +147,7 @@ class AppController extends ChangeNotifier {
   bool get isRunning => runState == RunState.running;
 
   /// Work that must not be disturbed: no other project, no new run.
-  bool get isLocked => _active || exporting || doctorRunning;
+  bool get isLocked => _active || exporting || doctorRunning || upgrading;
   bool get isBusy => isLocked || sdkProbing;
   ProjectProfile? get profile => settings.selected;
 
@@ -257,11 +262,42 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> upgradeFlutter() async {
-    page.value = 0;
-    await runTool('flutter upgrade', [...globalFlags, 'upgrade']);
-    await refreshSdk();
-    if (newFlutter != null) await checkFlutterUpdate(quiet: true);
+  /// The step-by-step upgrade of the installed Flutter.
+  FlutterUpgrade flutterUpgrade() {
+    // Kept from the start: a half-done upgrade may not answer --version.
+    final exe = flutterExe;
+    final root = sdk?.root.isNotEmpty == true ? sdk!.root : p.dirname(p.dirname(exe));
+    return FlutterUpgrade(
+      repo: SdkRepo(p.normalize(root)),
+      version: () => sdk?.version ?? '',
+      backupFolder: () async => p.join(p.dirname(await store.path), 'flutter-backups'),
+      run: (args, onLine) async {
+        if (isBusy) return -1;
+        upgrading = true;
+        notifyListeners();
+        log.beginRun();
+        log.add('▶ flutter ${args.join(' ')}', level: LogLevel.command);
+        final code = await _runner.run(
+          exe,
+          [...globalFlags, ...args],
+          // Not in the project: flutter also upgrades the packages of the
+          // project it is started in.
+          cwd: Directory.systemTemp.path,
+          root: root,
+          environment: const {'LC_ALL': 'C'},
+          startError: l.errCannotStart,
+          onLine: (line, isError) {
+            log.add(line, level: isError ? LogLevel.warning : LogLevel.normal);
+            onLine(line);
+          },
+        );
+        await refreshSdk();
+        upgrading = false;
+        notifyListeners();
+        if (code == 0) unawaited(checkFlutterUpdate(quiet: true));
+        return code;
+      },
+    );
   }
 
   Future<void> refreshTools() async {
@@ -710,7 +746,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> cancel() async {
-    if (!isRunning && !doctorRunning) return;
+    if (!isRunning && !doctorRunning && !upgrading) return;
     _cancelRequested = true;
     log.add(l.logStopping, level: LogLevel.warning);
     notifyListeners();
