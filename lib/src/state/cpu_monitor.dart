@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart' show ChangeNotifier;
 
+import '../services/build_servers.dart';
 import '../services/process_runner.dart';
 import '../services/win_job.dart';
 
@@ -12,6 +13,11 @@ import '../services/win_job.dart';
 class CpuMonitor extends ChangeNotifier {
   CpuMonitor(this._runner);
   final ProcessRunner _runner;
+  late final BuildServers? _servers = switch (_runner.job) {
+    final job? => BuildServers(job),
+    null => null,
+  };
+  int _limit = 100;
 
   double app = 0;
   double builds = 0;
@@ -19,6 +25,16 @@ class CpuMonitor extends ChangeNotifier {
 
   /// Limiting needs a Windows job object.
   bool get canLimit => _runner.job != null;
+
+  /// CPU limit of the builds; takes effect at once.
+  void setLimit(int percent) {
+    _limit = percent;
+    _runner.job?.setCpuLimit(percent);
+    if (_runner.isRunning) _servers?.setLimit(percent);
+  }
+
+  /// Leaves programs that are not ours without a limit.
+  void release() => _servers?.release();
 
   Timer? _timer;
   final _clock = Stopwatch()..start();
@@ -34,8 +50,13 @@ class CpuMonitor extends ChangeNotifier {
       final job = _runner.job;
       if (job != null) {
         // A child that started before its parent was in the job.
-        if (_runner.pid case final pid?) job.addTree(pid);
-        _update(WinJob.ownCpu(), job.usage().cpu);
+        if (_runner.pid case final pid?) {
+          job.addTree(pid);
+          _servers!.update(_limit);
+        } else {
+          release();
+        }
+        _update(WinJob.ownCpu(), job.usage().cpu + _servers!.cpu);
       } else {
         await _sampleUnix();
       }
@@ -82,6 +103,7 @@ class CpuMonitor extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    release();
     super.dispose();
   }
 }

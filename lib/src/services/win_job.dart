@@ -25,6 +25,22 @@ typedef _WalkD = int Function(int, Pointer<Uint8>);
 typedef _TimesN = Int32 Function(IntPtr, Pointer<Uint64>, Pointer<Uint64>, Pointer<Uint64>, Pointer<Uint64>);
 typedef _TimesD = int Function(int, Pointer<Uint64>, Pointer<Uint64>, Pointer<Uint64>, Pointer<Uint64>);
 
+typedef _NtInfoN = Int32 Function(IntPtr, Int32, Pointer<Void>, Uint32, Pointer<Uint32>);
+typedef _NtInfoD = int Function(int, int, Pointer<Void>, int, Pointer<Uint32>);
+
+/// Build servers that stay in memory between builds. When one is already
+/// running (from Android Studio, a terminal), flutter hands it the work, so
+/// the work happens outside the process tree of our build.
+bool isBuildServer(String name, String Function() commandLine) => switch (name.toLowerCase()) {
+  'java.exe' || 'javaw.exe' => commandLine().contains(
+    RegExp(
+      r'org\.gradle\.launcher\.daemon\.bootstrap\.GradleDaemon|org\.jetbrains\.kotlin\.daemon\.KotlinCompileDaemon',
+    ),
+  ),
+  'msbuild.exe' => commandLine().toLowerCase().contains('/nodemode:'),
+  _ => false,
+};
+
 /// All processes below [root] in a pid -> parent pid table.
 Set<int> descendantsOf(int root, Map<int, int> parents) {
   final found = <int>{};
@@ -58,18 +74,34 @@ class WinJob {
   static final _next = _k.lookupFunction<_WalkN, _WalkD>('Process32NextW');
   static final _times = _k.lookupFunction<_TimesN, _TimesD>('GetProcessTimes');
 
+  static final _ntInfo = DynamicLibrary.open(
+    'ntdll.dll',
+  ).lookupFunction<_NtInfoN, _NtInfoD>('NtQueryInformationProcess');
+
   final int _job;
 
-  static WinJob? create() {
+  /// With [killOnClose] the processes end together with this app.
+  static WinJob? create({bool killOnClose = true}) {
     if (!Platform.isWindows) return null;
     final h = _create(nullptr, nullptr);
     if (h == 0) return null;
+    if (!killOnClose) return WinJob._(h);
     // JOBOBJECT_EXTENDED_LIMIT_INFORMATION with KILL_ON_JOB_CLOSE.
     final info = calloc<Uint8>(144);
     (info + 16).cast<Uint32>().value = 0x2000;
     _set(h, 9, info.cast(), 144);
     calloc.free(info);
     return WinJob._(h);
+  }
+
+  bool contains(int pid) {
+    final h = _open(0x1000, 0, pid);
+    if (h == 0) return false;
+    final inside = calloc<Int32>();
+    final ok = _inJob(h, _job, inside) != 0 && inside.value != 0;
+    calloc.free(inside);
+    _close(h);
+    return ok;
   }
 
   /// Puts a process in the job; its future children follow by themselves.
@@ -89,19 +121,36 @@ class WinJob {
   /// Adds [pid] and any child it managed to start before it was added.
   void addTree(int pid) {
     add(pid);
-    descendantsOf(pid, processParents()).forEach(add);
+    treeOf(pid, processParents()).forEach(add);
   }
 
-  static Map<int, int> processParents() {
+  /// The processes below [root]. Windows reuses process ids, so a "child"
+  /// older than its parent belongs to somebody else.
+  static Set<int> treeOf(int root, Map<int, int> parents) {
+    final started = <int, int>{};
+    int start(int pid) => started[pid] ??= _timesOf(pid)?.start ?? 0;
+    final below = descendantsOf(root, parents);
+    return descendantsOf(root, {
+      for (final pid in below)
+        if (start(pid) >= start(parents[pid]!)) pid: parents[pid]!,
+    });
+  }
+
+  static Map<int, int> processParents() => processes().map((pid, p) => MapEntry(pid, p.parent));
+
+  static Map<int, ({int parent, String name})> processes() {
     final snap = _snapshot(0x2, 0);
     if (snap == -1) return const {};
     // PROCESSENTRY32W, 64-bit layout.
     final e = calloc<Uint8>(568);
     e.cast<Uint32>().value = 568;
-    final out = <int, int>{};
+    final out = <int, ({int parent, String name})>{};
     var ok = _first(snap, e);
     while (ok != 0) {
-      out[(e + 8).cast<Uint32>().value] = (e + 32).cast<Uint32>().value;
+      out[(e + 8).cast<Uint32>().value] = (
+        parent: (e + 32).cast<Uint32>().value,
+        name: (e + 44).cast<Utf16>().toDartString(),
+      );
       ok = _next(snap, e);
     }
     calloc.free(e);
@@ -135,11 +184,40 @@ class WinJob {
   void terminate() => _terminate(_job, 1);
 
   /// CPU time of this app's own process.
-  static Duration ownCpu() {
+  static Duration ownCpu() => _readTimes(-1)!.cpu; // -1: the current process
+
+  /// CPU time of a process, or null when it has ended or is not ours to see.
+  static Duration? cpuOf(int pid) => _timesOf(pid)?.cpu;
+
+  static ({Duration cpu, int start})? _timesOf(int pid) {
+    final h = _open(0x1000, 0, pid);
+    if (h == 0) return null;
+    final t = _readTimes(h);
+    _close(h);
+    return t;
+  }
+
+  static ({Duration cpu, int start})? _readTimes(int handle) {
     final t = calloc<Uint64>(4);
-    _times(-1, t, t + 1, t + 2, t + 3); // -1: the current process
-    final ticks = t[2] + t[3];
+    final ok = _times(handle, t, t + 1, t + 2, t + 3) != 0;
+    final out = (cpu: Duration(microseconds: (t[2] + t[3]) ~/ 10), start: t[0]);
     calloc.free(t);
-    return Duration(microseconds: ticks ~/ 10);
+    return ok ? out : null;
+  }
+
+  static String commandLineOf(int pid) {
+    final h = _open(0x1000, 0, pid);
+    if (h == 0) return '';
+    const size = 70000; // the longest command line, and its UNICODE_STRING
+    final b = calloc<Uint8>(size);
+    try {
+      if (_ntInfo(h, 60, b.cast(), size, nullptr) != 0) return '';
+      final length = b.cast<Uint16>().value ~/ 2;
+      final text = Pointer<Utf16>.fromAddress((b + 8).cast<Uint64>().value);
+      return length == 0 ? '' : text.toDartString(length: length);
+    } finally {
+      calloc.free(b);
+      _close(h);
+    }
   }
 }

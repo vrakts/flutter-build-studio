@@ -172,7 +172,7 @@ class AppController extends ChangeNotifier {
   Future<void> init() async {
     settings = await store.load();
     ready = true;
-    if (settings.cpuLimit < 100) _runner.job?.setCpuLimit(settings.cpuLimit);
+    cpu.setLimit(settings.cpuLimit);
     cpu.start();
     if (store.damagedCopy != null) {
       log.add(l.logSettingsDamaged(store.damagedCopy!), level: LogLevel.warning);
@@ -220,14 +220,14 @@ class AppController extends ChangeNotifier {
   /// Takes effect at once, also on processes that are running.
   void setCpuLimit(int percent) {
     if (percent == settings.cpuLimit) return;
-    _runner.job?.setCpuLimit(percent);
+    cpu.setLimit(percent);
     updateSettings((s) => s.cpuLimit = percent);
   }
 
   /// Applies everything in [s] (import, reset).
   Future<void> replaceSettings(AppSettings s) async {
     settings = s;
-    _runner.job?.setCpuLimit(s.cpuLimit);
+    cpu.setLimit(s.cpuLimit);
     await refreshSdk(detect: s.flutterPath.isEmpty);
     await refreshProject();
   }
@@ -702,6 +702,7 @@ class AppController extends ChangeNotifier {
   /// Stops everything and saves, before the app closes.
   Future<void> shutdown() async {
     if (_runner.isRunning) await cancel();
+    cpu.release();
     for (var i = 0; i < 50 && isLocked; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
