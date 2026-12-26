@@ -1,0 +1,68 @@
+# A pushed tag (v2.4.0) becomes a GitHub release with the Windows program.
+# "Run workflow" is a rehearsal: same checks and build, nothing is published.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.4
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Flutter
+        run: |
+          git config --global core.longpaths true
+          git clone -q --depth 1 --branch $env:FLUTTER_VERSION https://github.com/flutter/flutter.git "$env:RUNNER_TEMP\flutter"
+          if ($LASTEXITCODE) { exit 1 }
+          "$env:RUNNER_TEMP\flutter\bin" >> $env:GITHUB_PATH
+
+      - name: Check
+        run: |
+          flutter pub get --enforce-lockfile
+          if ($LASTEXITCODE) { exit 1 }
+          flutter analyze
+          if ($LASTEXITCODE) { exit 1 }
+          flutter test -j 2
+
+      - name: Build
+        run: flutter build windows --release
+
+      - name: Package
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: ./tool/package_release.ps1 -Tag $env:TAG
+
+      - name: Keep the result of a rehearsal
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: rehearsal
+          path: dist/release/
+          retention-days: 7
+
+      - name: Publish
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $zip = (Get-Item dist/release/*.zip).FullName
+          gh release create $env:TAG $zip --repo $env:GITHUB_REPOSITORY --verify-tag --title "Flutter Build Studio $env:TAG" --notes-file dist/release/notes.md

@@ -67,4 +67,10 @@ flutter test
 1. Άλλαξε την έκδοση στο `pubspec.yaml` **και** στο `lib/src/version.dart`.
 2. Γράψε τις αλλαγές στο `CHANGELOG.md` και ενημέρωσε το `TODO.md`.
 3. `flutter analyze`, `flutter test`, `flutter build windows --release`.
-4. Commit.
+4. Commit. Όταν συμφωνηθεί η έκδοση: `git tag -a vx.y.z -m "Version x.y.z"` και `git push origin main vx.y.z`.
+
+Η ετικέτα ξεκινά το `.github/workflows/release.yml`: ξανά `flutter analyze` και `flutter test`, build για Windows, και
+release στο GitHub με το zip και τις σημειώσεις της έκδοσης από το `CHANGELOG.md`. Αν κάτι αποτύχει ή η ετικέτα δεν
+ταιριάζει με την έκδοση, δεν βγαίνει release.
+
+Πρόβα χωρίς δημοσίευση: Actions → Release → Run workflow. Η έκδοση του Flutter ορίζεται στο `FLUTTER_VERSION`.
