@@ -1,0 +1,705 @@
+{
+  "@@locale": "el",
+  "errNoSdk": "Δεν βρέθηκε το Flutter SDK. Βάλε το flutter στο PATH ή διάλεξε το εκτελέσιμο στο Διαγνωστικό.",
+  "fixPickSdk": "Επιλογή SDK",
+  "errNoProject": "Δεν έχεις επιλέξει project.",
+  "fixAddProject": "Προσθήκη project",
+  "errNoPubspec": "Ο φάκελος δεν είναι Flutter project: λείπει το pubspec.yaml.",
+  "errBadPubspec": "Σφάλμα στο pubspec.yaml: {detail}",
+  "@errBadPubspec": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotFlutter": "Το project είναι Dart αλλά όχι Flutter (λείπει το flutter sdk στα dependencies).",
+  "errNothingSelected": "Δεν επέλεξες ούτε προετοιμασία ούτε πλατφόρμα για build.",
+  "fixRemove": "Αφαίρεση",
+  "errWrongHost": "{target}: δεν μπορεί να γίνει build σε {host}. Υποστηρίζεται μόνο σε {hosts}.",
+  "@errWrongHost": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      },
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "errMissingDir": "{target}: το project δεν έχει φάκελο \"{dir}/\".",
+  "@errMissingDir": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "fixAddPlatform": "Προσθήκη {dir}",
+  "@fixAddPlatform": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "errModeUnsupported": "{target}: δεν υποστηρίζει {mode} build (μόνο {modes}).",
+  "@errModeUnsupported": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      },
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "errBuildNumber": "Ο αριθμός build πρέπει να είναι ακέραιος (τώρα: \"{value}\").",
+  "@errBuildNumber": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "warnBuildName": "Η έκδοση \"{value}\" δεν είναι της μορφής 1.2.3. Κάποιες πλατφόρμες ίσως την απορρίψουν.",
+  "@warnBuildName": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "warnObfuscateDebug": "Το obfuscation δεν εφαρμόζεται σε Debug build· θα αγνοηθεί.",
+  "infoObfuscateWeb": "Το obfuscation δεν υποστηρίζεται στο Web· θα αγνοηθεί.",
+  "errDefine": "Λάθος dart-define \"{value}\": χρειάζεται μορφή ΚΛΕΙΔΙ=τιμή.",
+  "@errDefine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "errDefineFile": "Δεν βρέθηκε το αρχείο dart-define: {path}",
+  "@errDefineFile": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "errEntryFile": "Δεν βρέθηκε το αρχείο εκκίνησης: {path}",
+  "@errEntryFile": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "infoFlavor": "Τα flavors ισχύουν μόνο για Android, iOS και macOS· θα αγνοηθεί.",
+  "infoSplitPerAbi": "Το \"APK ανά αρχιτεκτονική\" ισχύει μόνο για Android APK.",
+  "infoWebOptions": "Οι επιλογές Web (WASM, base href) ισχύουν μόνο για το Web.",
+  "errBaseHref": "Το base href πρέπει να αρχίζει και να τελειώνει με \"/\" (π.χ. /app/).",
+  "infoCleanOnly": "Το flutter clean χωρίς build σβήνει τον φάκελο build.",
+  "durSeconds": "{s} δευτ.",
+  "@durSeconds": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "durMinutes": "{m}:{ss} λεπτά",
+  "@durMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "ss": {
+        "type": "String"
+      }
+    }
+  },
+  "durHours": "{h} ώ. {m} λ.",
+  "@durHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "logSaveFailed": "Αποτυχία αποθήκευσης ρυθμίσεων: {error}",
+  "@logSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errAddProject": "Ο φάκελος δεν περιέχει pubspec.yaml, άρα δεν είναι Flutter project:\n{path}",
+  "@errAddProject": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "errCannotStart": "Αδυναμία εκτέλεσης: {reason}",
+  "@errCannotStart": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "logStepCancelled": "{step}: διακόπηκε",
+  "@logStepCancelled": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "logStepFailed": "{step}: απέτυχε με κωδικό {code} ({time})",
+  "@logStepFailed": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "logRunDone": "Ολοκληρώθηκε σε {time}",
+  "@logRunDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "logRunCancelled": "Διακόπηκε μετά από {time}",
+  "@logRunCancelled": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "logRunFailed": "Τελείωσε με σφάλματα σε {time}",
+  "@logRunFailed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "logStopping": "Διακοπή…",
+  "exportProgress": "Αντιγραφή {name}…",
+  "@exportProgress": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "exportDone": "{count, plural, =1{1 αρχείο αντιγράφηκε στο {path}} other{{count} αρχεία αντιγράφηκαν στο {path}}}",
+  "@exportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Αποτυχία αντιγραφής: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorExitCode": "Το flutter doctor τερμάτισε με κωδικό {code}.",
+  "@doctorExitCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "toolAddPlatform": "Προσθήκη πλατφόρμας {dir}",
+  "@toolAddPlatform": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "subWindows": "Εφαρμογή .exe",
+  "subLinux": "Εκτελέσιμο bundle",
+  "subMacos": "Εφαρμογή .app",
+  "subApk": "Για απευθείας εγκατάσταση",
+  "subAab": "Για το Google Play",
+  "subIos": "Χωρίς υπογραφή",
+  "subIpa": "Για το App Store",
+  "subWeb": "Στατικός ιστότοπος",
+  "prepDoctor": "Διαγνωστικός έλεγχος του SDK",
+  "prepClean": "Διαγραφή παλιών build",
+  "prepPubGet": "Λήψη πακέτων",
+  "prepPubUpgrade": "Αναβάθμιση πακέτων",
+  "prepAnalyze": "Στατικός έλεγχος κώδικα",
+  "prepTest": "Εκτέλεση των tests",
+  "sdkNotFound": "Δεν βρέθηκε το flutter.",
+  "sdkMissingFile": "Το αρχείο δεν υπάρχει: {path}",
+  "@sdkMissingFile": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "sdkBadResponse": "Το flutter δεν απάντησε σωστά ({detail}).",
+  "@sdkBadResponse": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "sdkFailed": "Αποτυχία εκτέλεσης του flutter: {detail}",
+  "@sdkFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Άκυρο",
+  "continueLabel": "Συνέχεια",
+  "ok": "Εντάξει",
+  "tileOnlyOn": "Μόνο σε {hosts}",
+  "@tileOnlyOn": {
+    "placeholders": {
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "tileWrongHostTip": "{target}: δεν γίνεται build σε {host}. Χρειάζεται {hosts}.",
+  "@tileWrongHostTip": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      },
+      "hosts": {
+        "type": "String"
+      }
+    }
+  },
+  "tileMissingDir": "Λείπει {dir}/",
+  "@tileMissingDir": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "tileMissingDirTip": "Το project δεν έχει φάκελο {dir}/. Επίλεξέ το και πάτα «Προσθήκη» στα μηνύματα από κάτω.",
+  "@tileMissingDirTip": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "busyAlready": "Τρέχει ήδη μια εργασία.",
+  "cannotStart": "Δεν μπορεί να ξεκινήσει",
+  "noTargetBuildable": "Καμία πλατφόρμα δεν μπορεί να χτιστεί",
+  "unavailableTargets": "Μη διαθέσιμες πλατφόρμες",
+  "onlyPrepWillRun": "Θα τρέξει μόνο η προετοιμασία.",
+  "continueOnlyWith": "Να συνεχίσω μόνο με: {names};",
+  "@continueOnlyWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "continueWithout": "Συνέχεια χωρίς αυτές",
+  "commandsTitle": "Εντολές που θα εκτελεστούν",
+  "nothing": "(τίποτα)",
+  "copy": "Αντιγραφή",
+  "commandsCopied": "Οι εντολές αντιγράφηκαν.",
+  "close": "Κλείσιμο",
+  "invalidProject": "Μη έγκυρο project",
+  "addPlatformTitle": "Προσθήκη πλατφόρμας",
+  "addPlatformMessage": "Θα τρέξει:\n\nflutter create --platforms={dir} .\n\nΠροσθέτει τον φάκελο {dir}/ στο project χωρίς να αλλάξει τον κώδικά σου (μπορεί να ενημερώσει αρχεία όπως .metadata).",
+  "@addPlatformMessage": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "add": "Προσθήκη",
+  "navBuild": "Build",
+  "navDoctor": "Διαγνωστικό",
+  "navHistory": "Ιστορικό",
+  "navSettings": "Ρυθμίσεις",
+  "checkingFlutter": "Έλεγχος Flutter…",
+  "noSdk": "Χωρίς Flutter SDK",
+  "runningStep": "Εκτελείται: {step}",
+  "@runningStep": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "autosaveTip": "Οι ρυθμίσεις αποθηκεύονται αυτόματα",
+  "savedAt": "Αποθηκεύτηκε {time}",
+  "@savedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "console": "Κονσόλα",
+  "filterAll": "Όλα",
+  "filterProblems": "Προβλήματα",
+  "filterProblemsTip": "Προειδοποιήσεις και σφάλματα",
+  "filterErrors": "Σφάλματα",
+  "filterErrorsTip": "Μόνο σφάλματα",
+  "search": "Αναζήτηση…",
+  "noWrap": "Χωρίς αναδίπλωση",
+  "wrapLines": "Αναδίπλωση γραμμών",
+  "actions": "Ενέργειες",
+  "linesCopied": "{count, plural, =1{Αντιγράφηκε 1 γραμμή.} other{Αντιγράφηκαν {count} γραμμές.}}",
+  "@linesCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "copyVisible": "Αντιγραφή ορατών",
+  "saveToFile": "Αποθήκευση σε αρχείο…",
+  "clear": "Καθαρισμός",
+  "outputAppearsHere": "Η έξοδος θα εμφανιστεί εδώ.",
+  "noLineMatches": "Καμία γραμμή δεν ταιριάζει.",
+  "textFiles": "Κείμενο",
+  "save": "Αποθήκευση",
+  "savedTo": "Αποθηκεύτηκε: {path}",
+  "@savedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "stateIdle": "Σε αναμονή",
+  "stateRunning": "Εκτελείται",
+  "stateSucceeded": "Επιτυχία",
+  "stateFailed": "Απέτυχε",
+  "stateCancelled": "Διακόπηκε",
+  "nothingRunYet": "Δεν έχει τρέξει τίποτα ακόμα",
+  "pickAndPressBuild": "Διάλεξε πλατφόρμες και πάτα Build (F5).",
+  "stepOf": "Βήμα {n}/{total}: {step}",
+  "@stepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "stepFilterTip": "Πάτα για να δεις μόνο την έξοδο αυτού του βήματος",
+  "exitCode": "Κωδικός εξόδου: {code}",
+  "@exitCode": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "results": "Αποτελέσματα",
+  "filesCount": "{count, plural, =1{1 αρχείο} other{{count} αρχεία}}",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectNow": "Συλλογή στον φάκελο εξόδου",
+  "collectAgain": "Ξανά συλλογή",
+  "outputFolderLabel": "Φάκελος εξόδου",
+  "notCollectedYet": "Τα αρχεία είναι ακόμα μέσα στον φάκελο build του project. Πάτα «Συλλογή» για να αντιγραφούν στον φάκελο εξόδου με καθαρά ονόματα.",
+  "openFolder": "Άνοιγμα φακέλου",
+  "inBuildFolder": "στο build/",
+  "showInFolder": "Εμφάνιση στον φάκελο",
+  "copyPath": "Αντιγραφή διαδρομής",
+  "pathCopied": "Η διαδρομή αντιγράφηκε.",
+  "open": "Άνοιγμα",
+  "outputSectionTitle": "Φάκελος εξόδου",
+  "outputSectionSubtitle": "Εδώ μαζεύονται όλα τα builds, με καθαρά ονόματα ανά πλατφόρμα",
+  "outputFolderDefault": "Προεπιλογή: ο φάκελος dist μέσα στο project",
+  "chooseFolder": "Επιλογή φακέλου",
+  "autoCollect": "Συλλογή αυτόματα μετά από κάθε build",
+  "autoCollectSub": "Αλλιώς με το κουμπί «Συλλογή» στα αποτελέσματα",
+  "versionFolder": "Υποφάκελος ανά έκδοση",
+  "versionFolderSub": "π.χ. dist/my_app-1.2.0/: οι παλιές εκδόσεις μένουν ως έχουν",
+  "zipFolders": "Συμπίεση φακέλων σε .zip",
+  "zipFoldersSub": "Τα Windows, Linux, Web και .app είναι φάκελοι και γίνονται ένα .zip. Τα APK, AAB και IPA είναι ήδη αρχεία και αντιγράφονται ως έχουν.",
+  "exampleResult": "Παράδειγμα αποτελέσματος:",
+  "platforms": "Πλατφόρμες",
+  "platformsSub": "Τι θα χτιστεί σε αυτόν τον υπολογιστή ({host})",
+  "@platformsSub": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "preparation": "Προετοιμασία",
+  "preparationSub": "Τρέχουν πριν από τα builds, με αυτή τη σειρά",
+  "quickSelect": "Γρήγορη επιλογή",
+  "selAvailable": "Όλες οι διαθέσιμες",
+  "selDesktop": "Desktop αυτού του υπολογιστή",
+  "selStores": "Για καταστήματα (AAB/IPA)",
+  "selNone": "Καμία",
+  "onlyInteger": "Μόνο ακέραιος",
+  "modeAndVersion": "Λειτουργία & έκδοση",
+  "buildNameLabel": "Έκδοση (build name)",
+  "emptyFromPubspec": "Κενό = από το pubspec",
+  "buildNumberLabel": "Αριθμός build",
+  "increment": "Αύξηση κατά 1",
+  "advanced": "Προχωρημένες επιλογές",
+  "advancedNone": "Obfuscation, dart-define, flavors, web…",
+  "advancedActive": "{count} ενεργές",
+  "@advancedActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "obfuscate": "Obfuscation κώδικα Dart",
+  "obfuscateSub": "--obfuscate με αποθήκευση των symbols (όχι στο Web)",
+  "symbolsFolder": "Φάκελος debug symbols",
+  "definesLabel": "dart-define (ένα ΚΛΕΙΔΙ=τιμή ανά γραμμή)",
+  "defineFileLabel": "Αρχείο dart-define (.json / .env)",
+  "chooseFile": "Επιλογή αρχείου",
+  "flavorHint": "π.χ. production",
+  "entryFile": "Αρχείο εκκίνησης",
+  "splitPerAbi": "APK ανά αρχιτεκτονική",
+  "splitPerAbiSub": "--split-per-abi: μικρότερα αρχεία APK",
+  "wasm": "Web σε WebAssembly",
+  "extraArgs": "Επιπλέον ορίσματα για κάθε build",
+  "verbose": "Αναλυτική έξοδος (-v)",
+  "allReady": "Όλα έτοιμα για build.",
+  "stopButton": "Διακοπή  (Shift+F5)",
+  "buildButton": "Build  ·  {count, plural, =1{1 βήμα} other{{count} βήματα}}",
+  "@buildButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previewCommands": "Προεπισκόπηση εντολών",
+  "openBuildFolder": "Άνοιγμα φακέλου build",
+  "lastTime": "Το ίδιο build την προηγούμενη φορά: {time}",
+  "@lastTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errorsCount": "{count, plural, =1{1 σφάλμα} other{{count} σφάλματα}}",
+  "@errorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "warningsCount": "{count, plural, =1{1 προειδοποίηση} other{{count} προειδοποιήσεις}}",
+  "@warningsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesCount": "{count, plural, =1{1 σημείωση} other{{count} σημειώσεις}}",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "less": "Λιγότερα",
+  "tabSettings": "Ρυθμίσεις",
+  "tabRun": "Εκτέλεση",
+  "changeProject": "Αλλαγή project",
+  "addProjectEllipsis": "Προσθήκη project…",
+  "folderExists": "Υπάρχει ο φάκελος {dir}/",
+  "@folderExists": {
+    "placeholders": {
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshProject": "Ανανέωση στοιχείων project",
+  "terminalHere": "Τερματικό εδώ",
+  "more": "Περισσότερα",
+  "removeFromList": "Αφαίρεση από τη λίστα",
+  "removeFromListMsg": "Το project θα αφαιρεθεί από το Build Studio μαζί με τις ρυθμίσεις του. Τα αρχεία του στον δίσκο δεν αγγίζονται.",
+  "welcomeTitle": "Καλώς ήρθες στο Build Studio",
+  "welcomeText": "Πρόσθεσε τον φάκελο ενός Flutter project (εκεί που βρίσκεται το pubspec.yaml) για να το χτίσεις για Windows, Android, Web και άλλες πλατφόρμες με ένα κλικ.",
+  "noSdkSeeDoctor": "Δεν βρέθηκε Flutter SDK: δες το Διαγνωστικό",
+  "sdkOk": "Εντάξει",
+  "sdkMissing": "Δεν βρέθηκε",
+  "executable": "Εκτελέσιμο",
+  "version": "Έκδοση",
+  "channel": "Κανάλι",
+  "autoDetect": "Αυτόματος εντοπισμός",
+  "chooseExe": "Επιλογή εκτελέσιμου…",
+  "recheck": "Επανέλεγχος",
+  "sdkFolder": "Φάκελος SDK",
+  "upgradeTitle": "Αναβάθμιση Flutter",
+  "upgradeMsg": "Θα τρέξει «flutter upgrade». Μπορεί να πάρει μερικά λεπτά και χρειάζεται σύνδεση στο internet. Η έξοδος φαίνεται στην κονσόλα.",
+  "upgrade": "Αναβάθμιση",
+  "doctorIntro": "Ελέγχει αν είναι εγκατεστημένα όσα χρειάζονται για κάθε πλατφόρμα",
+  "lastCheck": "Τελευταίος έλεγχος: {time}",
+  "@lastCheck": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "copyReport": "Αντιγραφή αναφοράς",
+  "reportCopied": "Η αναφορά αντιγράφηκε.",
+  "stop": "Διακοπή",
+  "run": "Εκτέλεση",
+  "again": "Ξανά",
+  "doctorWait": "Ο έλεγχος μπορεί να πάρει έως ένα λεπτό…",
+  "doctorPress": "Πάτα «Εκτέλεση» για διαγνωστικό έλεγχο.",
+  "hideFullOutput": "Απόκρυψη πλήρους εξόδου",
+  "fullOutput": "Πλήρης έξοδος",
+  "doctorAllGood": "Δεν βρέθηκαν προβλήματα.",
+  "doctorIssues": "Θέματα σε {issues} από {total} κατηγορίες. Οι πλατφόρμες που σχετίζονται ίσως δεν χτίζονται.",
+  "@doctorIssues": {
+    "placeholders": {
+      "issues": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "runs": "Εκτελέσεις",
+  "successRate": "Επιτυχία",
+  "avgDuration": "Μέση διάρκεια",
+  "onlyCurrent": "Μόνο το τρέχον project",
+  "clearHistory": "Καθαρισμός ιστορικού",
+  "clearHistoryMsg": "{count, plural, =1{Να διαγραφεί η 1 εγγραφή;} other{Να διαγραφούν όλες οι {count} εγγραφές;}}",
+  "@clearHistoryMsg": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "delete": "Διαγραφή",
+  "noRunsYet": "Δεν υπάρχουν ακόμα εκτελέσεις.",
+  "failedSteps": "Απέτυχε: {steps}",
+  "@failedSteps": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
+  "showResult": "Εμφάνιση αποτελέσματος",
+  "restoreSettings": "Φόρτωση αυτών των ρυθμίσεων στο project",
+  "appearance": "Εμφάνιση",
+  "themeSystem": "Σύστημα",
+  "themeLight": "Φωτεινό",
+  "themeDark": "Σκοτεινό",
+  "color": "Χρώμα",
+  "compactConsole": "Μικρότερη γραμματοσειρά κονσόλας",
+  "language": "Γλώσσα / Language",
+  "langSystem": "Σύστημα",
+  "execution": "Εκτέλεση",
+  "stopOnError": "Διακοπή στο πρώτο σφάλμα",
+  "stopOnErrorSub": "Αλλιώς συνεχίζει με τις υπόλοιπες πλατφόρμες",
+  "soundOnFinish": "Ήχος στο τέλος",
+  "data": "Δεδομένα",
+  "dataSub": "Οι ρυθμίσεις αποθηκεύονται αυτόματα σε κάθε αλλαγή",
+  "exportSettings": "Εξαγωγή ρυθμίσεων",
+  "importSettings": "Εισαγωγή ρυθμίσεων",
+  "resetAll": "Επαναφορά όλων",
+  "shortcuts": "Συντομεύσεις",
+  "keysBuild": "F5  ή  Ctrl+Enter",
+  "switchPage": "Αλλαγή σελίδας",
+  "exportedTo": "Εξήχθησαν στο {path}",
+  "@exportedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "importMsg": "Θα αντικατασταθούν οι τρέχουσες ρυθμίσεις με {projects} projects και {history} εγγραφές ιστορικού.",
+  "@importMsg": {
+    "placeholders": {
+      "projects": {
+        "type": "int"
+      },
+      "history": {
+        "type": "int"
+      }
+    }
+  },
+  "import": "Εισαγωγή",
+  "settingsLoaded": "Οι ρυθμίσεις φορτώθηκαν.",
+  "invalidFile": "Μη έγκυρο αρχείο",
+  "resetMsg": "Θα διαγραφούν όλα τα projects της λίστας, οι ρυθμίσεις τους και το ιστορικό. Τα ίδια τα projects στον δίσκο δεν αγγίζονται.",
+  "reset": "Επαναφορά",
+  "theme": "Θέμα"
+}

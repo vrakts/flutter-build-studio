@@ -1,0 +1,954 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Modern Greek (`el`).
+class AppLocalizationsEl extends AppLocalizations {
+  AppLocalizationsEl([String locale = 'el']) : super(locale);
+
+  @override
+  String get errNoSdk =>
+      'Δεν βρέθηκε το Flutter SDK. Βάλε το flutter στο PATH ή διάλεξε το εκτελέσιμο στο Διαγνωστικό.';
+
+  @override
+  String get fixPickSdk => 'Επιλογή SDK';
+
+  @override
+  String get errNoProject => 'Δεν έχεις επιλέξει project.';
+
+  @override
+  String get fixAddProject => 'Προσθήκη project';
+
+  @override
+  String get errNoPubspec => 'Ο φάκελος δεν είναι Flutter project: λείπει το pubspec.yaml.';
+
+  @override
+  String errBadPubspec(String detail) {
+    return 'Σφάλμα στο pubspec.yaml: $detail';
+  }
+
+  @override
+  String get errNotFlutter =>
+      'Το project είναι Dart αλλά όχι Flutter (λείπει το flutter sdk στα dependencies).';
+
+  @override
+  String get errNothingSelected => 'Δεν επέλεξες ούτε προετοιμασία ούτε πλατφόρμα για build.';
+
+  @override
+  String get fixRemove => 'Αφαίρεση';
+
+  @override
+  String errWrongHost(String target, String host, String hosts) {
+    return '$target: δεν μπορεί να γίνει build σε $host. Υποστηρίζεται μόνο σε $hosts.';
+  }
+
+  @override
+  String errMissingDir(String target, String dir) {
+    return '$target: το project δεν έχει φάκελο \"$dir/\".';
+  }
+
+  @override
+  String fixAddPlatform(String dir) {
+    return 'Προσθήκη $dir';
+  }
+
+  @override
+  String errModeUnsupported(String target, String mode, String modes) {
+    return '$target: δεν υποστηρίζει $mode build (μόνο $modes).';
+  }
+
+  @override
+  String errBuildNumber(String value) {
+    return 'Ο αριθμός build πρέπει να είναι ακέραιος (τώρα: \"$value\").';
+  }
+
+  @override
+  String warnBuildName(String value) {
+    return 'Η έκδοση \"$value\" δεν είναι της μορφής 1.2.3. Κάποιες πλατφόρμες ίσως την απορρίψουν.';
+  }
+
+  @override
+  String get warnObfuscateDebug => 'Το obfuscation δεν εφαρμόζεται σε Debug build· θα αγνοηθεί.';
+
+  @override
+  String get infoObfuscateWeb => 'Το obfuscation δεν υποστηρίζεται στο Web· θα αγνοηθεί.';
+
+  @override
+  String errDefine(String value) {
+    return 'Λάθος dart-define \"$value\": χρειάζεται μορφή ΚΛΕΙΔΙ=τιμή.';
+  }
+
+  @override
+  String errDefineFile(String path) {
+    return 'Δεν βρέθηκε το αρχείο dart-define: $path';
+  }
+
+  @override
+  String errEntryFile(String path) {
+    return 'Δεν βρέθηκε το αρχείο εκκίνησης: $path';
+  }
+
+  @override
+  String get infoFlavor => 'Τα flavors ισχύουν μόνο για Android, iOS και macOS· θα αγνοηθεί.';
+
+  @override
+  String get infoSplitPerAbi => 'Το \"APK ανά αρχιτεκτονική\" ισχύει μόνο για Android APK.';
+
+  @override
+  String get infoWebOptions => 'Οι επιλογές Web (WASM, base href) ισχύουν μόνο για το Web.';
+
+  @override
+  String get errBaseHref => 'Το base href πρέπει να αρχίζει και να τελειώνει με \"/\" (π.χ. /app/).';
+
+  @override
+  String get infoCleanOnly => 'Το flutter clean χωρίς build σβήνει τον φάκελο build.';
+
+  @override
+  String durSeconds(int s) {
+    return '$s δευτ.';
+  }
+
+  @override
+  String durMinutes(int m, String ss) {
+    return '$m:$ss λεπτά';
+  }
+
+  @override
+  String durHours(int h, int m) {
+    return '$h ώ. $m λ.';
+  }
+
+  @override
+  String logSaveFailed(String error) {
+    return 'Αποτυχία αποθήκευσης ρυθμίσεων: $error';
+  }
+
+  @override
+  String errAddProject(String path) {
+    return 'Ο φάκελος δεν περιέχει pubspec.yaml, άρα δεν είναι Flutter project:\n$path';
+  }
+
+  @override
+  String errCannotStart(String reason) {
+    return 'Αδυναμία εκτέλεσης: $reason';
+  }
+
+  @override
+  String logStepCancelled(String step) {
+    return '$step: διακόπηκε';
+  }
+
+  @override
+  String logStepFailed(String step, int code, String time) {
+    return '$step: απέτυχε με κωδικό $code ($time)';
+  }
+
+  @override
+  String logRunDone(String time) {
+    return 'Ολοκληρώθηκε σε $time';
+  }
+
+  @override
+  String logRunCancelled(String time) {
+    return 'Διακόπηκε μετά από $time';
+  }
+
+  @override
+  String logRunFailed(String time) {
+    return 'Τελείωσε με σφάλματα σε $time';
+  }
+
+  @override
+  String get logStopping => 'Διακοπή…';
+
+  @override
+  String exportProgress(String name) {
+    return 'Αντιγραφή $name…';
+  }
+
+  @override
+  String exportDone(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count αρχεία αντιγράφηκαν στο $path',
+      one: '1 αρχείο αντιγράφηκε στο $path',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Αποτυχία αντιγραφής: $error';
+  }
+
+  @override
+  String doctorExitCode(int code) {
+    return 'Το flutter doctor τερμάτισε με κωδικό $code.';
+  }
+
+  @override
+  String toolAddPlatform(String dir) {
+    return 'Προσθήκη πλατφόρμας $dir';
+  }
+
+  @override
+  String get subWindows => 'Εφαρμογή .exe';
+
+  @override
+  String get subLinux => 'Εκτελέσιμο bundle';
+
+  @override
+  String get subMacos => 'Εφαρμογή .app';
+
+  @override
+  String get subApk => 'Για απευθείας εγκατάσταση';
+
+  @override
+  String get subAab => 'Για το Google Play';
+
+  @override
+  String get subIos => 'Χωρίς υπογραφή';
+
+  @override
+  String get subIpa => 'Για το App Store';
+
+  @override
+  String get subWeb => 'Στατικός ιστότοπος';
+
+  @override
+  String get prepDoctor => 'Διαγνωστικός έλεγχος του SDK';
+
+  @override
+  String get prepClean => 'Διαγραφή παλιών build';
+
+  @override
+  String get prepPubGet => 'Λήψη πακέτων';
+
+  @override
+  String get prepPubUpgrade => 'Αναβάθμιση πακέτων';
+
+  @override
+  String get prepAnalyze => 'Στατικός έλεγχος κώδικα';
+
+  @override
+  String get prepTest => 'Εκτέλεση των tests';
+
+  @override
+  String get sdkNotFound => 'Δεν βρέθηκε το flutter.';
+
+  @override
+  String sdkMissingFile(String path) {
+    return 'Το αρχείο δεν υπάρχει: $path';
+  }
+
+  @override
+  String sdkBadResponse(String detail) {
+    return 'Το flutter δεν απάντησε σωστά ($detail).';
+  }
+
+  @override
+  String sdkFailed(String detail) {
+    return 'Αποτυχία εκτέλεσης του flutter: $detail';
+  }
+
+  @override
+  String get cancel => 'Άκυρο';
+
+  @override
+  String get continueLabel => 'Συνέχεια';
+
+  @override
+  String get ok => 'Εντάξει';
+
+  @override
+  String tileOnlyOn(String hosts) {
+    return 'Μόνο σε $hosts';
+  }
+
+  @override
+  String tileWrongHostTip(String target, String host, String hosts) {
+    return '$target: δεν γίνεται build σε $host. Χρειάζεται $hosts.';
+  }
+
+  @override
+  String tileMissingDir(String dir) {
+    return 'Λείπει $dir/';
+  }
+
+  @override
+  String tileMissingDirTip(String dir) {
+    return 'Το project δεν έχει φάκελο $dir/. Επίλεξέ το και πάτα «Προσθήκη» στα μηνύματα από κάτω.';
+  }
+
+  @override
+  String get busyAlready => 'Τρέχει ήδη μια εργασία.';
+
+  @override
+  String get cannotStart => 'Δεν μπορεί να ξεκινήσει';
+
+  @override
+  String get noTargetBuildable => 'Καμία πλατφόρμα δεν μπορεί να χτιστεί';
+
+  @override
+  String get unavailableTargets => 'Μη διαθέσιμες πλατφόρμες';
+
+  @override
+  String get onlyPrepWillRun => 'Θα τρέξει μόνο η προετοιμασία.';
+
+  @override
+  String continueOnlyWith(String names) {
+    return 'Να συνεχίσω μόνο με: $names;';
+  }
+
+  @override
+  String get continueWithout => 'Συνέχεια χωρίς αυτές';
+
+  @override
+  String get commandsTitle => 'Εντολές που θα εκτελεστούν';
+
+  @override
+  String get nothing => '(τίποτα)';
+
+  @override
+  String get copy => 'Αντιγραφή';
+
+  @override
+  String get commandsCopied => 'Οι εντολές αντιγράφηκαν.';
+
+  @override
+  String get close => 'Κλείσιμο';
+
+  @override
+  String get invalidProject => 'Μη έγκυρο project';
+
+  @override
+  String get addPlatformTitle => 'Προσθήκη πλατφόρμας';
+
+  @override
+  String addPlatformMessage(String dir) {
+    return 'Θα τρέξει:\n\nflutter create --platforms=$dir .\n\nΠροσθέτει τον φάκελο $dir/ στο project χωρίς να αλλάξει τον κώδικά σου (μπορεί να ενημερώσει αρχεία όπως .metadata).';
+  }
+
+  @override
+  String get add => 'Προσθήκη';
+
+  @override
+  String get navBuild => 'Build';
+
+  @override
+  String get navDoctor => 'Διαγνωστικό';
+
+  @override
+  String get navHistory => 'Ιστορικό';
+
+  @override
+  String get navSettings => 'Ρυθμίσεις';
+
+  @override
+  String get checkingFlutter => 'Έλεγχος Flutter…';
+
+  @override
+  String get noSdk => 'Χωρίς Flutter SDK';
+
+  @override
+  String runningStep(String step) {
+    return 'Εκτελείται: $step';
+  }
+
+  @override
+  String get autosaveTip => 'Οι ρυθμίσεις αποθηκεύονται αυτόματα';
+
+  @override
+  String savedAt(String time) {
+    return 'Αποθηκεύτηκε $time';
+  }
+
+  @override
+  String get console => 'Κονσόλα';
+
+  @override
+  String get filterAll => 'Όλα';
+
+  @override
+  String get filterProblems => 'Προβλήματα';
+
+  @override
+  String get filterProblemsTip => 'Προειδοποιήσεις και σφάλματα';
+
+  @override
+  String get filterErrors => 'Σφάλματα';
+
+  @override
+  String get filterErrorsTip => 'Μόνο σφάλματα';
+
+  @override
+  String get search => 'Αναζήτηση…';
+
+  @override
+  String get noWrap => 'Χωρίς αναδίπλωση';
+
+  @override
+  String get wrapLines => 'Αναδίπλωση γραμμών';
+
+  @override
+  String get actions => 'Ενέργειες';
+
+  @override
+  String linesCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Αντιγράφηκαν $count γραμμές.',
+      one: 'Αντιγράφηκε 1 γραμμή.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get copyVisible => 'Αντιγραφή ορατών';
+
+  @override
+  String get saveToFile => 'Αποθήκευση σε αρχείο…';
+
+  @override
+  String get clear => 'Καθαρισμός';
+
+  @override
+  String get outputAppearsHere => 'Η έξοδος θα εμφανιστεί εδώ.';
+
+  @override
+  String get noLineMatches => 'Καμία γραμμή δεν ταιριάζει.';
+
+  @override
+  String get textFiles => 'Κείμενο';
+
+  @override
+  String get save => 'Αποθήκευση';
+
+  @override
+  String savedTo(String path) {
+    return 'Αποθηκεύτηκε: $path';
+  }
+
+  @override
+  String get stateIdle => 'Σε αναμονή';
+
+  @override
+  String get stateRunning => 'Εκτελείται';
+
+  @override
+  String get stateSucceeded => 'Επιτυχία';
+
+  @override
+  String get stateFailed => 'Απέτυχε';
+
+  @override
+  String get stateCancelled => 'Διακόπηκε';
+
+  @override
+  String get nothingRunYet => 'Δεν έχει τρέξει τίποτα ακόμα';
+
+  @override
+  String get pickAndPressBuild => 'Διάλεξε πλατφόρμες και πάτα Build (F5).';
+
+  @override
+  String stepOf(int n, int total, String step) {
+    return 'Βήμα $n/$total: $step';
+  }
+
+  @override
+  String get stepFilterTip => 'Πάτα για να δεις μόνο την έξοδο αυτού του βήματος';
+
+  @override
+  String exitCode(int code) {
+    return 'Κωδικός εξόδου: $code';
+  }
+
+  @override
+  String get results => 'Αποτελέσματα';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count αρχεία', one: '1 αρχείο');
+    return '$_temp0';
+  }
+
+  @override
+  String get collectNow => 'Συλλογή στον φάκελο εξόδου';
+
+  @override
+  String get collectAgain => 'Ξανά συλλογή';
+
+  @override
+  String get outputFolderLabel => 'Φάκελος εξόδου';
+
+  @override
+  String get notCollectedYet =>
+      'Τα αρχεία είναι ακόμα μέσα στον φάκελο build του project. Πάτα «Συλλογή» για να αντιγραφούν στον φάκελο εξόδου με καθαρά ονόματα.';
+
+  @override
+  String get openFolder => 'Άνοιγμα φακέλου';
+
+  @override
+  String get inBuildFolder => 'στο build/';
+
+  @override
+  String get showInFolder => 'Εμφάνιση στον φάκελο';
+
+  @override
+  String get copyPath => 'Αντιγραφή διαδρομής';
+
+  @override
+  String get pathCopied => 'Η διαδρομή αντιγράφηκε.';
+
+  @override
+  String get open => 'Άνοιγμα';
+
+  @override
+  String get outputSectionTitle => 'Φάκελος εξόδου';
+
+  @override
+  String get outputSectionSubtitle => 'Εδώ μαζεύονται όλα τα builds, με καθαρά ονόματα ανά πλατφόρμα';
+
+  @override
+  String get outputFolderDefault => 'Προεπιλογή: ο φάκελος dist μέσα στο project';
+
+  @override
+  String get chooseFolder => 'Επιλογή φακέλου';
+
+  @override
+  String get autoCollect => 'Συλλογή αυτόματα μετά από κάθε build';
+
+  @override
+  String get autoCollectSub => 'Αλλιώς με το κουμπί «Συλλογή» στα αποτελέσματα';
+
+  @override
+  String get versionFolder => 'Υποφάκελος ανά έκδοση';
+
+  @override
+  String get versionFolderSub => 'π.χ. dist/my_app-1.2.0/: οι παλιές εκδόσεις μένουν ως έχουν';
+
+  @override
+  String get zipFolders => 'Συμπίεση φακέλων σε .zip';
+
+  @override
+  String get zipFoldersSub =>
+      'Τα Windows, Linux, Web και .app είναι φάκελοι και γίνονται ένα .zip. Τα APK, AAB και IPA είναι ήδη αρχεία και αντιγράφονται ως έχουν.';
+
+  @override
+  String get exampleResult => 'Παράδειγμα αποτελέσματος:';
+
+  @override
+  String get platforms => 'Πλατφόρμες';
+
+  @override
+  String platformsSub(String host) {
+    return 'Τι θα χτιστεί σε αυτόν τον υπολογιστή ($host)';
+  }
+
+  @override
+  String get preparation => 'Προετοιμασία';
+
+  @override
+  String get preparationSub => 'Τρέχουν πριν από τα builds, με αυτή τη σειρά';
+
+  @override
+  String get quickSelect => 'Γρήγορη επιλογή';
+
+  @override
+  String get selAvailable => 'Όλες οι διαθέσιμες';
+
+  @override
+  String get selDesktop => 'Desktop αυτού του υπολογιστή';
+
+  @override
+  String get selStores => 'Για καταστήματα (AAB/IPA)';
+
+  @override
+  String get selNone => 'Καμία';
+
+  @override
+  String get onlyInteger => 'Μόνο ακέραιος';
+
+  @override
+  String get modeAndVersion => 'Λειτουργία & έκδοση';
+
+  @override
+  String get buildNameLabel => 'Έκδοση (build name)';
+
+  @override
+  String get emptyFromPubspec => 'Κενό = από το pubspec';
+
+  @override
+  String get buildNumberLabel => 'Αριθμός build';
+
+  @override
+  String get increment => 'Αύξηση κατά 1';
+
+  @override
+  String get advanced => 'Προχωρημένες επιλογές';
+
+  @override
+  String get advancedNone => 'Obfuscation, dart-define, flavors, web…';
+
+  @override
+  String advancedActive(int count) {
+    return '$count ενεργές';
+  }
+
+  @override
+  String get obfuscate => 'Obfuscation κώδικα Dart';
+
+  @override
+  String get obfuscateSub => '--obfuscate με αποθήκευση των symbols (όχι στο Web)';
+
+  @override
+  String get symbolsFolder => 'Φάκελος debug symbols';
+
+  @override
+  String get definesLabel => 'dart-define (ένα ΚΛΕΙΔΙ=τιμή ανά γραμμή)';
+
+  @override
+  String get defineFileLabel => 'Αρχείο dart-define (.json / .env)';
+
+  @override
+  String get chooseFile => 'Επιλογή αρχείου';
+
+  @override
+  String get flavorHint => 'π.χ. production';
+
+  @override
+  String get entryFile => 'Αρχείο εκκίνησης';
+
+  @override
+  String get splitPerAbi => 'APK ανά αρχιτεκτονική';
+
+  @override
+  String get splitPerAbiSub => '--split-per-abi: μικρότερα αρχεία APK';
+
+  @override
+  String get wasm => 'Web σε WebAssembly';
+
+  @override
+  String get extraArgs => 'Επιπλέον ορίσματα για κάθε build';
+
+  @override
+  String get verbose => 'Αναλυτική έξοδος (-v)';
+
+  @override
+  String get allReady => 'Όλα έτοιμα για build.';
+
+  @override
+  String get stopButton => 'Διακοπή  (Shift+F5)';
+
+  @override
+  String buildButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count βήματα', one: '1 βήμα');
+    return 'Build  ·  $_temp0';
+  }
+
+  @override
+  String get previewCommands => 'Προεπισκόπηση εντολών';
+
+  @override
+  String get openBuildFolder => 'Άνοιγμα φακέλου build';
+
+  @override
+  String lastTime(String time) {
+    return 'Το ίδιο build την προηγούμενη φορά: $time';
+  }
+
+  @override
+  String errorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count σφάλματα',
+      one: '1 σφάλμα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String warningsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count προειδοποιήσεις',
+      one: '1 προειδοποίηση',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count σημειώσεις',
+      one: '1 σημείωση',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get less => 'Λιγότερα';
+
+  @override
+  String get tabSettings => 'Ρυθμίσεις';
+
+  @override
+  String get tabRun => 'Εκτέλεση';
+
+  @override
+  String get changeProject => 'Αλλαγή project';
+
+  @override
+  String get addProjectEllipsis => 'Προσθήκη project…';
+
+  @override
+  String folderExists(String dir) {
+    return 'Υπάρχει ο φάκελος $dir/';
+  }
+
+  @override
+  String get refreshProject => 'Ανανέωση στοιχείων project';
+
+  @override
+  String get terminalHere => 'Τερματικό εδώ';
+
+  @override
+  String get more => 'Περισσότερα';
+
+  @override
+  String get removeFromList => 'Αφαίρεση από τη λίστα';
+
+  @override
+  String get removeFromListMsg =>
+      'Το project θα αφαιρεθεί από το Build Studio μαζί με τις ρυθμίσεις του. Τα αρχεία του στον δίσκο δεν αγγίζονται.';
+
+  @override
+  String get welcomeTitle => 'Καλώς ήρθες στο Build Studio';
+
+  @override
+  String get welcomeText =>
+      'Πρόσθεσε τον φάκελο ενός Flutter project (εκεί που βρίσκεται το pubspec.yaml) για να το χτίσεις για Windows, Android, Web και άλλες πλατφόρμες με ένα κλικ.';
+
+  @override
+  String get noSdkSeeDoctor => 'Δεν βρέθηκε Flutter SDK: δες το Διαγνωστικό';
+
+  @override
+  String get sdkOk => 'Εντάξει';
+
+  @override
+  String get sdkMissing => 'Δεν βρέθηκε';
+
+  @override
+  String get executable => 'Εκτελέσιμο';
+
+  @override
+  String get version => 'Έκδοση';
+
+  @override
+  String get channel => 'Κανάλι';
+
+  @override
+  String get autoDetect => 'Αυτόματος εντοπισμός';
+
+  @override
+  String get chooseExe => 'Επιλογή εκτελέσιμου…';
+
+  @override
+  String get recheck => 'Επανέλεγχος';
+
+  @override
+  String get sdkFolder => 'Φάκελος SDK';
+
+  @override
+  String get upgradeTitle => 'Αναβάθμιση Flutter';
+
+  @override
+  String get upgradeMsg =>
+      'Θα τρέξει «flutter upgrade». Μπορεί να πάρει μερικά λεπτά και χρειάζεται σύνδεση στο internet. Η έξοδος φαίνεται στην κονσόλα.';
+
+  @override
+  String get upgrade => 'Αναβάθμιση';
+
+  @override
+  String get doctorIntro => 'Ελέγχει αν είναι εγκατεστημένα όσα χρειάζονται για κάθε πλατφόρμα';
+
+  @override
+  String lastCheck(String time) {
+    return 'Τελευταίος έλεγχος: $time';
+  }
+
+  @override
+  String get copyReport => 'Αντιγραφή αναφοράς';
+
+  @override
+  String get reportCopied => 'Η αναφορά αντιγράφηκε.';
+
+  @override
+  String get stop => 'Διακοπή';
+
+  @override
+  String get run => 'Εκτέλεση';
+
+  @override
+  String get again => 'Ξανά';
+
+  @override
+  String get doctorWait => 'Ο έλεγχος μπορεί να πάρει έως ένα λεπτό…';
+
+  @override
+  String get doctorPress => 'Πάτα «Εκτέλεση» για διαγνωστικό έλεγχο.';
+
+  @override
+  String get hideFullOutput => 'Απόκρυψη πλήρους εξόδου';
+
+  @override
+  String get fullOutput => 'Πλήρης έξοδος';
+
+  @override
+  String get doctorAllGood => 'Δεν βρέθηκαν προβλήματα.';
+
+  @override
+  String doctorIssues(int issues, int total) {
+    return 'Θέματα σε $issues από $total κατηγορίες. Οι πλατφόρμες που σχετίζονται ίσως δεν χτίζονται.';
+  }
+
+  @override
+  String get runs => 'Εκτελέσεις';
+
+  @override
+  String get successRate => 'Επιτυχία';
+
+  @override
+  String get avgDuration => 'Μέση διάρκεια';
+
+  @override
+  String get onlyCurrent => 'Μόνο το τρέχον project';
+
+  @override
+  String get clearHistory => 'Καθαρισμός ιστορικού';
+
+  @override
+  String clearHistoryMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Να διαγραφούν όλες οι $count εγγραφές;',
+      one: 'Να διαγραφεί η 1 εγγραφή;',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get delete => 'Διαγραφή';
+
+  @override
+  String get noRunsYet => 'Δεν υπάρχουν ακόμα εκτελέσεις.';
+
+  @override
+  String failedSteps(String steps) {
+    return 'Απέτυχε: $steps';
+  }
+
+  @override
+  String get showResult => 'Εμφάνιση αποτελέσματος';
+
+  @override
+  String get restoreSettings => 'Φόρτωση αυτών των ρυθμίσεων στο project';
+
+  @override
+  String get appearance => 'Εμφάνιση';
+
+  @override
+  String get themeSystem => 'Σύστημα';
+
+  @override
+  String get themeLight => 'Φωτεινό';
+
+  @override
+  String get themeDark => 'Σκοτεινό';
+
+  @override
+  String get color => 'Χρώμα';
+
+  @override
+  String get compactConsole => 'Μικρότερη γραμματοσειρά κονσόλας';
+
+  @override
+  String get language => 'Γλώσσα / Language';
+
+  @override
+  String get langSystem => 'Σύστημα';
+
+  @override
+  String get execution => 'Εκτέλεση';
+
+  @override
+  String get stopOnError => 'Διακοπή στο πρώτο σφάλμα';
+
+  @override
+  String get stopOnErrorSub => 'Αλλιώς συνεχίζει με τις υπόλοιπες πλατφόρμες';
+
+  @override
+  String get soundOnFinish => 'Ήχος στο τέλος';
+
+  @override
+  String get data => 'Δεδομένα';
+
+  @override
+  String get dataSub => 'Οι ρυθμίσεις αποθηκεύονται αυτόματα σε κάθε αλλαγή';
+
+  @override
+  String get exportSettings => 'Εξαγωγή ρυθμίσεων';
+
+  @override
+  String get importSettings => 'Εισαγωγή ρυθμίσεων';
+
+  @override
+  String get resetAll => 'Επαναφορά όλων';
+
+  @override
+  String get shortcuts => 'Συντομεύσεις';
+
+  @override
+  String get keysBuild => 'F5  ή  Ctrl+Enter';
+
+  @override
+  String get switchPage => 'Αλλαγή σελίδας';
+
+  @override
+  String exportedTo(String path) {
+    return 'Εξήχθησαν στο $path';
+  }
+
+  @override
+  String importMsg(int projects, int history) {
+    return 'Θα αντικατασταθούν οι τρέχουσες ρυθμίσεις με $projects projects και $history εγγραφές ιστορικού.';
+  }
+
+  @override
+  String get import => 'Εισαγωγή';
+
+  @override
+  String get settingsLoaded => 'Οι ρυθμίσεις φορτώθηκαν.';
+
+  @override
+  String get invalidFile => 'Μη έγκυρο αρχείο';
+
+  @override
+  String get resetMsg =>
+      'Θα διαγραφούν όλα τα projects της λίστας, οι ρυθμίσεις τους και το ιστορικό. Τα ίδια τα projects στον δίσκο δεν αγγίζονται.';
+
+  @override
+  String get reset => 'Επαναφορά';
+
+  @override
+  String get theme => 'Θέμα';
+}

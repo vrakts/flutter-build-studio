@@ -1,0 +1,943 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get errNoSdk =>
+      'Flutter SDK not found. Put flutter on your PATH or pick the executable in Diagnostics.';
+
+  @override
+  String get fixPickSdk => 'Choose SDK';
+
+  @override
+  String get errNoProject => 'No project selected.';
+
+  @override
+  String get fixAddProject => 'Add project';
+
+  @override
+  String get errNoPubspec => 'The folder is not a Flutter project: pubspec.yaml is missing.';
+
+  @override
+  String errBadPubspec(String detail) {
+    return 'Error in pubspec.yaml: $detail';
+  }
+
+  @override
+  String get errNotFlutter => 'This is a Dart project, not a Flutter one (no flutter sdk in dependencies).';
+
+  @override
+  String get errNothingSelected => 'Nothing selected: choose a preparation step or a platform to build.';
+
+  @override
+  String get fixRemove => 'Remove';
+
+  @override
+  String errWrongHost(String target, String host, String hosts) {
+    return '$target: cannot be built on $host. Only supported on $hosts.';
+  }
+
+  @override
+  String errMissingDir(String target, String dir) {
+    return '$target: the project has no \"$dir/\" folder.';
+  }
+
+  @override
+  String fixAddPlatform(String dir) {
+    return 'Add $dir';
+  }
+
+  @override
+  String errModeUnsupported(String target, String mode, String modes) {
+    return '$target: $mode builds are not supported (only $modes).';
+  }
+
+  @override
+  String errBuildNumber(String value) {
+    return 'The build number must be a whole number (now: \"$value\").';
+  }
+
+  @override
+  String warnBuildName(String value) {
+    return 'Version \"$value\" is not in the form 1.2.3. Some platforms may reject it.';
+  }
+
+  @override
+  String get warnObfuscateDebug => 'Obfuscation does not apply to Debug builds; it will be ignored.';
+
+  @override
+  String get infoObfuscateWeb => 'Obfuscation is not supported on the Web; it will be ignored.';
+
+  @override
+  String errDefine(String value) {
+    return 'Invalid dart-define \"$value\": use KEY=value.';
+  }
+
+  @override
+  String errDefineFile(String path) {
+    return 'dart-define file not found: $path';
+  }
+
+  @override
+  String errEntryFile(String path) {
+    return 'Entry point not found: $path';
+  }
+
+  @override
+  String get infoFlavor => 'Flavors only apply to Android, iOS and macOS; it will be ignored.';
+
+  @override
+  String get infoSplitPerAbi => '\"APK per architecture\" only applies to Android APK.';
+
+  @override
+  String get infoWebOptions => 'Web options (WASM, base href) only apply to the Web.';
+
+  @override
+  String get errBaseHref => 'The base href must start and end with \"/\" (e.g. /app/).';
+
+  @override
+  String get infoCleanOnly => 'flutter clean without a build just deletes the build folder.';
+
+  @override
+  String durSeconds(int s) {
+    return '$s s';
+  }
+
+  @override
+  String durMinutes(int m, String ss) {
+    return '$m:$ss min';
+  }
+
+  @override
+  String durHours(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String logSaveFailed(String error) {
+    return 'Could not save settings: $error';
+  }
+
+  @override
+  String errAddProject(String path) {
+    return 'The folder has no pubspec.yaml, so it is not a Flutter project:\n$path';
+  }
+
+  @override
+  String errCannotStart(String reason) {
+    return 'Cannot start: $reason';
+  }
+
+  @override
+  String logStepCancelled(String step) {
+    return '$step: stopped';
+  }
+
+  @override
+  String logStepFailed(String step, int code, String time) {
+    return '$step: failed with exit code $code ($time)';
+  }
+
+  @override
+  String logRunDone(String time) {
+    return 'Finished in $time';
+  }
+
+  @override
+  String logRunCancelled(String time) {
+    return 'Stopped after $time';
+  }
+
+  @override
+  String logRunFailed(String time) {
+    return 'Finished with errors in $time';
+  }
+
+  @override
+  String get logStopping => 'Stopping…';
+
+  @override
+  String exportProgress(String name) {
+    return 'Copying $name…';
+  }
+
+  @override
+  String exportDone(int count, String path) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files copied to $path',
+      one: '1 file copied to $path',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Copy failed: $error';
+  }
+
+  @override
+  String doctorExitCode(int code) {
+    return 'flutter doctor exited with code $code.';
+  }
+
+  @override
+  String toolAddPlatform(String dir) {
+    return 'Add platform $dir';
+  }
+
+  @override
+  String get subWindows => 'Windows .exe app';
+
+  @override
+  String get subLinux => 'Executable bundle';
+
+  @override
+  String get subMacos => 'macOS .app';
+
+  @override
+  String get subApk => 'For direct install';
+
+  @override
+  String get subAab => 'For Google Play';
+
+  @override
+  String get subIos => 'Unsigned .app';
+
+  @override
+  String get subIpa => 'For the App Store';
+
+  @override
+  String get subWeb => 'Static website';
+
+  @override
+  String get prepDoctor => 'Check the SDK setup';
+
+  @override
+  String get prepClean => 'Delete old builds';
+
+  @override
+  String get prepPubGet => 'Fetch packages';
+
+  @override
+  String get prepPubUpgrade => 'Upgrade packages';
+
+  @override
+  String get prepAnalyze => 'Static code analysis';
+
+  @override
+  String get prepTest => 'Run the tests';
+
+  @override
+  String get sdkNotFound => 'flutter was not found.';
+
+  @override
+  String sdkMissingFile(String path) {
+    return 'File does not exist: $path';
+  }
+
+  @override
+  String sdkBadResponse(String detail) {
+    return 'flutter did not answer correctly ($detail).';
+  }
+
+  @override
+  String sdkFailed(String detail) {
+    return 'Could not run flutter: $detail';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String tileOnlyOn(String hosts) {
+    return 'Only on $hosts';
+  }
+
+  @override
+  String tileWrongHostTip(String target, String host, String hosts) {
+    return '$target: cannot be built on $host. Needs $hosts.';
+  }
+
+  @override
+  String tileMissingDir(String dir) {
+    return 'No $dir/ folder';
+  }
+
+  @override
+  String tileMissingDirTip(String dir) {
+    return 'The project has no $dir/ folder. Select it and press \"Add\" in the messages below.';
+  }
+
+  @override
+  String get busyAlready => 'A task is already running.';
+
+  @override
+  String get cannotStart => 'Cannot start';
+
+  @override
+  String get noTargetBuildable => 'None of the platforms can be built';
+
+  @override
+  String get unavailableTargets => 'Unavailable platforms';
+
+  @override
+  String get onlyPrepWillRun => 'Only the preparation steps will run.';
+
+  @override
+  String continueOnlyWith(String names) {
+    return 'Continue with only: $names?';
+  }
+
+  @override
+  String get continueWithout => 'Continue without them';
+
+  @override
+  String get commandsTitle => 'Commands that will run';
+
+  @override
+  String get nothing => '(nothing)';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get commandsCopied => 'Commands copied.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get invalidProject => 'Invalid project';
+
+  @override
+  String get addPlatformTitle => 'Add platform';
+
+  @override
+  String addPlatformMessage(String dir) {
+    return 'This will run:\n\nflutter create --platforms=$dir .\n\nIt adds the $dir/ folder to the project without touching your code (it may update files such as .metadata).';
+  }
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get navBuild => 'Build';
+
+  @override
+  String get navDoctor => 'Diagnostics';
+
+  @override
+  String get navHistory => 'History';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get checkingFlutter => 'Checking Flutter…';
+
+  @override
+  String get noSdk => 'No Flutter SDK';
+
+  @override
+  String runningStep(String step) {
+    return 'Running: $step';
+  }
+
+  @override
+  String get autosaveTip => 'Settings are saved automatically';
+
+  @override
+  String savedAt(String time) {
+    return 'Saved $time';
+  }
+
+  @override
+  String get console => 'Console';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterProblems => 'Problems';
+
+  @override
+  String get filterProblemsTip => 'Warnings and errors';
+
+  @override
+  String get filterErrors => 'Errors';
+
+  @override
+  String get filterErrorsTip => 'Errors only';
+
+  @override
+  String get search => 'Search…';
+
+  @override
+  String get noWrap => 'Don\'t wrap lines';
+
+  @override
+  String get wrapLines => 'Wrap lines';
+
+  @override
+  String get actions => 'Actions';
+
+  @override
+  String linesCopied(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Copied $count lines.',
+      one: 'Copied 1 line.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get copyVisible => 'Copy visible lines';
+
+  @override
+  String get saveToFile => 'Save to file…';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get outputAppearsHere => 'Output will appear here.';
+
+  @override
+  String get noLineMatches => 'No lines match.';
+
+  @override
+  String get textFiles => 'Text';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String savedTo(String path) {
+    return 'Saved: $path';
+  }
+
+  @override
+  String get stateIdle => 'Waiting';
+
+  @override
+  String get stateRunning => 'Running';
+
+  @override
+  String get stateSucceeded => 'Succeeded';
+
+  @override
+  String get stateFailed => 'Failed';
+
+  @override
+  String get stateCancelled => 'Stopped';
+
+  @override
+  String get nothingRunYet => 'Nothing has run yet';
+
+  @override
+  String get pickAndPressBuild => 'Pick platforms and press Build (F5).';
+
+  @override
+  String stepOf(int n, int total, String step) {
+    return 'Step $n/$total: $step';
+  }
+
+  @override
+  String get stepFilterTip => 'Click to show only this step\'s output';
+
+  @override
+  String exitCode(int code) {
+    return 'Exit code: $code';
+  }
+
+  @override
+  String get results => 'Results';
+
+  @override
+  String filesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count files', one: '1 file');
+    return '$_temp0';
+  }
+
+  @override
+  String get collectNow => 'Collect to output folder';
+
+  @override
+  String get collectAgain => 'Collect again';
+
+  @override
+  String get outputFolderLabel => 'Output folder';
+
+  @override
+  String get notCollectedYet =>
+      'The files are still in the project\'s build folder. Press \"Collect\" to copy them to the output folder with clean names.';
+
+  @override
+  String get openFolder => 'Open folder';
+
+  @override
+  String get inBuildFolder => 'in build/';
+
+  @override
+  String get showInFolder => 'Show in folder';
+
+  @override
+  String get copyPath => 'Copy path';
+
+  @override
+  String get pathCopied => 'Path copied.';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get outputSectionTitle => 'Output folder';
+
+  @override
+  String get outputSectionSubtitle => 'All builds are gathered here, with clear names per platform';
+
+  @override
+  String get outputFolderDefault => 'Default: the dist folder inside the project';
+
+  @override
+  String get chooseFolder => 'Choose folder';
+
+  @override
+  String get autoCollect => 'Collect automatically after every build';
+
+  @override
+  String get autoCollectSub => 'Otherwise with the \"Collect\" button in the results';
+
+  @override
+  String get versionFolder => 'Sub-folder per version';
+
+  @override
+  String get versionFolderSub => 'e.g. dist/my_app-1.2.0/: older versions stay as they are';
+
+  @override
+  String get zipFolders => 'Zip folders';
+
+  @override
+  String get zipFoldersSub =>
+      'Windows, Linux, Web and .app builds are folders and become one .zip. APK, AAB and IPA are already files and are copied as they are.';
+
+  @override
+  String get exampleResult => 'Example result:';
+
+  @override
+  String get platforms => 'Platforms';
+
+  @override
+  String platformsSub(String host) {
+    return 'What to build on this computer ($host)';
+  }
+
+  @override
+  String get preparation => 'Preparation';
+
+  @override
+  String get preparationSub => 'Runs before the builds, in this order';
+
+  @override
+  String get quickSelect => 'Quick select';
+
+  @override
+  String get selAvailable => 'All available';
+
+  @override
+  String get selDesktop => 'This computer\'s desktop';
+
+  @override
+  String get selStores => 'For stores (AAB/IPA)';
+
+  @override
+  String get selNone => 'None';
+
+  @override
+  String get onlyInteger => 'Whole numbers only';
+
+  @override
+  String get modeAndVersion => 'Mode & version';
+
+  @override
+  String get buildNameLabel => 'Version (build name)';
+
+  @override
+  String get emptyFromPubspec => 'Empty = from pubspec';
+
+  @override
+  String get buildNumberLabel => 'Build number';
+
+  @override
+  String get increment => 'Increase by 1';
+
+  @override
+  String get advanced => 'Advanced options';
+
+  @override
+  String get advancedNone => 'Obfuscation, dart-define, flavors, web…';
+
+  @override
+  String advancedActive(int count) {
+    return '$count active';
+  }
+
+  @override
+  String get obfuscate => 'Obfuscate Dart code';
+
+  @override
+  String get obfuscateSub => '--obfuscate, keeping the symbols (not on the Web)';
+
+  @override
+  String get symbolsFolder => 'Debug symbols folder';
+
+  @override
+  String get definesLabel => 'dart-define (one KEY=value per line)';
+
+  @override
+  String get defineFileLabel => 'dart-define file (.json / .env)';
+
+  @override
+  String get chooseFile => 'Choose file';
+
+  @override
+  String get flavorHint => 'e.g. production';
+
+  @override
+  String get entryFile => 'Entry point';
+
+  @override
+  String get splitPerAbi => 'APK per architecture';
+
+  @override
+  String get splitPerAbiSub => '--split-per-abi: smaller APK files';
+
+  @override
+  String get wasm => 'Web in WebAssembly';
+
+  @override
+  String get extraArgs => 'Extra arguments for every build';
+
+  @override
+  String get verbose => 'Verbose output (-v)';
+
+  @override
+  String get allReady => 'Ready to build.';
+
+  @override
+  String get stopButton => 'Stop  (Shift+F5)';
+
+  @override
+  String buildButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count steps', one: '1 step');
+    return 'Build  ·  $_temp0';
+  }
+
+  @override
+  String get previewCommands => 'Preview commands';
+
+  @override
+  String get openBuildFolder => 'Open build folder';
+
+  @override
+  String lastTime(String time) {
+    return 'The same build last time: $time';
+  }
+
+  @override
+  String errorsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count errors', one: '1 error');
+    return '$_temp0';
+  }
+
+  @override
+  String warningsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count warnings',
+      one: '1 warning',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count notes', one: '1 note');
+    return '$_temp0';
+  }
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get tabRun => 'Run';
+
+  @override
+  String get changeProject => 'Switch project';
+
+  @override
+  String get addProjectEllipsis => 'Add project…';
+
+  @override
+  String folderExists(String dir) {
+    return 'The $dir/ folder exists';
+  }
+
+  @override
+  String get refreshProject => 'Reload project details';
+
+  @override
+  String get terminalHere => 'Terminal here';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get removeFromList => 'Remove from list';
+
+  @override
+  String get removeFromListMsg =>
+      'The project and its settings will be removed from Build Studio. Its files on disk are not touched.';
+
+  @override
+  String get welcomeTitle => 'Welcome to Build Studio';
+
+  @override
+  String get welcomeText =>
+      'Add the folder of a Flutter project (where pubspec.yaml is) to build it for Windows, Android, Web and other platforms in one click.';
+
+  @override
+  String get noSdkSeeDoctor => 'No Flutter SDK found: see Diagnostics';
+
+  @override
+  String get sdkOk => 'OK';
+
+  @override
+  String get sdkMissing => 'Not found';
+
+  @override
+  String get executable => 'Executable';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get channel => 'Channel';
+
+  @override
+  String get autoDetect => 'Detect automatically';
+
+  @override
+  String get chooseExe => 'Choose executable…';
+
+  @override
+  String get recheck => 'Check again';
+
+  @override
+  String get sdkFolder => 'SDK folder';
+
+  @override
+  String get upgradeTitle => 'Upgrade Flutter';
+
+  @override
+  String get upgradeMsg =>
+      'This runs \"flutter upgrade\". It can take a few minutes and needs an internet connection. The output appears in the console.';
+
+  @override
+  String get upgrade => 'Upgrade';
+
+  @override
+  String get doctorIntro => 'Checks that everything each platform needs is installed';
+
+  @override
+  String lastCheck(String time) {
+    return 'Last check: $time';
+  }
+
+  @override
+  String get copyReport => 'Copy report';
+
+  @override
+  String get reportCopied => 'Report copied.';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get run => 'Run';
+
+  @override
+  String get again => 'Again';
+
+  @override
+  String get doctorWait => 'The check can take up to a minute…';
+
+  @override
+  String get doctorPress => 'Press \"Run\" to check your setup.';
+
+  @override
+  String get hideFullOutput => 'Hide full output';
+
+  @override
+  String get fullOutput => 'Full output';
+
+  @override
+  String get doctorAllGood => 'No issues found.';
+
+  @override
+  String doctorIssues(int issues, int total) {
+    return 'Issues in $issues of $total categories. The related platforms may not build.';
+  }
+
+  @override
+  String get runs => 'Runs';
+
+  @override
+  String get successRate => 'Success';
+
+  @override
+  String get avgDuration => 'Average time';
+
+  @override
+  String get onlyCurrent => 'Current project only';
+
+  @override
+  String get clearHistory => 'Clear history';
+
+  @override
+  String clearHistoryMsg(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete all $count entries?',
+      one: 'Delete the 1 entry?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get noRunsYet => 'No runs yet.';
+
+  @override
+  String failedSteps(String steps) {
+    return 'Failed: $steps';
+  }
+
+  @override
+  String get showResult => 'Show result';
+
+  @override
+  String get restoreSettings => 'Load these settings into the project';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get color => 'Color';
+
+  @override
+  String get compactConsole => 'Smaller console font';
+
+  @override
+  String get language => 'Language / Γλώσσα';
+
+  @override
+  String get langSystem => 'System';
+
+  @override
+  String get execution => 'Running';
+
+  @override
+  String get stopOnError => 'Stop at the first error';
+
+  @override
+  String get stopOnErrorSub => 'Otherwise it goes on with the other platforms';
+
+  @override
+  String get soundOnFinish => 'Sound when finished';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get dataSub => 'Settings are saved automatically on every change';
+
+  @override
+  String get exportSettings => 'Export settings';
+
+  @override
+  String get importSettings => 'Import settings';
+
+  @override
+  String get resetAll => 'Reset everything';
+
+  @override
+  String get shortcuts => 'Shortcuts';
+
+  @override
+  String get keysBuild => 'F5  or  Ctrl+Enter';
+
+  @override
+  String get switchPage => 'Switch page';
+
+  @override
+  String exportedTo(String path) {
+    return 'Exported to $path';
+  }
+
+  @override
+  String importMsg(int projects, int history) {
+    return 'Your current settings will be replaced with $projects projects and $history history entries.';
+  }
+
+  @override
+  String get import => 'Import';
+
+  @override
+  String get settingsLoaded => 'Settings loaded.';
+
+  @override
+  String get invalidFile => 'Invalid file';
+
+  @override
+  String get resetMsg =>
+      'All projects in the list, their settings and the history will be deleted. The projects themselves on disk are not touched.';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get theme => 'Theme';
+}

@@ -1,0 +1,52 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart' show ChangeNotifier;
+
+import '../logic/log_classifier.dart';
+
+class LogLine {
+  const LogLine(this.text, this.level, this.step);
+  final String text;
+  final LogLevel level;
+
+  /// Index of the pipeline step that printed it, or -1.
+  final int step;
+}
+
+/// Console lines. Notifies at most every 80 ms so a chatty build does not
+/// rebuild the UI thousands of times a second.
+class LogStore extends ChangeNotifier {
+  static const maxLines = 60000;
+
+  final List<LogLine> lines = [];
+  Timer? _pending;
+  int _revision = 0;
+
+  /// Changes whenever the lines change; lets views cache filtered lists.
+  int get revision => _revision;
+
+  void add(String text, {LogLevel? level, int step = -1}) {
+    lines.add(LogLine(text, level ?? classifyLine(text), step));
+    if (lines.length > maxLines) lines.removeRange(0, lines.length - maxLines);
+    _revision++;
+    _pending ??= Timer(const Duration(milliseconds: 80), () {
+      _pending = null;
+      notifyListeners();
+    });
+  }
+
+  void clear() {
+    lines.clear();
+    _revision++;
+    notifyListeners();
+  }
+
+  String asText({bool Function(LogLine)? where}) =>
+      lines.where(where ?? (_) => true).map((l) => l.text).join('\n');
+
+  @override
+  void dispose() {
+    _pending?.cancel();
+    super.dispose();
+  }
+}
